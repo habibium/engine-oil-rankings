@@ -18,5 +18,23 @@
  },
  "10W-40|Motorex Four Stroke 4T": {
   "sub": "Thai-made per Oilco"
- }
+ },
+ "10W-40|Motul 3100 Gold 4T": {
+  "base": "Semi-synthetic",
+  "sub": "Made in France"
+ },
+ "10W-40|Motorex Top Speed 4T": {
+  "sub": "Thai-made per Oilco"
+ },
+ "20W-50|Motorex Formula 4T HD": {
+  "sub": "Thai-made per Oilco"
+ },
+ "20W-50|Motorex Four Stroke 4T": {
+  "sub": ""
+ },
+ "10W-40|Yamalube Sporty Premium": {
+  "type": "synthetic",
+  "sub": "Made in Japan per BikeBD"
+ },
+ "20W-50|Pertamina Enduro 4T": null
 }

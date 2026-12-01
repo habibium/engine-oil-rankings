@@ -1,0 +1,242 @@
+{
+  "worker": "w8-popular-lube",
+  "brands": ["Ravenol", "Scope", "Zinol"],
+  "oils": [
+    {
+      "grade": "10W-40",
+      "id": "ravenol-motobike-4-t-ester-10w-40",
+      "name": "Ravenol Motobike 4-T Ester",
+      "sub": "Made in Germany",
+      "price": 1700,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": "Yes",
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": "M049RAV175",
+      "jaso_note": "registered",
+      "jaso_reg": true,
+      "kv40": 94.73,
+      "kv100": 14.16,
+      "vi": 154,
+      "hths": 4.22,
+      "flash": 254,
+      "pour": -39,
+      "noack": 3.6,
+      "tbn": 7.8,
+      "sa": 0.85,
+      "datasheets": [
+        "datasheets/ravenol/ravenol-motobike-4t-ester-10w40-tds-en.pdf",
+        "datasheets/ravenol/ravenol-motobike-4t-ester-10w40-sds-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://ravenol.de/storage/app/media/product-pdf/Tds_1172112_en.pdf",
+        "https://ravenol.de/storage/app/uploads/share/SDB/Sdb_RAVENOL%20Motobike%204-T%20Ester%20SAE%2010W-40_1172112_en_ALL.pdf"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Popular Lube",
+          "url": "https://popularlubebd.com/details?id=7&name=RAVENOL-MOTOBIKE-4-T-ESTER-SAE-10W-40-Synthetic-1L",
+          "pack": "1 L",
+          "pack_price": 1700,
+          "stock": "in",
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "The Redliner",
+          "url": "https://theredliner.com.bd/product/ravenol-synthetic-motobike-ester-10w-40-1l/",
+          "pack": "1 L",
+          "pack_price": 1500,
+          "stock": "out",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Article 1172112. TDS oil type is Synthetic and API SN. JASO approval on the TDS is MA2 T903:2016 (M049RAV175); that code is on the 1 Nov 2026 list as Motobike 4-T Ester SAE 10W-40, MA2. The TDS body says synthetic components and does not repeat the word ester outside the product name; the Popular Lube photo is the Ester 10W-40 bottle. SDS revision 23 Apr 2021 does not disclose a base-oil group. TDS has no issue date. Flash is 254 °C by DIN EN ISO 2592. Popular Lube, the distributor, is ৳1,700 in stock. That page's SKU is 1173134 and its description and approval line are copied from Motobike 4-T Standard (M049RAV179). The Standard is a separate listing, id 8, SKU SM001, ৳1,000 sold out. Redliner is ৳1,500 out of stock and its bullets match the Ester TDS. The ৳1,700 in-stock price is the one recorded."
+    },
+    {
+      "grade": "10W-40",
+      "id": "ravenol-racing-4-t-motobike-10w-40",
+      "name": "Ravenol Racing 4-T Motobike",
+      "sub": "Made in Germany",
+      "price": 2200,
+      "type": "synthetic",
+      "base": "PAO + ester",
+      "ester": "Yes",
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": "M049RAV165",
+      "jaso_note": "registered",
+      "jaso_reg": true,
+      "kv40": 97.6,
+      "kv100": 15.2,
+      "vi": 165,
+      "hths": null,
+      "flash": 242,
+      "pour": -60,
+      "noack": 4.6,
+      "tbn": 7.6,
+      "sa": 0.85,
+      "datasheets": [
+        "datasheets/ravenol/ravenol-racing-4t-motobike-10w40-tds-en.pdf",
+        "datasheets/ravenol/ravenol-racing-4t-motobike-10w40-sds-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://ravenol.de/storage/app/media/product-pdf/Tds_1171106_en.pdf",
+        "https://ravenol.de/storage/app/uploads/share/SDB/Sdb_RAVENOL%20Racing%204-T%20Motobike%20SAE%2010W-40_1171106_en_ALL.pdf"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Popular Lube",
+          "url": "https://popularlubebd.com/details?id=16&name=RAVENOL-RACING-4-T-MOTOBIKE-SAE-10W-40",
+          "pack": "1 L",
+          "pack_price": 2200,
+          "stock": "in",
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "The Redliner",
+          "url": "https://theredliner.com.bd/product/ravenol-racing-4t-fully-synthetic-motorbike-sae-10w40-1l/",
+          "pack": "1 L",
+          "pack_price": 1950,
+          "stock": "out",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Article 1171106. TDS says full synthetic, designed 100% on a PAO and ester basis. JASO approval on the TDS is MA2 T903:2016 (M049RAV165); that code is on the 1 Nov 2026 list as Racing 4-T Motobike SAE 10W-40, MA2. Popular Lube SKU 1171106 matches, and the bottle photo is Racing 4-T Motobike 10W-40, 1 L, made in Germany. English SDS revision 22 May 2023 lists 1-decene homopolymer, hydrogenated, at 40 to under 60 percent. No HTHS on the TDS. The audit column looks mis-assigned: density is printed against ASTM D1123 and flashpoint against DIN 51757. The data cells used here are the ones on the Flashpoint (242), Pourpoint (-60), Noack (4.6), tbn (7.6) and sulphated ash (0.85) rows. Several of those rows print no unit. TDS has no issue date. Redliner says imported by Popular Lube and is ৳1,950 out of stock. The ৳2,200 in-stock price is the one recorded."
+    },
+    {
+      "grade": "20W-50",
+      "id": "scope-perfo-4t-20w-50",
+      "name": "Scope Perfo 4T",
+      "sub": "Made in UAE",
+      "price": 750,
+      "type": "mineral",
+      "base": "Highly refined, group not stated",
+      "ester": null,
+      "api": "SJ",
+      "jaso": "MA2",
+      "jaso_code": "M971UGL800",
+      "jaso_note": "registered; list code M971UGL800 not on a datasheet",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/scope/scope-lubricants-product-list-2023-12.pdf"
+      ],
+      "datasheet_urls": [
+        "https://scopelubricant.com/wp-content/uploads/2023/12/Scope-Lubricants-Products.pdf"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Popular Lube",
+          "url": "https://popularlubebd.com/details?id=105&name=SCOPE-PERFO-20W50-4T-Mineral-Engine-Oil--1L",
+          "pack": "1 L",
+          "pack_price": 750,
+          "stock": "in",
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Popular Lube",
+          "url": "https://popularlubebd.com/details?id=116&name=SCOPE-PERFO-20W50-4T-Mineral-Engine-Oil--1.3L",
+          "pack": "1.3 L",
+          "pack_price": 950,
+          "stock": "in",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Maker is United Grease and Lubricants Co. LLC, Ajman, brand SCOPE. The December 2023 product-list PDF calls Perfo 4T a four-stroke engine oil in SAE 20W-50, 10W-40, 10W-30 and 20W-40, API SJ/CF, JASO MA, MA2. It has no viscosity table, so every lab figure is null. The product page https://scopelubricant.com/product/perfo-4t-four-stroke-engine-oil-api-sj-cf/ says highly refined base stock and also claims JASO MA, MA2 and MB, and that it can be used in cars. That MB claim is not in the product-list PDF. Its MSDS button downloads a 2-stroke file (Scope-2T-and-TCW-oils.pdf), which was not used. The 1 Nov 2026 list has one Scope row: SCOPE PERFO 4T FOUR STROKE MOTOR OIL SAE 20W-50, United Grease and Lubricants Co. LLC, M971UGL800, MA2. The code was not seen on a sheet or bottle. Popular Lube's 1.3 L page adds the line API-SL, JASO-MA2, Made in UAE; the 1 L page title says Mineral and does not repeat that line. API here follows the maker PDF (SJ), not the shop's SL. The 1 L at ৳750 is the per-litre price. The 1.3 L is ৳950, about ৳731 per litre. No grade-specific TDS was found."
+    },
+    {
+      "grade": "10W-40",
+      "id": "zinol-power-plus-10w-40",
+      "name": "Zinol Power Plus",
+      "sub": "Made in UAE",
+      "price": 1000,
+      "type": "synthetic",
+      "base": "Fully synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Popular Lube",
+          "url": "https://popularlubebd.com/details?id=4&name=Zinol-Power-Plus-10W40-Fully-Synthetic-1L",
+          "pack": "1 L",
+          "pack_price": 1000,
+          "stock": "in",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Popular Lube lists it in stock at ৳1,000, SKU Z10W40, and the text says motorbike, API SN, JASO MA/MA2, made in the UAE by Universal Lubricants Factory (Zinol) LLC under licence from Zinol Germany. The bottle photo reads Zinol POWERSYN, 4-stroke engine oil, fully synthetic, 10W-40, API SN, 1 L. No JASO class was readable on that front label, and no Powersyn or Power Plus datasheet was found on unilube.ae or by search. No Zinol row is on the 1 Nov 2026 filed list. API SN is taken from the bottle and the shop text, not from a PDF. Every lab figure is null. The same shop's live catalogue has no Zinol 20W-50 motorcycle oil. unilube.ae's Zinol 4-Stroke Motor Oil is a different product: 20W-50, API SL, claimed JASO MA/MA2, and it is not on the filed list either."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Scope Pegaso 10W-40",
+      "grade": "10W-40",
+      "reason": "Passenger-car oil, not a motorcycle oil. Popular Lube lists the 1 L in stock at ৳1,200 (https://popularlubebd.com/details?id=111&name=SCOPE-PEGASO-10W40-Fully-Synthetic-Engine-Oil-1L) and a 4 L at ৳4,400, inside the motorbike category. The description is Pegaso 10500 API SP for passenger cars, diesels without a DPF and hybrids. An additional-information line says API-SP, JASO-MA2. The maker SDS (datasheets/scope/scope-pegaso-grades-sds-2023-07.pdf, revision 25 Jul 2023) calls every Pegaso grade, including all 10W grades, a passenger-car motor oil and does not mention JASO or motorcycles. The December 2023 product list has no Pegaso 10W-40; its JASO MA-2 line is Pegaso 9050 in 5W-30 and 5W-40. No Pegaso row is on the 1 Nov 2026 filed list."
+    },
+    {
+      "name": "Scope Perfo 8000",
+      "grade": "20W-50",
+      "reason": "Gasoline engine oil on the maker's product list, not the Perfo 4T motorcycle oil. Popular Lube lists 4 L at ৳2,800 and 5 L at ৳3,500. Not researched as a motorcycle oil."
+    },
+    {
+      "name": "Scope Perfo 4T",
+      "grade": "10W-40",
+      "reason": "The maker offers Perfo 4T in 10W-40, but Popular Lube's motorbike category does not. The 10W-40 on that shelf is the Pegaso car oil above. No other current Bangladesh price was found."
+    },
+    {
+      "name": "Scope Perfo 4T",
+      "grade": "20W-40",
+      "reason": "On Popular Lube at ৳750 for 1 L and ৳950 for 1.3 L, in stock, but 20W-40 is outside these two grades."
+    },
+    {
+      "name": "Zinol 4-Stroke Motor Oil",
+      "grade": "20W-50",
+      "reason": "unilube.ae lists a motorcycle oil, SAE 20W-50, API SL, claimed JASO MA/MA2. It is not among Popular Lube's 118 current products, and no other late-2026 Bangladesh price was found. Not on the filed list."
+    },
+    {
+      "name": "Zinol Power Plus",
+      "grade": "10W-30",
+      "reason": "Popular Lube lists the fully synthetic 1 L at ৳1,000 for motorbikes. Wrong grade for this task."
+    },
+    {
+      "name": "Zinol Extra Heavy Duty Diesel",
+      "grade": "20W-50",
+      "reason": "A site search suggestion still names a 1 L diesel oil (old id 87). The product page is gone, and it is not in the live 118-product catalogue. It is a diesel oil, not a JASO motorcycle oil."
+    }
+  ],
+  "doubts": [
+    "Popular Lube's Ester 10W-40 page is titled and photographed as the Ester, but the SKU, description and printed approval are the mineral Standard's article 1173134 and code M049RAV179. Specs here are from the Ester TDS, article 1172112. The Standard remains a separate sold-out listing at ৳1,000.",
+    "Ravenol Racing TDS audit methods for density and flash look swapped or wrong (ASTM D1123 on density, DIN 51757 on flashpoint). Figures were taken from the named data cells. There is no HTHS on that TDS. Pour point is printed as -60.",
+    "Scope Perfo 4T has no grade-specific TDS. The maker webpage table, which was not copied into the fields, shows 20W-50 typicals of 18.30 cSt at 100 °C, viscosity index 125, pour point -24 °C and flash point 230 °C COC. The same page claims JASO MB as well as MA and MA2. The product-list PDF and the filed list do not say MB. Popular Lube's 1.3 L page says API SL; the maker PDF says API SJ/CF.",
+    "Zinol Power Plus 10W-40 has no maker datasheet. API SN is from the bottle photo and the shop text. JASO MA/MA2 is only in the shop text and is not on the filed list. The bottle name is POWERSYN, not Power Plus.",
+    "Popular Lube's Zinol category page shows no products while a ৳0–1,000 price filter is stuck on. The oils above were taken from the site's unfiltered catalogue of 118 products, then each product page was read."
+  ]
+}

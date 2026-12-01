@@ -1,0 +1,372 @@
+{
+  "worker": "w9-restock",
+  "brands": ["Motul", "Motorex", "Yamalube", "Essenza", "Pertamina", "ELF", "Castrol", "Gulf", "Kixx", "Shell"],
+  "oils": [
+    {
+      "grade": "10W-40",
+      "id": "motul-3100-gold-4t-10w-40",
+      "name": "Motul 3100 Gold 4T",
+      "sub": "Made in France",
+      "price": 1050,
+      "type": "semi",
+      "base": "Technosynthese, group not stated",
+      "ester": null,
+      "api": "SP",
+      "jaso": "MA2",
+      "jaso_code": "M065MOT226",
+      "jaso_note": "registered",
+      "jaso_reg": true,
+      "kv40": 101.4,
+      "kv100": 14.6,
+      "vi": 149,
+      "hths": null,
+      "flash": 242,
+      "pour": -40,
+      "noack": null,
+      "tbn": 6.6,
+      "sa": null,
+      "datasheets": ["datasheets/motul/motul-3100-gold-4t-10w40-tds-2024-08-en.pdf"],
+      "datasheet_urls": ["https://azupim01.motul.com/media/motulData/DO/base/3100%20Gold%204T%2010W-40_JASO%202023.pdf"],
+      "datasheet_date": "2024-08",
+      "prices": [
+        {
+          "retailer": "Rokomari (in stock)",
+          "url": "https://www.rokomari.com/product/365150/motul-3100-4t-gold-technosynace-10w40-motor-cycle-engine-oil-1l",
+          "pack": "1 L",
+          "pack_price": 1050,
+          "stock": "in",
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Oilco (sold out)",
+          "url": "https://www.oilco.com.bd/products/MTC0025-1/motul-3100-4t-gold-10w-40-semi-synthetic-1l",
+          "pack": "1 L",
+          "pack_price": 800,
+          "stock": "out",
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Daraz (in stock)",
+          "url": "https://www.daraz.com.bd/products/motul-3100-10w40-1-i211132734.html",
+          "pack": "1 L",
+          "pack_price": 1150,
+          "stock": "in",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Recorded price is Rokomari's in-stock ৳1,050. Oilco's card is ৳800 with an empty inventory and a sold-out banner. Daraz lists the same 1 L Gold 10W-40 at ৳1,150 in stock. The August 2024 TDS (footer 08/24; the file name on Motul's PIM says JASO 2023) is Technosynthese, API SP, JASO MA2 under M065MOT226. That code is on the 1 Nov 2026 list, along with older 10W-40 rows M065MOT086 and M065MOT161. The sheet does not say semi-synthetic, full synthetic, an API group, or ester. Type semi follows Technosynthese, which is also what Oilco and Rokomari print. No HTHS, Noack, or ash. The 20W-50 Gold is already in the data and was not redone."
+    },
+    {
+      "grade": "10W-40",
+      "id": "motorex-top-speed-4t-10w-40",
+      "name": "Motorex Top Speed 4T",
+      "sub": "Motorex AG · Oilco says Thailand",
+      "price": 1500,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SP",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; two list codes, neither on the TDS",
+      "jaso_reg": true,
+      "kv40": 91.0,
+      "kv100": 13.9,
+      "vi": 157,
+      "hths": "≥3.5",
+      "flash": ">200",
+      "pour": -33,
+      "noack": 6.3,
+      "tbn": 6.5,
+      "sa": 0.8,
+      "datasheets": ["datasheets/motorex/motorex-top-speed-4t-10w40-tds-2024-05-en.pdf"],
+      "datasheet_urls": ["https://motorex.com/Pdf/TI/Motorex/4T-Motorenoel/TOP-SPEED-4T-SAE-10W40-MA2/TOP-SPEED-4T-SAE-10W40-MA2_1017608_EN_20240515-144205.pdf"],
+      "datasheet_date": "2024-05",
+      "prices": [
+        {
+          "retailer": "Oilco (list price; sale about ৳1,480; 11 in stock)",
+          "url": "https://www.oilco.com.bd/products/MXB0013-1/motorex-top-speed-4t-10w-40-full-synthetic-1l",
+          "pack": "1 L",
+          "pack_price": 1500,
+          "stock": "in",
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD (current price; list ৳1,550)",
+          "url": "https://lubebd.com/product/motorex-4t-top-speed-10w40-full-synthetic-1l/",
+          "pack": "1 L",
+          "pack_price": 1450,
+          "stock": "in",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Oilco now lists this in stock. List price ৳1,500, discount about ৳20, inventory 11. Origin on the Oilco card is Thailand. LubeBD is in stock at ৳1,450 (list ৳1,550) and calls it full synthetic. TDS 15 May 2024 says modern synthetic and synthetic performance, API SM/SN/SP, JASO MA2. It does not say fully synthetic. The application line says it is for engines where a fully synthetic oil has not been expressly specified. MC (molecular converted) is not given an API group and the sheet does not say ester. HTHS is a minimum, flash is printed as greater than 200 °C. JASO list has two TOP SPEED 4T 10W-40 rows, M041MTX208 and M041MTX212, both MA2. Neither code is on the TDS. Auto Choice's site search on 1 Dec 2026 returned no Motorex products, so the old ৳2,100 figure was not reused. MotorcycleValley still shows ৳1,560; that aggregator figure was not used."
+    },
+    {
+      "grade": "20W-50",
+      "id": "motorex-formula-4t-hd-20w-50",
+      "name": "Motorex Formula 4T HD",
+      "sub": "Motorex AG · Oilco says Thailand",
+      "price": 1400,
+      "type": "semi",
+      "base": "Synthetic blend",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; list name omits HD; code M041MTX311 not on TDS",
+      "jaso_reg": true,
+      "kv40": 154.8,
+      "kv100": 17.9,
+      "vi": 128,
+      "hths": "≥3.5",
+      "flash": "≥200",
+      "pour": -30,
+      "noack": 8.0,
+      "tbn": 5.6,
+      "sa": 0.8,
+      "datasheets": ["datasheets/motorex/motorex-formula-4t-20w50-hd-tds-2024-03-en.pdf"],
+      "datasheet_urls": ["https://motorex.com/Pdf/TI/Motorex/4T-Motorenoel/FORMULA-4T-SAE-20W50-HD-MA2/FORMULA-4T-SAE-20W50-HD-MA2_1015330_EN_20240320-122958.pdf"],
+      "datasheet_date": "2024-03",
+      "prices": [
+        {
+          "retailer": "Oilco (list price; sale about ৳1,380; 8 in stock)",
+          "url": "https://www.oilco.com.bd/products/MXB0003-1/motorex-formula-4t-20w-50-semi-synthetic-1l",
+          "pack": "1 L",
+          "pack_price": 1400,
+          "stock": "in",
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD (current price; list ৳1,400; page says full synthetic)",
+          "url": "https://lubebd.com/product/motorex-4t-formula-20w50-full-synthetic-1l/",
+          "pack": "1 L",
+          "pack_price": 1300,
+          "stock": "in",
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Daraz (in stock)",
+          "url": "https://www.daraz.com.bd/products/4t-20w-50-1l-i1616132530.html",
+          "pack": "1 L",
+          "pack_price": 2090,
+          "stock": "in",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Motorex's current 20W-50 Formula product is FORMULA 4T SAE 20W/50 HD. Oilco's in-stock card drops the HD and says semi-synthetic, list ৳1,400, sale about ৳1,380, quantity 8, origin Thailand. A second Oilco card, FORMULA HD 4T 20W-50, is ৳1,300 and sold out; it may be the same oil. LubeBD is in stock at ৳1,300 (list ৳1,400) and calls it full synthetic. TDS 20 Mar 2024 says synthetic blend, so type is semi. API line is SG/SH/SJ/SL. HTHS and flash are minimums. The filed list has one FORMULA 4T 20W-50 row, M041MTX311, MA2, without HD in the name. The 10W-40 Formula is already in the data. Typicals on this sheet match the February 2026 Four Stroke 4T 20W-50 sheet exactly, including density 0.867."
+    },
+    {
+      "grade": "20W-50",
+      "id": "motorex-four-stroke-4t-20w-50",
+      "name": "Motorex Four Stroke 4T",
+      "sub": "Motorex AG",
+      "price": 2000,
+      "type": "semi",
+      "base": "Synthetic blend",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; list code M041MTX314 not on TDS",
+      "jaso_reg": true,
+      "kv40": 154.8,
+      "kv100": 17.9,
+      "vi": 128,
+      "hths": "≥3.5",
+      "flash": "≥200",
+      "pour": -30,
+      "noack": 8.0,
+      "tbn": 5.6,
+      "sa": 0.8,
+      "datasheets": ["datasheets/motorex/motorex-four-stroke-4t-20w50-tds-2026-02-en.pdf"],
+      "datasheet_urls": ["https://motorex.com/Pdf/TI/Motorex/4T-Motorenoel/FOUR-STROKE-4T-SAE-20W50-MA2/FOUR-STROKE-4T-SAE-20W50-MA2_1015333_EN_20260202-115832.pdf"],
+      "datasheet_date": "2026-02",
+      "prices": [
+        {
+          "retailer": "Daraz (in stock)",
+          "url": "https://www.daraz.com.bd/products/motorex-20w50-four-stroke-semi-synthetic-engine-oil-1l-i575037379.html",
+          "pack": "1 L",
+          "pack_price": 2000,
+          "stock": "in",
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Daraz (in stock; URL slug says 10w40)",
+          "url": "https://www.daraz.com.bd/products/motorex-10w40-four-stroke-semi-synthetic-engine-oil-1-litre-i211619249.html",
+          "pack": "1 L",
+          "pack_price": 1200,
+          "stock": "in",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Not on Oilco under the Four Stroke name. Oilco does list a separate MOTOREX 4T 20W-50 SYNTHETIC at ৳1,450, sold out, whose description is the generic Top Speed text, so that card was not used. Auto Choice's search returned no products. Two Daraz listings title it Four Stroke 20W-50 semi-synthetic, 1 L, schema InStock. The ৳2,000 page is the one whose URL matches 20W-50. The ৳1,200 page's URL slug says 10w40 and its description uses Top Speed's MC wording, so that price is recorded but not used. TDS 2 Feb 2026 says synthetic blend, API SG/SH/SJ/SL, JASO MA2. HTHS and flash are minimums. List code M041MTX314 is the FOUR STROKE 4T 20W-50 row and is not printed on the TDS. The 10W-40 Four Stroke is already in the data. These typicals are identical to the March 2024 Formula 4T 20W-50 HD sheet."
+    },
+    {
+      "grade": "10W-40",
+      "id": "yamalube-sporty-premium-10w-40",
+      "name": "Yamalube Sporty Premium",
+      "sub": "BikeBD says Japan · 1 L",
+      "price": 1180,
+      "type": null,
+      "base": null,
+      "ester": null,
+      "api": null,
+      "jaso": "MA",
+      "jaso_code": "M081YMC814",
+      "jaso_note": "registered; list name says SL/MA fully synthetic; bottle not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "BikeBD (out of stock)",
+          "url": "https://www.bikebd.com/motorcycle/yamalube-sporty-premium-10w40",
+          "pack": "1 L",
+          "pack_price": 1180,
+          "stock": "out",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "BikeBD's December 2026 page lists ৳1,180 for 1 L and schema availability OutOfStock, price valid until 2027-01-21. The same page calls it a premium semi-synthetic and, in the product text, fully synthetic, and it claims API SL and JASO MA2. No Yamaha datasheet for Sporty Premium was found. The 2020 Yamalube lineup brochure does not use this name. Type and API are null because of that conflict. The 1 Nov 2026 list has one row, YAMALUBE SPORTY PREMIUM 10W-40, code M081YMC814, class MA, and the wrapped name line says SL/MA Fully Synthetic. That is MA, not the MA2 BikeBD claims. Not on Oilco, Redliner, or LubeBD under this name. Oilco's separate Yamalube 4T 10W-40 semi-synthetic at ৳750 sold out was not treated as this oil."
+    },
+    {
+      "grade": "10W-40",
+      "id": "pertamina-enduro-4t-racing-10w-40",
+      "name": "Pertamina Enduro 4T Racing",
+      "sub": "1 L",
+      "price": 900,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; several Racing 10W-40 codes, bottle not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": ["https://www.pertaminalubricants.com/oli-kendaraan/motor"],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "PartsChai / S.B. Motors, Dhaka (0 available)",
+          "url": "https://partschai.com/product/pertamina-enduro-4t-sport-sae-10w-40synthetic-qzibd",
+          "pack": "1 L",
+          "pack_price": 900,
+          "stock": "out",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "PartsChai titles the card ENDURO 4T SPORT SAE 10W-40 (Synthetic), ৳900 per 1 L, 0 available, out of stock, sold by S.B. Motors in Dhaka. The description on that card is written as ENDURO 4T RACING SAE 10W-40, synthetic base oil, API SL/SJ, JASO MA2. Pertamina's own motorcycle page, opened 1 Dec 2026, has a product named ENDURO 4T RACING 10W-40, base oil Synthetic, specification line API SL, and does not print JASO. Type and API follow that page. No property table was saved: the Product Data Sheet link is a signed flyer URL that returned HTTP 404, so every lab figure is null. JASO list has Enduro 4T Racing 10W-40 as MA2 (M062PLM002, M062PLM005, M062PLM013, M062PLM016) and Enduro Racing 10W-40 as MA2 (M062PLM019, M062PLM036, M062PLM037). Bottle code not seen. Not on Oilco or Daraz."
+    },
+    {
+      "grade": "20W-50",
+      "id": "pertamina-enduro-4t-20w-50",
+      "name": "Pertamina Enduro 4T",
+      "sub": "1 L",
+      "price": 850,
+      "type": null,
+      "base": null,
+      "ester": null,
+      "api": null,
+      "jaso": "MA",
+      "jaso_code": null,
+      "jaso_note": "registered; many Enduro 4T 20W-50 MA rows, bottle not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": ["https://www.pertaminalubricants.com/oli-kendaraan/motor"],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "PartsChai / S.B. Motors, Dhaka (0 available)",
+          "url": "https://partschai.com/product/enduro-4t-sae-20w-50-bh3ok",
+          "pack": "1 L",
+          "pack_price": 850,
+          "stock": "out",
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Found on the same PartsChai shop while checking the Racing 10W-40. Category is Bike Engine Oil, ৳850 per 1 L, 0 available, out of stock. The shop text says mineral base oil, API SJ, JASO MA. Pertamina's current product page says base oil Fully Synthetic and specification 20W-50 API SL JASO MA. Type and API are null because those two disagree, and the Product Data Sheet link 404'd, so there is no property table. JASO MA is the point they share, and the filed list has many Enduro 4T 20W-50 rows, all MA, not MA2. This grade was previously excluded for having no Bangladesh price."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Essenza Sintetica 4T XR",
+      "grade": "10W-40",
+      "reason": "No current priced listing could be opened. gooddeal.com.bd returns HTTP 500, so the earlier ৳1,150 with 0 available could not be rechecked. Alter Energy's search returns nothing for this oil. eProyojon no longer shows it. Daraz results were Essenza car oils (5W-30 and 0W-20), not the 10W-40 XR."
+    },
+    {
+      "name": "ELF Moto 4 Gold",
+      "grade": "10W-40",
+      "reason": "Oilco still lists ELF MOTO GOLD 4T 10W-40 SEMI SYNTHETIC 1L with local price 0 and no stock. A ৳0 listing does not count. No priced page was found at LubeBD, Oil House, Daraz, Auto Choice, or Popular Lube."
+    },
+    {
+      "name": "Castrol POWER1 4T",
+      "grade": "10W-40",
+      "reason": "Still no Bangladesh price for the plain POWER1 4T 10W-40. Oilco, KSA Motors, Daraz, Oil House, LubeBD, and Popular Lube list POWER1 Racing and/or POWER1 Ultimate in this grade, which are different oils. On the JASO list as M044CAS535 (MA) and M044CAS546 (MA2)."
+    },
+    {
+      "name": "Castrol Activ 4T",
+      "grade": "10W-40",
+      "reason": "No Bangladesh 10W-40 price. Oilco and Daraz list Activ 20W-40 and 20W-50. MotorcycleValley's Castrol table has Activ 10W-30, 20W-40, and 20W-50, not 10W-40. On the JASO list as M044CAS534 (MA) and M044CAS540 (MA2)."
+    },
+    {
+      "name": "Gulf Pride 4T Plus",
+      "grade": "10W-40",
+      "reason": "No Bangladesh price. Oilco lists Gulf Pride 4T Plus 10W-30 at ৳690, sold out, not 10W-40. BD Biker and MotorcycleValley list the 20W-50 and 20W-40. On the JASO list as M001GOI444 (MA2) and on the September 2026 PDS already in the repo."
+    },
+    {
+      "name": "Kixx MX7",
+      "grade": "10W-40",
+      "reason": "No Bangladesh retailer listing. kixxbd.com's passenger-car list shows Kixx Ultra 4T, not MX7. Daraz hits for MX7 were not this oil. Popular Lube returned no result. On the JASO list as Kixx MX7 4T SL 10W-40, M082GSC058, MA2."
+    },
+    {
+      "name": "Kixx MX9",
+      "grade": "10W-40",
+      "reason": "No Bangladesh retailer listing. The Kixx 10W-40 oils that did appear are Ultra 4T, a different product. On the JASO list as MX9 4T SP 10W-40 (M082GSC048) and MX9 4T SN 10W-40 (M082GSC051), both MA2."
+    },
+    {
+      "name": "Shell Advance AX7",
+      "grade": "10W-40",
+      "reason": "No Bangladesh price. Oilco lists Advance AX5, Ultra, Long Ride, and Fuel Save, not AX7. Oil House, LubeBD, KSA, Daraz, Popular Lube, and MotorcycleValley's Shell table also had no AX7. On the JASO list as M081RAY006 and M081RAY009, both MA2."
+    }
+  ],
+  "doubts": [
+    "Motul 3100 Gold 10W-40 is ৳800 sold out at Oilco, ৳1,050 in stock at Rokomari, and ৳1,150 in stock on Daraz. The recorded price is 1050.",
+    "Motorex Top Speed 10W-40 is classed synthetic from the May 2024 sheet's 'modern synthetic' wording. The same sheet says it is for engines where a fully synthetic oil has not been expressly specified. Oilco and LubeBD call it full synthetic. The sheet does not say ester.",
+    "Motorex Formula 4T 20W-50 on Oilco is the product whose TDS is titled FORMULA 4T SAE 20W/50 HD. A second Oilco card named Formula HD is ৳1,300 and sold out. LubeBD calls the 20W-50 Formula full synthetic; the sheet says synthetic blend.",
+    "Motorex Four Stroke 4T 20W-50 and Formula 4T 20W-50 HD publish the same typicals (kv40 154.8, kv100 17.9, VI 128, HTHS ≥3.5, flash ≥200, pour -30, Noack 8.0, ash 0.8, TBN 5.6). Daraz prices for Four Stroke are ৳2,000 and ৳1,200. The ৳1,200 URL slug says 10w40.",
+    "Yamalube Sporty Premium has no datasheet. BikeBD says both semi-synthetic and fully synthetic and claims JASO MA2. The filed list class is MA, code M081YMC814, and the list name says fully synthetic SL/MA.",
+    "Pertamina Enduro 4T Racing 10W-40 and Enduro 4T 20W-50 have no saved property table. The maker's Product Data Sheet links returned HTTP 404. Racing type synthetic and API SL are from Pertamina's product page. The 20W-50 page says fully synthetic API SL, while the Dhaka listing's text says mineral API SJ.",
+    "ELF Moto 4 Race 10W-40 was not added again. It is already in the w6 file at LubeBD, ৳1,250, in stock. Oilco still shows that card at local price 0.",
+    "Essenza Sintetica 4T XR still has only the May 2018 line brochure, which gives no grade-specific typicals. It stays out because no live Bangladesh price could be opened."
+  ]
+}
