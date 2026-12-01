@@ -41,7 +41,7 @@ for g in R.load_grades():
         if key == "performance":
             for r in rows:
                 if r["sport_score"] is not None:
-                    r["sub"] = f'{r["sub"]} · sport score {r["sport_score"]}/7'
+                    r["sub"] = " · ".join(x for x in (r["sub"], f'sport score {r["sport_score"]}/7') if x)
         head, body = table(rows, marks)
         picks = "".join(f'<div class="pick"><b>{esc(label)}:</b> {esc(name)}</div>' for label, name in v["picks"])
         page = (tpl.replace("{{HEAD}}", head).replace("{{BODY}}", body).replace("{{PICKS}}", picks)

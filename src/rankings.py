@@ -9,7 +9,7 @@ COLUMNS = json.loads((ROOT / "src" / "columns.json").read_text(encoding="utf-8")
 
 # Suggested change intervals (city km, highway km) for Bangladesh's heat.
 INTERVALS = {"synthetic": (3000, 4000), "semi": (2500, 3500), "mineral": (2000, 3000)}
-API_ORDER = {"SH": 0, "SL": 1, "SM": 2, "SN": 3, "SN Plus": 4, "SP": 5}
+API_ORDER = {"SG": -2, "SJ": -1, "SH": 0, "SL": 1, "SM": 2, "SN": 3, "SN Plus": 4, "SP": 5}
 BASE_SCORE = {"mineral": 1, "semi": 2, "synthetic": 3}
 TYPE_LABEL = {"synthetic": "Synthetic", "semi": "Semi-synthetic", "mineral": "Mineral"}
 RANKINGS = ("protection", "performance", "value")
@@ -47,8 +47,8 @@ def sport_score(o):
     s = 2 if o["ester"] == "Yes" else 0
     s += o["type"] == "synthetic"
     s += bool(o["jaso_reg"])
-    s += (o["vi"] or 0) >= 150
-    s += o["kv40"] is not None and o["kv40"] <= 70
+    s += (num(o["vi"]) or 0) >= 150
+    s += num(o["kv40"]) is not None and o["kv40"] <= 70
     s += num(o["hths"]) is not None and o["hths"] >= 3.3
     return int(s)
 
@@ -92,6 +92,10 @@ def _first(oils, pred=lambda o: True):
 def rankings(g):
     """The three orderings of one grade: title, lede, picks and rows (each row a copy of the oil with "rank")."""
     oils, region, updated = g["oils"], g["region"], g["updated"]
+    present = [n for t, n in (("synthetic", "synthetics"), ("semi", "semi-synthetics"), ("mineral", "mineral oils"))
+               if any(o["type"] == t for o in oils)]
+    type_order = ", and ".join(f"{a} rank above {b}" if i == 0 else f"{a} above {b}"
+                               for i, (a, b) in enumerate(zip(present, present[1:]))).capitalize() or "All oils are the same type"
     label = g["label"]
     by_tk = lambda o: o["tk_city"]
 
@@ -102,13 +106,13 @@ def rankings(g):
     protection_order += [o for o in oils if o["protection_rank"] is None]
 
     perf_pool = sorted([o for o in oils if o["has_datasheet"]],
-                       key=lambda o: (-o["sport_score"], o["type"] != "synthetic", -(o["vi"] or 0)))
+                       key=lambda o: (-o["sport_score"], o["type"] != "synthetic", -(num(o["vi"]) or 0)))
     perf_order = perf_pool + [o for o in oils if not o["has_datasheet"]]
 
     out = {
         "protection": dict(
             title=f"{label} ranked by engine protection: base oil, verified specs and lab data",
-            lede=("Synthetics rank above semi-synthetics. Within each group, oils whose JASO MA2 registration is on JASO's own list come first; "
+            lede=(f"{type_order}. Within each group, oils whose JASO registration is on JASO's own list come first; "
                   "then the API rating and the makers' published lab data (evaporation loss, flash point, HTHS, TBN) set the order. "
                   f"Oils with no published datasheet are listed last, unranked. Oils commonly sold in {region}, {updated} prices; running cost per km is on the right."),
             picks=[("Best protection", protection_order[0]["name"]),
@@ -120,7 +124,7 @@ def rankings(g):
         "performance": dict(
             title=f"{label} ranked for performance and sporty feel",
             lede=("Feel can't be read off a datasheet, so this ranks the formulation features linked to quick revving, smooth shifting and a firm clutch: "
-                  "ester content (2 points), full-synthetic base, JASO MA2 registration on JASO's list, viscosity index 150 or higher, viscosity at 40 °C of 70 cSt or less, "
+                  "ester content (2 points), full-synthetic base, JASO registration on JASO's list, viscosity index 150 or higher, viscosity at 40 °C of 70 cSt or less, "
                   "and HTHS 3.3 or higher (1 point each; sport score out of 7). Ties go to the full synthetic, then the higher viscosity index. "
                   f"Oils with no datasheet are listed last, unranked. {updated} {region} prices."),
             picks=[("Top sport formulation", _first(perf_pool)),
@@ -131,7 +135,7 @@ def rankings(g):
         ),
         "value": dict(
             title=f"{label} ranked by value for money",
-            lede=("Oils that publish a datasheet and whose JASO MA2 registration is on JASO's own list come first, ordered by city running cost (Taka/km); "
+            lede=("Oils that publish a datasheet and whose JASO registration is on JASO's own list come first, ordered by city running cost (Taka/km); "
                   "the rest follow, also by Taka/km. Taka/km already allows for the longer change interval of synthetic oils. "
                   f"Oils commonly sold in {region}, {updated} prices."),
             picks=[("Best value overall", _first(value_order)),
