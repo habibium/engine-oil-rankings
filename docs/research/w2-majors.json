@@ -1,0 +1,764 @@
+{
+  "worker": "w2-majors",
+  "brands": [
+    "Shell",
+    "Castrol",
+    "Mobil",
+    "TotalEnergies",
+    "ELF",
+    "Gulf",
+    "Repsol",
+    "Valvoline",
+    "AMSOIL",
+    "Maxima"
+  ],
+  "oils": [
+    {
+      "grade": "20W-50",
+      "id": "shell-advance-ax5-20w-50",
+      "name": "Shell Advance 4T AX5",
+      "sub": "1 L",
+      "price": 735,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": "M081RAY007",
+      "jaso_note": "on list as MA (M081RAY007); TDS claims MA2",
+      "jaso_reg": true,
+      "kv40": 150.0,
+      "kv100": 18.3,
+      "vi": 136,
+      "hths": null,
+      "flash": 242,
+      "pour": -36,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/shell/shell-advance-ax5-20w50-sl-ma2-tds-2020.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.shell-livedocs.com/data/published/en/353b0111-78ba-4371-9734-2f51d2170819.pdf"
+      ],
+      "datasheet_date": "2020-01",
+      "prices": [
+        {
+          "retailer": "Ranks Petroleum Shell estore",
+          "url": "https://estore.rkpl.com.bd/shop",
+          "pack": "1 L",
+          "pack_price": 735,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/index.php?manufacturer_id=98&route=product%2Fmanufacturer%2Finfo",
+          "pack": "1 L",
+          "pack_price": 650,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "MotorcycleValley",
+          "url": "https://www.motorcyclevalley.com/oil/brand/shell/",
+          "pack": "1 L",
+          "pack_price": 570,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Official Shell Bangladesh catalogue (Ranks Petroleum estore) showed AX5 20W-50 mineral at ৳735 on 1 Dec 2026. A direct fetch of the shop later the same day returned HTTP 500, so the 735 figure is from the rendered catalogue, not a page I could reload. Shops are cheaper (LubeBD ৳650, MotorcycleValley ৳570). TDS v1.0 dated 04.01.2020: premium mineral, API SL, JASO MA2, kv40 150.0, kv100 18.3, VI 136, flash 242 (D92), pour -36. No HTHS, Noack, TBN or ash. JASO list 1 Nov 2026 has Shell Advance 4T AX5 20W-50 filed by Red and Yellow Co., Ltd. (Japan) as MA, code M081RAY007, not MA2. Bottle code not seen. AX5 10W-40 is on that Japan filing (M081RAY008, MA) but was not on the Bangladesh catalogue."
+    },
+    {
+      "grade": "10W-40",
+      "id": "shell-advance-ultra-10w-40",
+      "name": "Shell Advance 4T Ultra",
+      "sub": "PurePlus · 1 L",
+      "price": 1530,
+      "type": "synthetic",
+      "base": "Group III (GTL)",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": "M081RAY004",
+      "jaso_note": "registered",
+      "jaso_reg": true,
+      "kv40": 90.2,
+      "kv100": 14.2,
+      "vi": 163,
+      "hths": null,
+      "flash": 230,
+      "pour": -33,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/shell/shell-advance-ultra-10w40-sn-ma2-tds-2024.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.shell-livedocs.com/data/published/en/07238ce5-b804-4457-8184-a155bb2f70ac.pdf"
+      ],
+      "datasheet_date": "2024-12",
+      "prices": [
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/product/shell-4t-ultra-10w-40-full-synthetic-1-litre/",
+          "pack": "1 L",
+          "pack_price": 1530,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD manufacturer list",
+          "url": "https://lubebd.com/index.php?manufacturer_id=98&route=product%2Fmanufacturer%2Finfo",
+          "pack": "1 L",
+          "pack_price": 1340,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "lub.com.bd",
+          "url": "https://lub.com.bd/product/shell-advance-4t-ultra-10w40-1l-fully-synthetic",
+          "pack": "1 L",
+          "pack_price": 1300,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/shell-advance-ultra-4t-10w40-full-synthetic",
+          "pack": "1 L",
+          "pack_price": 1450,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "GripBlack",
+          "url": "https://gripblack.com/product/shell-advance-ultra-4t-10w40-1l",
+          "pack": "1 L",
+          "pack_price": 1590,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "KSA Motors",
+          "url": "https://ksamotorsbd.com/brand/shell/",
+          "pack": "1 L",
+          "pack_price": 1550,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "On the Ranks Petroleum catalogue as Shell Advance Ultra 10W-40 full synthetic; the rendered card did not show a price, and the shop later returned HTTP 500. LubeBD product schema price is ৳1,530 (out of stock on 1 Dec 2026, offer marked valid through 2027-12-31). Same site's older manufacturer list still shows ৳1,340. Other shops ৳1,300 (lub.com.bd, minimum 12 cans) to ৳1,590. Used 1530 as the current LubeBD price and noted the spread. TDS v1.6 dated 18.12.2024: 100% synthetic PurePlus (natural-gas base oil; API group not printed; treated as GTL Group III, same reading as Advance Fuel Save 10W-30), API SN, JASO MA2, kv40 90.2, kv100 14.2, VI 163, flash 230 (D92), pour -33. No HTHS, Noack, TBN or ash. An older 2018 SM/R.C.E. sheet exists with different numbers and was not used. JASO list: Shell Advance 4T Ultra 10W-40, M081RAY004, MA2, filed by Red and Yellow Co., Ltd. (Japan). Bottle code not seen. There is also AX7 10W-40 on that Japan list (M081RAY006 and M081RAY009, MA2) but AX7 10W-40 was not on the Bangladesh catalogue."
+    },
+    {
+      "grade": "10W-40",
+      "id": "shell-advance-long-ride-10w-40",
+      "name": "Shell Advance Long Ride",
+      "sub": "1 L",
+      "price": 1080,
+      "type": null,
+      "base": null,
+      "ester": null,
+      "api": null,
+      "jaso": null,
+      "jaso_code": null,
+      "jaso_note": "no number on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Ranks Petroleum Shell estore",
+          "url": "https://estore.rkpl.com.bd/shop",
+          "pack": "1 L",
+          "pack_price": 1080,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/index.php?manufacturer_id=98&route=product%2Fmanufacturer%2Finfo",
+          "pack": "1 L",
+          "pack_price": 900,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "MotorcycleValley",
+          "url": "https://www.motorcyclevalley.com/oil/brand/shell/",
+          "pack": "1 L",
+          "pack_price": 900,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Listed on the Ranks Petroleum catalogue at ৳1,080 for 1 L. LubeBD and MotorcycleValley show ৳900. The name is not on the JASO filed-oil list. I did not find a Shell LiveDocs sheet I could download; a third-party catalogue (LubriCare) cites a 22 Mar 2019 Shell TDS (API SN, JASO MA2, kv100 14.2, flash 235, pour -33) but those figures are not copied here because the PDF was not saved. All lab fields left null. Not the same product as Advance Ultra or AX7."
+    },
+    {
+      "grade": "10W-40",
+      "id": "mobil-1-racing-4t-10w-40",
+      "name": "Mobil 1 Racing 4T",
+      "sub": "1 L",
+      "price": 2050,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 85.9,
+      "kv100": 13.4,
+      "vi": 159,
+      "hths": null,
+      "flash": 204,
+      "pour": -48,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/mobil/mobil-1-racing-4t-10w40-pds-2025.pdf"
+      ],
+      "datasheet_urls": [
+        "https://evosupplygroupcatalog.sfo3.digitaloceanspaces.com/brands/files/Mobil/122286-PDS.pdf",
+        "https://www.exxonmobil.com/en/passenger-vehicle-lube/mobil-1-racing-4t-10w-40/pds-us"
+      ],
+      "datasheet_date": "2025-05",
+      "prices": [
+        {
+          "retailer": "MJL Bangladesh (buymobil)",
+          "url": "https://buymobil.mjlbl.com/motorcycle-engine-oils",
+          "pack": "1 L",
+          "pack_price": 2050,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Oilco",
+          "url": "https://www.oilco.com.bd/all?category=Oils+and+fluids&subcategory=Motorbike+oil",
+          "pack": "946 ml",
+          "pack_price": 1650,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Official MJL price is ৳2,050 for 1 L (full synthetic on the shop). Oilco also lists a 946 ml bottle at ৳1,650–1,700, which is a different pack; per litre that would be about ৳1,744–1,797, so the packs are not the same price. Used the MJL 1 L price. PDS dated 25.05.2025 / 04-2025, US passenger-vehicle lube: advanced full synthetic, meets API SN, JASO MA2 and JASO MA. kv40 85.9, kv100 13.4, VI 159, density 0.849, flash 204 by Pensky-Martens closed cup (D93, not COC), pour -48. No HTHS, Noack, TBN or ash. Not on the 1 Nov 2026 JASO list (no Mobil 1 Racing entry). MJL blends Mobil in Bangladesh; this PDS is the global/US sheet."
+    },
+    {
+      "grade": "20W-50",
+      "id": "mobil-super-4t-20w-50",
+      "name": "Mobil Super 4T",
+      "sub": "1 L",
+      "price": 715,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": "SJ",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 167,
+      "kv100": 18.8,
+      "vi": null,
+      "hths": null,
+      "flash": 242,
+      "pour": -24,
+      "noack": null,
+      "tbn": null,
+      "sa": 0.96,
+      "datasheets": [
+        "datasheets/mobil/mobil-super-4t-multi-pds-2026-10.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.mobil.com/en-BQ/Passenger+Vehicle+Lube/pdsdownload/GL-XX-Mobil-Super-4T?p=1"
+      ],
+      "datasheet_date": "2026-12",
+      "prices": [
+        {
+          "retailer": "MJL Bangladesh (buymobil)",
+          "url": "https://buymobil.mjlbl.com/product/mobil-super-4t-20w-50-1l",
+          "pack": "1 L",
+          "pack_price": 715,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Oilco",
+          "url": "https://www.oilco.com.bd/all?category=Oils+and+fluids&subcategory=Motorbike+oil",
+          "pack": "1 L",
+          "pack_price": 710,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "MJL lists Mobil Super 4T 20W-50 at ৳715 for 1 L and calls it a high-performance conventional oil. Oilco shows ৳710–715. The en-bd Mobil page that covered this grade returned HTTP 403, so the numbers are from the Caribbean Mobil Super 4T multi-grade PDS (generator date 01.12.2026; office footer still says 05-2020). That sheet says conventional mineral oil. For 20W-50 it meets API SJ and JASO MA2, and is recommended for applications requiring API SG. kv40 167, kv100 18.8, sulfated ash 0.96, pour -24, flash 242 (D92). No VI, HTHS, Noack or TBN. MJL blends in Bangladesh, so this Caribbean sheet may not be the local blend. JASO list has MOBIL SUPER MOTO 4T 20W-50 (Brazil, M055CLE011 and M055CLE013, MA2), which is not the same name as the Bangladesh 'Mobil Super 4T'. Not treated as a match. Mobil Super 4T 10W-40 is on this PDS but not on the MJL motorcycle shop."
+    },
+    {
+      "grade": "10W-40",
+      "id": "gulf-syntrac-4t-10w-40",
+      "name": "Gulf Syntrac 4T",
+      "sub": "1 L",
+      "price": 1000,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": "M001GOI461",
+      "jaso_note": "registered",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": 14.3,
+      "vi": 156,
+      "hths": null,
+      "flash": 240,
+      "pour": -33,
+      "noack": null,
+      "tbn": 7.2,
+      "sa": 0.8,
+      "datasheets": [
+        "datasheets/gulf/gulf-syntrac-4t-pds-2025.pdf"
+      ],
+      "datasheet_urls": [
+        "https://euassets.gulfoilltd.com/PDS-DPD/pds/Gulf%20Syntrac%204T_PDS_39_9.pdf"
+      ],
+      "datasheet_date": "2025-05",
+      "prices": [
+        {
+          "retailer": "KSA Motors",
+          "url": "https://ksamotorsbd.com/product/gulf-syntrac-4t-10w-40-full-synthetic/",
+          "pack": "1 L",
+          "pack_price": 1000,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BDBiker",
+          "url": "https://bdbiker.com/product/gulf-syntrac-4t-10w40/76",
+          "pack": "1 L",
+          "pack_price": 1200,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "KSA Motors lists it in stock at ৳1,000 and calls the same product a 'fully synthetic blend' in the description. BDBiker asks ৳1,200. Used 1000. PDS May 2025: advanced full synthetic series, API SN. 10W-40 column (middle of 5W-40 / 10W-40 / 10W-50): kv100 14.3, VI 156, flash 240 (D92), pour -33, TBN 7.2 (D2896), sulfated ash 0.80. kv40 not published. The on-file tick on the PDS is hard to align in the text extract; the JASO list itself has Gulf Syntrac 4T 10W-40, M001GOI461, MA2, Gulf Oil International. There is a separate Gulf Syntrac 4T Plus 10W-40 (M001GOI463). KSA's 'blend' wording disagrees with Gulf's 'full synthetic' PDS; type follows the PDS."
+    },
+    {
+      "grade": "20W-50",
+      "id": "gulf-pride-4t-plus-20w-50",
+      "name": "Gulf Pride 4T Plus",
+      "sub": "1 L",
+      "price": 530,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": "M001GOI437",
+      "jaso_note": "registered",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/gulf/gulf-pride-4t-plus-pds-2026-09.pdf",
+        "datasheets/gulf/gulf-pride-4t-plus-20w50-pds-jan25-rev05-pt.pdf"
+      ],
+      "datasheet_urls": [
+        "https://assets.gulfoilltd.com/brazil/files/2026-02/PDS-Gulf-Pride-4T-Plus-20W-50-JAN25-REV05.pdf"
+      ],
+      "datasheet_date": "2026-09",
+      "prices": [
+        {
+          "retailer": "BDBiker",
+          "url": "https://bdbiker.com/product/gulf-pride-4t-plus-20w50/77",
+          "pack": "1 L",
+          "pack_price": 530,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "MotorcycleValley",
+          "url": "https://www.motorcyclevalley.com/oil/brand/gulf/",
+          "pack": "1 L",
+          "pack_price": 450,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "BDBiker ৳530 for 1 L mineral, API SL, JASO MA2. MotorcycleValley still shows ৳450. Two Gulf sheets disagree, so the lab numbers are left null. International multi-grade sheet dated September 2026 (saved locally; the file was produced by dompdf on 5 Oct 2026 and I did not recover its download URL): 20W-50 is not in the sentence that calls 10W-30 and 10W-40 semi-synthetic, so 20W-50 is read as mineral; API SL, JASO MA2; kv100 18.7, VI 127, flash 243, pour -24, TBN 8.1, ash 1.13; kv40 not published. Brazil single-grade sheet, Jan 2025 rev 05, says mineral, API SL, JASO MA-2, kv100 17.87, VI 138, flash 240, pour -33, TBN 10.2, and does not give ash or kv40. JASO list: Gulf Pride 4T Plus 20W-50, M001GOI437, MA2. A different oil, Gulf Pride 4T Special 20W-50, is M001GOI469. Pride 4T Plus 10W-40 is on the list (M001GOI444) and on the international sheet as semi-synthetic, but I did not find it on sale in Bangladesh."
+    },
+    {
+      "grade": "10W-40",
+      "id": "castrol-power1-racing-4t-10w-40",
+      "name": "Castrol POWER1 Racing 4T",
+      "sub": "1 L",
+      "price": 1100,
+      "type": null,
+      "base": null,
+      "ester": null,
+      "api": null,
+      "jaso": null,
+      "jaso_code": null,
+      "jaso_note": "no number on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "KSA Motors",
+          "url": "https://ksamotorsbd.com/product/castol-power-racing-4t-10w-40-fully-synthetic/",
+          "pack": "1 L",
+          "pack_price": 1100,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "KSA Motors, in stock, ৳1,100 for 1 L, page modified 26 Nov 2026, titled full synthetic. No Castrol TDS for the 10W-40 Racing grade was saved, so type and every lab field are null. JASO list has Castrol POWER1 Racing 4T at 10W-50 (M044CAS531, MA) and 5W-40 (M044CAS532, MA), not 10W-40. POWER1 4T 10W-40 without the Racing name is on the list (M044CAS535 MA and M044CAS546 MA2) but that is a different oil and I did not find it on a Bangladesh shelf. MotorcycleValley still lists 'Castrol Power1 Racing 10W40 4T' at ৳900, which looks stale next to KSA's ৳1,100."
+    },
+    {
+      "grade": "20W-50",
+      "id": "castrol-activ-4t-20w-50",
+      "name": "Castrol Activ 4T",
+      "sub": "Imported from UAE · 1 L",
+      "price": 750,
+      "type": null,
+      "base": null,
+      "ester": null,
+      "api": null,
+      "jaso": null,
+      "jaso_code": null,
+      "jaso_note": "no number on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Oilco",
+          "url": "https://www.oilco.com.bd/products/CSB0003-1/castrol-activ-4t-20w-50-mineral-1l",
+          "pack": "1 L",
+          "pack_price": 750,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BDBiker",
+          "url": "https://bdbiker.com/product/gulf-pride-4t-plus-20w50/77",
+          "pack": "1 L",
+          "pack_price": 660,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Oilco sells CASTROL ACTIV 4T 20W-50 at ৳750 (list ৳760), tagged mineral, country of import UAE. The image filename on that page says SYNTHETIC-TECHNOLOGY. No Castrol PDS was downloaded (Castrol's PDS search lists Activ 4T 20W-50, code 458694, dated Feb 2025, but the file itself was not retrieved), so type and lab fields are null. Not on the JASO list. Activ 4T 10W-40 is on the list (M044CAS534 MA and M044CAS540 MA2) but that grade was not found on sale here. Activ 20W-40 is on Oilco and is out of grade. Castrol's Bangladesh automotive distributor on castrol.com is Rock Energy Limited; I did not find an REL price list."
+    },
+    {
+      "grade": "10W-40",
+      "id": "valvoline-4tech-ultimate-10w-40",
+      "name": "Valvoline 4Tech Ultimate",
+      "sub": "1 L",
+      "price": 730,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": "M091VCP105",
+      "jaso_note": "registered",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [
+        "https://www.valvolineglobal.com/en-asia/4t-ultimate/"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4tech-ultimate-10w40-full-synthetic",
+          "pack": "1 L",
+          "pack_price": 730,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4tech-ultimate-10w40-full-synthetic",
+          "pack": "1 L",
+          "pack_price": 570,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4tech-ultimate-10w40-full-synthetic",
+          "pack": "1 L",
+          "pack_price": 520,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "BikeBD's December 2026 page says regular price ৳730, also prints ৳570 and ৳520, and says out of stock. Used 730 because that is the stated regular price and the brand-list price. No viscosity datasheet found. Valvoline's Asia page calls 4Tech Ultimate 10W-40 a full synthetic oil meeting API SN and JASO MA2, which is why type, api and jaso are filled from that page rather than a TDS. JASO list: Valvoline 4 Tech Ultimate, Valvoline Cummins Private Ltd., M091VCP105, MA2, 10W-40. Bottle code not seen. Lab fields left null."
+    },
+    {
+      "grade": "20W-50",
+      "id": "valvoline-4t-premium-20w-50",
+      "name": "Valvoline 4T Premium",
+      "sub": "1 L",
+      "price": 430,
+      "type": null,
+      "base": null,
+      "ester": null,
+      "api": null,
+      "jaso": null,
+      "jaso_code": null,
+      "jaso_note": "no number on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4t-premium-20w-50",
+          "pack": "1 L",
+          "pack_price": 430,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4t-premium-20w-50",
+          "pack": "1 L",
+          "pack_price": 450,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "BikeBD December 2026 page: regular price ৳430, also shows ৳450, out of stock. The same page calls it a synthetic blend and API SN, and the stripped text also says mineral, so type, api and jaso are null. No maker TDS found. An Argentina Valvoline 4T Motorcycle Oil 20W-50 sheet (API SG, JASO MA, kv100 18.5) is a different product and was not used. Not on the JASO list. The India filings that do match are 4 Tech Ultimate 10W-40, Champ 4T 10W-30, and Fit 4T Eco 10W-30 and 20W-40."
+    },
+    {
+      "grade": "20W-50",
+      "id": "elf-moto-pro-4t-20w-50",
+      "name": "ELF Moto 4 Pro",
+      "sub": "1 L",
+      "price": 640,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": null,
+      "jaso": null,
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Oilco",
+          "url": "https://www.oilco.com.bd/all?brand=elf",
+          "pack": "1 L",
+          "pack_price": 640,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Oilco: ELF MOTO PRO 4T 20W-50 mineral 1 L, selling ৳640 against a ৳650 list price (local_price 650, discount about 1.5%). The product text claims API SG and JASO MA. Those claims are not copied into api/jaso because no TotalEnergies TDS for this Asia 'Moto 4 Pro' name was found. The name is not on the JASO list. ELF Moto Gold 10W-40 and ELF Moto Race 10W-40 are on the same Oilco page but marked out of stock and had no price. HI-PERF 4T 500 20W-50 has a July 2023 TDS (saved) but I did not find that grade on sale in Bangladesh; Autocare lists HI-PERF 4T 500 SN only in 20W-40."
+    },
+    {
+      "grade": "10W-40",
+      "id": "maxima-pro-plus-10w-40",
+      "name": "Maxima Pro Plus+",
+      "sub": "Made in USA · 1 L",
+      "price": 2200,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": "Yes",
+      "api": "SN Plus",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 89.3,
+      "kv100": 14.2,
+      "vi": 165,
+      "hths": null,
+      "flash": 207,
+      "pour": -36,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/maxima/maxima-pro-plus-4t-tds.pdf"
+      ],
+      "datasheet_urls": [
+        "https://maximaoils.ru/upload/iblock/ad9/8lmw3w26u03f1lzbgqlwt0wa4kzocwcc.pdf"
+      ],
+      "datasheet_date": "2020-01",
+      "prices": [
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/product/maxima-proplus-10w-40-full-synthetic-1-litre",
+          "pack": "1 L",
+          "pack_price": 2200,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Oilco",
+          "url": "https://www.oilco.com.bd/all?category=Oils+and+fluids&subcategory=Motorbike+oil",
+          "pack": "1 L",
+          "pack_price": 2200,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "LubeBD current price ৳2,200 (was ৳2,250), 1 L, in the product text. Oilco also shows ৳2,200. The saved sheet is the Pro Plus+ multi-grade TDS (Word file created 21 Jan 2020, hosted on maximaoils.ru). It says 100% synthetic, ester-fortified, exceeds API SN Plus and JASO MA2. 10W-40 column: kv40 89.3, kv100 14.2, VI 165, flash 207 (D92), pour -36. The 10W-30 column (65.6 / 10.8 / VI 156 / flash 205 / pour -42) matches the 10W-30 sheet already in this repo. No HTHS, Noack, TBN or ash. JASO list has Maxima FULL SYN 10W-40 (M001MAX313), DIABLO 4T 10W-40, LA PREMIUM 10W-40 and others, but not the name Pro Plus+. Not treated as a match, same as the 10W-30 Pro Plus+ code that was missing from the list. The 2020 date may be older than bottles now in shops. Pro Plus+ 20W-50 is on this sheet (kv40 133.4, kv100 18.6, VI 157, flash 218, pour -36) but I did not find it on sale in Bangladesh."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Shell Advance AX7 10W-40",
+      "grade": "10W-40",
+      "reason": "Not on the current Ranks Petroleum Bangladesh catalogue. A 2018 SM/MA2 TDS was downloaded but not used. Japan JASO filings M081RAY006 and M081RAY009 exist."
+    },
+    {
+      "name": "Shell Advance AX5 10W-40",
+      "grade": "10W-40",
+      "reason": "Not on the Bangladesh catalogue. JASO list has it only as a Japan filing, M081RAY008, MA."
+    },
+    {
+      "name": "Shell Advance AX5 Scooter 10W-30",
+      "grade": "10W-30",
+      "reason": "On the RKPL catalogue (0.8 L, ৳640) but it is a scooter oil, outside these grades."
+    },
+    {
+      "name": "Mobil Super Moto Scooter 10W-40",
+      "grade": "10W-40",
+      "reason": "On the MJL shop at ৳835 for 0.8 L. Scooter oil, JASO MB, not MA."
+    },
+    {
+      "name": "Mobil Super 4T 10W-40",
+      "grade": "10W-40",
+      "reason": "On the global Mobil Super 4T PDS but not listed on MJL's Bangladesh motorcycle shop."
+    },
+    {
+      "name": "Castrol Activ 4T 20W-40",
+      "grade": "20W-40",
+      "reason": "On Oilco at about ৳800–850. Wrong grade."
+    },
+    {
+      "name": "Castrol POWER1 4T 10W-40",
+      "grade": "10W-40",
+      "reason": "On the JASO list (M044CAS535 MA, M044CAS546 MA2) but not found on a Bangladesh shelf. The oil on sale is POWER1 Racing 10W-40."
+    },
+    {
+      "name": "Castrol GTX 20W-50 and Magnatec 10W-40",
+      "grade": "20W-50",
+      "reason": "Car oils on Oilco, not motorcycle JASO MA oils."
+    },
+    {
+      "name": "Gulf Pride 4T Plus 10W-40",
+      "grade": "10W-40",
+      "reason": "On the JASO list (M001GOI444, MA2) and on the international PDS as semi-synthetic. No Bangladesh price found. 20W-40 and 10W-30 are sold and are out of grade."
+    },
+    {
+      "name": "Gulf Pride Scooter",
+      "grade": "10W-40",
+      "reason": "JASO MB scooter oil."
+    },
+    {
+      "name": "ELF Moto Gold 10W-40 and ELF Moto Race 10W-40",
+      "grade": "10W-40",
+      "reason": "Listed on Oilco but marked out of stock, with no price on the page."
+    },
+    {
+      "name": "ELF Evolution and diesel oils",
+      "grade": "10W-40",
+      "reason": "Car and diesel oils, not motorcycle MA oils."
+    },
+    {
+      "name": "TotalEnergies HI-PERF 4T 500 20W-50",
+      "grade": "20W-50",
+      "reason": "July 2023 TDS saved (API SL, JASO code on the sheet M033TOL363, which is not on the Nov 2026 list; the name HI-PERF 4T 500 20W-50 is filed as M033TEL107, TEL108 and TEL110). Not found on sale in Bangladesh. The HI-PERF 4T 500 listing found here is 20W-40."
+    },
+    {
+      "name": "TotalEnergies HI-PERF 4T 700 10W-40",
+      "grade": "10W-40",
+      "reason": "On the JASO list (M033TEL207, MA2). No Bangladesh price found."
+    },
+    {
+      "name": "Repsol Moto Sport / Rider / Sintetico 10W-40 and 20W-50",
+      "grade": "10W-40",
+      "reason": "A search snippet of shop.rmautomobiles.com listed several Repsol moto oils, but the page returned HTTP 406 and was not verified. MotorcycleValley prices look stale. Left out rather than use an unverified shop. A 2018 Moto Sport TDS was saved and not used."
+    },
+    {
+      "name": "AMSOIL 100% Synthetic 4T Performance 10W-40 and 20W-50",
+      "grade": "10W-40",
+      "reason": "A search snippet gave automods.com.bd at ৳1,750, but opening that URL showed no product and no price. The I3348 April 2023 data sheet was saved. JASO list has only the 10W-40 (M001AMS004, MA2), not the 20W-50. Not included without a confirmed Bangladesh price."
+    },
+    {
+      "name": "Maxima Pro Plus+ 20W-50",
+      "grade": "20W-50",
+      "reason": "On the Pro Plus+ TDS. No Bangladesh price found."
+    },
+    {
+      "name": "Valvoline Champ 4T 20W-40 and 4T Premium 10W-30",
+      "grade": "20W-40",
+      "reason": "On BikeBD. Wrong grades. Champ 10W-30 and Fit 4T Eco are the India JASO filings, not these two grades."
+    }
+  ],
+  "doubts": [
+    "Ranks Petroleum's Shell estore (estore.rkpl.com.bd) returned HTTP 500 when opened directly on 1 Dec 2026. AX5 20W-50 at ৳735 and Long Ride 10W-40 at ৳1,080 come from catalogue renders earlier the same day. Ultra's official price was not on the card.",
+    "Shell Advance Long Ride 10W-40 has no saved datasheet. A 2019 TDS is cited by LubriCare (API SN, JASO MA2, kv100 14.2, flash 235, pour -33) and was not copied.",
+    "Mobil Super 4T 20W-50 numbers are from the Caribbean multi-grade PDS because mobil.com/en-bd returned HTTP 403. MJL blends Mobil in Bangladesh, so the local oil may differ. The API row was checked on a rendered page: 20W-50 meets SJ, and is only recommended for SG.",
+    "Mobil 1 Racing flash point 204 °C is Pensky-Martens closed cup (ASTM D93), not COC.",
+    "Gulf Pride 4T Plus 20W-50 has two Gulf sheets that do not agree (international Sept 2026 kv100 18.7, VI 127, flash 243, pour -24, TBN 8.1, ash 1.13; Brazil Jan 2025 kv100 17.87, VI 138, flash 240, pour -33, TBN 10.2). Lab fields are null. The international file in datasheets/gulf was produced by dompdf and its original URL was not recovered.",
+    "Gulf Syntrac on KSA is described as a fully synthetic blend. Gulf's May 2025 PDS says advanced full synthetic. Type follows the PDS.",
+    "Castrol Activ 20W-50 is labelled mineral on Oilco and synthetic-technology in the image filename. No PDS was downloaded, so type is null. Castrol's PDS index has Activ 4T 20W-50, code 458694, 6 Feb 2025.",
+    "Castrol POWER1 Racing 10W-40 has a Bangladesh price and no saved TDS. JASO Racing filings are 5W-40 and 10W-50 only.",
+    "Valvoline 4Tech Ultimate is out of stock on BikeBD and the same page shows ৳730, ৳570 and ৳520. API SN / full synthetic / MA2 come from Valvoline's Asia product page, not a TDS.",
+    "Valvoline 4T Premium 20W-50 is out of stock. BikeBD calls it both a synthetic blend and mineral. No TDS.",
+    "ELF Moto 4 Pro's API SG and JASO MA claims are only on the Oilco description. ELF Moto Gold 10W-40 and Moto Race 10W-40 are listed and out of stock.",
+    "Maxima Pro Plus+ sheet is dated January 2020. The JASO list has Maxima full-synthetic 10W-40 under other names (FULL SYN, M001MAX313), not Pro Plus+.",
+    "AMSOIL 4T Performance 10W-40 is on the JASO list (M001AMS004) and the I3348 sheet is saved, but no Bangladesh price could be confirmed.",
+    "Repsol moto oils may be on sale at RM Automobiles in Dhaka. The shop returned HTTP 406, so they were left out."
+  ]
+}

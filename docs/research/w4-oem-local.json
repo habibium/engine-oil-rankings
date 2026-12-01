@@ -1,0 +1,692 @@
+{
+  "worker": "w4-oem-local",
+  "brands": [
+    "Pro Honda",
+    "Yamalube",
+    "Suzuki Ecstar",
+    "Bajaj",
+    "TVS Tru4",
+    "Hero",
+    "Runner",
+    "Lifan",
+    "Kawasaki",
+    "Jamuna Oil",
+    "Padma Oil",
+    "Meghna Petroleum",
+    "Eastern Lubricants",
+    "Omera (MJL)",
+    "Essenza",
+    "Proveo",
+    "Tribo",
+    "BNO (Lub-rref)"
+  ],
+  "oils": [
+    {
+      "grade": "10W-40",
+      "id": "yamalube-4t-semi-synthetic",
+      "name": "Yamalube 4T Semi Synthetic",
+      "sub": "Made in Singapore",
+      "price": 890,
+      "type": "semi",
+      "base": "Synthetic blend, group not stated",
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed MA2; list has YAMALUBE SEMI SYN 10W-40 MA2 (M081YMC824) and YAMALUBE 4T SEMI SYNTHETIC 10W-40 MA (M081YMC857); bottle code not seen",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/product/yamalube-4t-semi-synthetic-10w40-engine",
+          "pack": "1 L",
+          "pack_price": 890,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Rokomari",
+          "url": "https://www.rokomari.com/product/358534/yamalube-10w-40-semi-synthetic-engine-oil-for-yamaha-motorcycles",
+          "pack": "1 L",
+          "pack_price": 934,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "ACI Motors is the Yamaha distributor. Ayan lists this bottle as semi-synthetic, API SP, JASO MA2, made in Singapore, list price ৳940, selling ৳890, in stock. API SP is the shop table, not a Yamaha datasheet, so api is null. The 2020 EU Yamalube brochure semi-synthetic 10W-40 (API SG, JASO MA2, code M081YMC692, kv40 95.8, kv100 14.3, VI 155, flash 232, pour -36, TBN 6.83) was not used: that sheet does not match a Singapore API SP oil. MotorcycleValley directory shows ৳830–840."
+    },
+    {
+      "grade": "10W-40",
+      "id": "yamalube-optima-prime",
+      "name": "Yamalube Optima Prime",
+      "sub": "1 L",
+      "price": 685,
+      "type": "mineral",
+      "base": "Mineral, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA",
+      "jaso_code": null,
+      "jaso_note": "registered; SL/MA 10W-40 filings M081YMC812 and M081YMC826. A separate YAMALUBE 4T OPTIMA PRIME 10W-40 MA2 filing is M081YMC754. Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "The Redliner",
+          "url": "https://theredliner.com.bd/product/yamalube-optima-prime-mineral-10w40-1l/",
+          "pack": "1 L",
+          "pack_price": 685,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/product/yamalube-4t-semi-synthetic-10w40-engine",
+          "pack": "1 L",
+          "pack_price": 665,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/product/yamalube-4t-min-10w-40-mineral-1-litre/",
+          "pack": "1 L",
+          "pack_price": 735,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No Optima Prime datasheet found. API SL is taken from the JASO filing name 'OPTIMA PRIME SL/MA' and from Bangladesh listings that say SL. Ayan's mineral 10W-40 (ACI Motors) is ৳665, list ৳685. LubeBD titles the ৳735 bottle '4T Min' but the image file is named Optima. Rokomari's generic 'Yamalube 10W-40 Mineral' is ৳770 (https://www.rokomari.com/product/358532/yamalube-10w-40-mineral-engine-oil-for-yamaha-motorcycles). EU brochure mineral 10W-40 figures were not copied onto this Asian product. price uses the Redliner / Ayan list figure of 685."
+    },
+    {
+      "grade": "10W-40",
+      "id": "yamalube-super-sport",
+      "name": "Yamalube Super Sport",
+      "sub": "Made in India",
+      "price": 1250,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; YAMALUBE SUPER SPORT 10W-40 MA2 is on the list (M081YMC763, M081YMC906, M081YMC913, M081YMC934). Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "OilCō",
+          "url": "https://www.oilco.com.bd/products/YMLB0003-1/yamalube-super-sport-10w-40-full-synthetic-1l",
+          "pack": "1 L",
+          "pack_price": 1250,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "The Redliner",
+          "url": "https://theredliner.com.bd/product/yamalube-super-sport-full-synthetic-10w40-1l/",
+          "pack": "1 L",
+          "pack_price": 1300,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "OilCō says full synthetic, JASO MA2, country of origin India. No Super Sport datasheet with lab numbers was found. Rokomari shows a 'Yamalube Super Sport' card at ৳1,390 on related-product blocks. LubeBD also lists 'Yamalube 4T SYN 10W-40 Full Synthetic' at ৳1,130 (was ৳1,250); the shop photo filename is a scooter bottle, so it was not entered as a separate oil."
+    },
+    {
+      "grade": "10W-40",
+      "id": "yamalube-rs4gp",
+      "name": "Yamalube RS4GP",
+      "sub": "1 L",
+      "price": 2015,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": "M081YMC660",
+      "jaso_note": "registered; 2020 brochure code M081YMC660 is not on the 1 Nov 2026 list. Current YAMALUBE RS4GP 10W-40 MA2 filings include M081YMC040, M081YMC782, M081YMC819 and M081YMC914",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": 14.06,
+      "vi": 167,
+      "hths": null,
+      "flash": 236,
+      "pour": -40,
+      "noack": null,
+      "tbn": 5.93,
+      "sa": null,
+      "datasheets": [
+        "datasheets/yamalube/yamalube-4t-lineup-brochure-2020-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://cdn.marinshopen.se/images/artiklar/2020_yam_dealerbrochure_ylb_eu-en_print.pdf"
+      ],
+      "datasheet_date": "2020",
+      "prices": [
+        {
+          "retailer": "The Redliner",
+          "url": "https://theredliner.com.bd/product/yamalube-rs4gp-racing-10w40/",
+          "pack": "1 L",
+          "pack_price": 2015,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Rokomari",
+          "url": "https://www.rokomari.com/product/358534/yamalube-10w-40-semi-synthetic-engine-oil-for-yamaha-motorcycles",
+          "pack": "1 L",
+          "pack_price": 1999,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/product/yamalube-racing-4t-10w-40-1-litre/",
+          "pack": "1 L",
+          "pack_price": 1850,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Lab figures are from Yamaha's 2020 EU Yamalube brochure table for RS4GP 10W-40 (API SL, JASO MA2, density 0.85, kv100 14.06, VI 167, flash 236, pour -40, TBN 5.93). kv40 is not in that table. The brochure does not say ester for RS4GP; ester is a different EU oil, 4-R. The brochure does not print the words fully synthetic on the RS4GP page; type synthetic follows Yamaha USA's description of RS4GP as its synthetic flagship (https://yamaha-motor.com/p/yamalube-10w-40-gp-racing-spec-full-synthetic-rs4gp-32-oz). Bangladesh stock may be a later filing than the 2020 table. Rokomari's ৳1,999 is a 'Racing' card on a related-product block, not a dedicated page. LubeBD's ৳1,850 'Racing 4T' is probably this oil but the title does not say RS4GP. MotorcycleValley directory lists ৳2,000."
+    },
+    {
+      "grade": "10W-40",
+      "id": "suzuki-ecstar-r5000",
+      "name": "Suzuki Ecstar R5000",
+      "sub": "1 L",
+      "price": 670,
+      "type": "mineral",
+      "base": "Mineral, group not stated",
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; SUZUKI ECSTAR R5000 10W-40 MA2 is on the list (M081SMC027, M081SMC047, M081SMC049, M081SMC052, M081SMC055). MA and MB 10W-40 filings also exist. Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [
+        "https://store.suzukicycles.com/p/ecstar-r5000-mineral-oil-1-gallon-10w40"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Right Stop",
+          "url": "https://rightstopbd.com/product/ecstar-5000-mineral-10w-40-1l/",
+          "pack": "1 L",
+          "pack_price": 670,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/public/product/ecstar-10w-40-minarel-engine-oil-for-suzuki-bike-qmbzs",
+          "pack": "1 L",
+          "pack_price": 650,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "OilCō",
+          "url": "https://www.oilco.com.bd/all?brand=suzuki",
+          "pack": "1 L",
+          "pack_price": 870,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No R5000 TDS with lab numbers was found. The 2021 ECSTAR Europe catalogue covers R7000 and R9000 only. Suzuki USA calls R5000 a mineral oil that exceeds JASO MA2. Rancon Motorbikes is the distributor; Ayan's 'manufactured in Rancon Bangladesh' field is the seller's label, not a blending claim. Ayan list price is ৳670, selling price ৳650. price uses 670. OilCō shows ৳870 (struck ৳850)."
+    },
+    {
+      "grade": "10W-40",
+      "id": "suzuki-ecstar-r7000",
+      "name": "Suzuki Ecstar R7000",
+      "sub": "1.3 L ৳1,250",
+      "price": 962,
+      "type": "semi",
+      "base": "Semi-synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA",
+      "jaso_code": null,
+      "jaso_note": "registered; 2021 catalogue says JASO MA. List has R7000 10W-40 as MA (M081SMC031, M081SMC042, M081SMC057, M081SMC059) and MA2 (M081SMC034, M081SMC051), plus an MB filing. Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/suzuki/ecstar-product-catalog-en-2021.pdf"
+      ],
+      "datasheet_urls": [
+        "https://ecstareurope.com/pdf/Ecstar_product_catalog_EN.pdf"
+      ],
+      "datasheet_date": "2021-09",
+      "prices": [
+        {
+          "retailer": "Right Stop",
+          "url": "https://rightstopbd.com/product/ecstar-7000-semi-synthetic-10w-40-1-3l/",
+          "pack": "1.3 L",
+          "pack_price": 1250,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Catalogue typical properties are SAE 10W-40, JASO MA, API SN, quality Semi Synthesis. No viscosity, flash, pour or TBN in that catalogue. price is 1250/1.3 rounded to ৳962 per litre. Only one current shop price was found."
+    },
+    {
+      "grade": "10W-40",
+      "id": "suzuki-ecstar-r9000",
+      "name": "Suzuki Ecstar R9000",
+      "sub": "1.3 L ৳1,550",
+      "price": 1192,
+      "type": "semi",
+      "base": "Synthetic technology, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA",
+      "jaso_code": null,
+      "jaso_note": "registered; 2021 catalogue says JASO MA. List has R9000 10W-40 MA2 (M081SMC025, M081SMC046) and MA (M081SMC041, M081SMC058). Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/suzuki/ecstar-product-catalog-en-2021.pdf"
+      ],
+      "datasheet_urls": [
+        "https://ecstareurope.com/pdf/Ecstar_product_catalog_EN.pdf"
+      ],
+      "datasheet_date": "2021-09",
+      "prices": [
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/product/suzuki-4t-ecstar-r9000-10w-40-full-synthetic-1-3-liter/",
+          "pack": "1.3 L",
+          "pack_price": 1550,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Right Stop",
+          "url": "https://rightstopbd.com/product/ecstar-9000-full-synthetic-10w-40-1-3l/",
+          "pack": "1.3 L",
+          "pack_price": 1400,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "The 2021 ECSTAR Europe catalogue labels R9000 quality as Synthesis Technology, API SN, JASO MA, SAE 10W-40, with no viscosity or flash figures. That wording is why type is semi. Suzuki Motorrad Germany calls the same name fully synthetic (https://motorrad.suzuki.de/service-und-zubehoer/ecstar-suzuki) and Bangladesh shops title it full synthetic. No viscosity table was found. price is LubeBD's ৳1,550 for 1.3 L, 1550/1.3 rounded to ৳1,192 per litre (struck price ৳1,650). Right Stop is ৳1,400 for 1.3 L, about ৳1,077 per litre."
+    },
+    {
+      "grade": "10W-40",
+      "id": "essenza-sintetica-tour-4t",
+      "name": "Essenza Sintetica Tour 4T",
+      "sub": "1 L",
+      "price": 800,
+      "type": "semi",
+      "base": "Group II",
+      "ester": null,
+      "api": null,
+      "jaso": null,
+      "jaso_code": null,
+      "jaso_note": "no grade-specific class; Tour line brochure lists API SL or SN and JASO MA or MA2 across several grades. Not on the JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/essenza/essenza-motorcycle-oils-brochure-2018-05.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.essenzalubricants.it/wp-content/uploads/2018/05/2.2018-MCO-brochure-website.pdf"
+      ],
+      "datasheet_date": "2018-05",
+      "prices": [
+        {
+          "retailer": "Alter Energy Solution",
+          "url": "https://alterenergybd.com/item/1986/essenza-sintetica-tour-4t-10w-40-engine-oil-semi-synthetic-1l/",
+          "pack": "1 L",
+          "pack_price": 800,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Italco brochure (May 2018): Tour 4T uses semi-synthetic and mineral Group II base oils; the line's grades include 10W-40 and 20W-50, and the line's spec list is API SL, API SN, JASO MA, MA2. No typical viscosity table and no single class for this grade, so api, jaso and lab fields are null. Bangladesh sellers call Sintetica Tour semi-synthetic. Alter Energy current price ৳800 (was ৳1,250). A Gooddeal index showed ৳780 but that site returned HTTP 500 when opened. eproyojon lists the same oil as sold out. Essenza is not a Bangladeshi blender; bottles here are the Italco brand. One older local listing ties a different Essenza grade to Hamko Group. Not on the JASO filed-oil list."
+    },
+    {
+      "grade": "20W-50",
+      "id": "bajaj-dts-i-4t-premium",
+      "name": "Bajaj DTS-i 4T Premium",
+      "sub": "Made in India",
+      "price": 570,
+      "type": "mineral",
+      "base": "Group II",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": "17.5-18.5",
+      "vi": "≥120",
+      "hths": null,
+      "flash": "≥220",
+      "pour": "≤-21",
+      "noack": null,
+      "tbn": "≥7.4",
+      "sa": null,
+      "datasheets": [
+        "datasheets/bajaj/hp-bajaj-dts-i-10000-20w40-20w50-pds.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.hplubricants.in/sites/default/files/HP%20BAJAJ%20DTS-i%2010000.pdf"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/product/yamalube-4t-semi-synthetic-10w40-engine",
+          "pack": "1 L",
+          "pack_price": 570,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "GripBlack",
+          "url": "https://gripblack.com/product/bajaj-dts-i-4t-premium-20w50-1l",
+          "pack": "1 L",
+          "pack_price": 790,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Uttara Motors is the Bajaj distributor; no Uttara price list was found. Ayan ৳570 (list ৳600, in stock). GripBlack ৳790 (was ৳1,020, in stock) and says it buys from the authorised importer. MotorcycleValley directory ৳550. Lab figures are specification bands from HPCL's HP BAJAJ DTS-i 10000 sheet for the 20W-50 grade (Group II, API SL, JASO MA2), not a single typical value. Shops describe the Bangladesh bottle as mineral, API SL, JASO MA2, imported from India, which matches that sheet, but the blender of the bottle here was not confirmed and a 2026 Bajaj Pulsar NS200 manual specifies API SN for DTS-i 20W50. No Bajaj or HP DTS-i filing is on the JASO list. 1.2 L packs are also sold; those pages were not saved. price uses Ayan's ৳570. HP is another worker's brand; this entry is the Bajaj-labelled oil."
+    },
+    {
+      "grade": "20W-50",
+      "id": "bno-bike-4t",
+      "name": "BNO Bike-4T",
+      "sub": "Made in Bangladesh",
+      "price": 500,
+      "type": "mineral",
+      "base": "Mineral, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 176.6,
+      "kv100": 19.45,
+      "vi": 125,
+      "hths": null,
+      "flash": 242,
+      "pour": "≤-24",
+      "noack": null,
+      "tbn": 7.1,
+      "sa": null,
+      "datasheets": [
+        "datasheets/bno/bno-bike-4t-pds-2023-06.pdf"
+      ],
+      "datasheet_urls": [
+        "http://lub-rref.com/pds/PDS%20008%20BNO%20Bike%204T.pdf"
+      ],
+      "datasheet_date": "2023-06",
+      "prices": [
+        {
+          "retailer": "BSCIC e-Market (Lub-rref shop)",
+          "url": "https://bscicemarket.gov.bd/shop/BNO-Lubricants-542",
+          "pack": "1 L assumed",
+          "pack_price": 500,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Lub-rref (Bangladesh) PLC, Chattogram. PDS/008 revision 09, 15 June 2023. The 20W-50 column: kv40 176.6, kv100 19.45, VI 125.0, flash 242, pour Max. -24 so pour is ≤-24, TBN 7.10. API SL and JASO MA2 are claims; BNO is not on the JASO list. The same sheet also publishes 10W-40, 20W-40, 15W-40 and 5W/10W-30. The BSCIC listing, at Lub-rref's own estate address, shows ৳500 for 'Bike 4T (20W-50)' and does not print the volume. Neighbouring oils on that page are ৳2,170 and ৳2,390. The PDS pack list includes 1 L (24×1), so ৳500 is treated as 1 L. Confirm the pack before ranking. Not energy-conserving; that remark on the sheet is only for the 5W/10W-30 grade."
+    },
+    {
+      "grade": "20W-50",
+      "id": "essenza-powerful-tour-4t",
+      "name": "Essenza Powerful Tour 4T",
+      "sub": "1 L",
+      "price": 630,
+      "type": "mineral",
+      "base": "Group II",
+      "ester": null,
+      "api": null,
+      "jaso": null,
+      "jaso_code": null,
+      "jaso_note": "no grade-specific class; Tour line brochure lists API SL or SN and JASO MA or MA2. Not on the JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/essenza/essenza-motorcycle-oils-brochure-2018-05.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.essenzalubricants.it/wp-content/uploads/2018/05/2.2018-MCO-brochure-website.pdf"
+      ],
+      "datasheet_date": "2018-05",
+      "prices": [
+        {
+          "retailer": "Gooddeal / Essenza Lubricant, Dhaka",
+          "url": "https://www.gooddeal.com.bd/product/essenza-powerful-tour-4t-20w-50-mineral-motorbike-engine-oil-1l",
+          "pack": "1 L",
+          "pack_price": 630,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Seller page describes a 4-stroke motorcycle oil and showed 9 available at ৳630. The 2018 Tour 4T brochure is the only maker document found: mineral and semi-synthetic Group II, no typicals, and the spec list is shared across 10W-30, 10W-40, 20W-40, 10W-50 and 20W-50. Bangladesh marketing calls Powerful Tour mineral and Sintetica Tour semi-synthetic. Gooddeal's own site returned HTTP 500 on a later direct fetch; the product page content came back through search. No JASO filing."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Pro Honda Mineral and Full Synthetic",
+      "grade": "10W-30",
+      "reason": "Bangladesh Honda's genuine-lube page lists only 10W-30 (mineral ৳710–800, full synthetic ৳1,420). No 10W-40 or 20W-50."
+    },
+    {
+      "name": "Yamalube 20W-40 mineral and semi-synthetic",
+      "grade": "20W-40",
+      "reason": "Sold by ACI (Redliner mineral ৳550 sold out; MotorcycleValley semi-synthetic ৳840) but the grade is outside this task."
+    },
+    {
+      "name": "Yamalube Optima Scooter",
+      "grade": "10W-40",
+      "reason": "JASO MB scooter oil. Redliner 800 ml ৳615. JASO filings are MB."
+    },
+    {
+      "name": "Yamalube Sporty Premium",
+      "grade": "10W-40",
+      "reason": "BikeBD lists ৳1,180 but the page updated August 2026 is out of stock, and the same page calls it both semi-synthetic and fully synthetic. JASO filing YAMALUBE SPORTY PREMIUM 10W-40 is SL/MA fully synthetic (M081YMC814), not MA2. No in-stock price."
+    },
+    {
+      "name": "Yamalube 4-R Fully Synthetic Performance",
+      "grade": "10W-40",
+      "reason": "EU brochure ester oil (API SG, JASO MA2, M081YMC693). No Bangladesh listing under this name."
+    },
+    {
+      "name": "Suzuki 4-stroke",
+      "grade": "20W-40",
+      "reason": "OilCō ৳650 and BikeBD ৳500. Wrong grade. Not Ecstar R-series."
+    },
+    {
+      "name": "Suzuki Ecstar R5000",
+      "grade": "20W-50",
+      "reason": "On the JASO list (M081SMC048, M081SMC050, MA2) but no Bangladesh shop listing found."
+    },
+    {
+      "name": "TVS Tru4",
+      "grade": "10W-30",
+      "reason": "Bangladesh listings are 10W-30 only (semi-synthetic about ৳450–500/L, full synthetic 1.2 L about ৳900–1,230). No 10W-40 or 20W-50 shop listing. JASO has TVS TRU4 DURALIFE 20W-50 (M091TRU015) but that grade was not found on sale here."
+    },
+    {
+      "name": "Hero 4T",
+      "grade": "10W-30",
+      "reason": "Only Hero 10W-30 mineral found (about ৳450–480 for 900 ml). JASO has Hero 20W-50 filings (4T Plus, Mileage Pro, Power Pro) but no Bangladesh 20W-50 or 10W-40 listing."
+    },
+    {
+      "name": "Runner Servo 20W-50",
+      "grade": "20W-50",
+      "reason": "The workshop oil sold for Runner bikes is Servo (Indian Oil), which is another worker's brand. SMJ Bikes about ৳600/L. Not researched here."
+    },
+    {
+      "name": "Lifan genuine oil",
+      "grade": "10W-40",
+      "reason": "No Lifan-branded 10W-40 or 20W-50 found in Bangladesh shops."
+    },
+    {
+      "name": "Kawasaki 10W-40 4-stroke",
+      "grade": "10W-40",
+      "reason": "MotorcycleValley still shows ৳1,190 and ৳1,200, but the price date on the page is 2022-09-10. No current retailer listing found."
+    },
+    {
+      "name": "Omera Motorcycle Oil 4T",
+      "grade": "10W-30",
+      "reason": "MJL's own motorcycle oils on omera.com.bd are 10W-30 and 20W-40, both API SL / JASO MA2, Group II. Neither grade is in this task. No 10W-40 or 20W-50."
+    },
+    {
+      "name": "Jamuna, Padma, Meghna, Eastern Lubricants own 4T oils",
+      "grade": "10W-40",
+      "reason": "No own-brand JASO MA motorcycle 10W-40 or 20W-50 found. Jamuna's lubricant venture is MJL (Mobil and Omera). Padma has handled Total. Meghna has handled BP. Those brands belong to other workers or are car oils."
+    },
+    {
+      "name": "Proveo 4T 10W-40 ROAD",
+      "grade": "10W-40",
+      "reason": "JASO filing M216ACI001 (MA2) is Advanced Chemical Industry in Béja, Tunisia (proveo-lubrifiants.com), not Bangladesh's ACI. No Bangladesh retail price."
+    },
+    {
+      "name": "Tribo Lubricants Hypermax 4T",
+      "grade": "20W-50",
+      "reason": "JASO filing M971AAW112 is Golden International Lubricants LLC. No Bangladesh shop listing. TriboDyn is a US brand and was not found here either."
+    },
+    {
+      "name": "BNO Bike 1",
+      "grade": "10W-40",
+      "reason": "PDS exists (API SN, JASO MA2, synthetic, kv40 85.50, kv100 14.20, VI 172.3, flash 232, pour ≤-30, TBN 7.31, revision 15 Sep 2019) but no retail price. The sheet also says this grade is energy conserving, which conflicts with a wet-clutch MA2 oil. Not on the JASO list. PDF saved at datasheets/bno/bno-bike-1-10w-40-sn-pds-2019-09.pdf."
+    },
+    {
+      "name": "BNO Bike-4T",
+      "grade": "10W-40",
+      "reason": "On the same 2023 PDS (kv40 95.18, kv100 13.75, VI 147.1, flash 236, pour ≤-30, TBN 7.10, API SL, JASO MA2) but the only priced Bike-4T listing found is the 20W-50."
+    },
+    {
+      "name": "Essenza Sintetica 4T XR",
+      "grade": "10W-40",
+      "reason": "Fully synthetic Group IV plus ester in the 2018 brochure, but Gooddeal shows ৳1,150 with 0 available and eproyojon shows sold out."
+    },
+    {
+      "name": "Essenza Powerful SMO and G Super",
+      "grade": "20W-50",
+      "reason": "Gooddeal lists SMO 1 L at ৳650 and G Super 5 L at ৳2,700. No motorcycle JASO claim found; treated as not confirmed bike oils."
+    },
+    {
+      "name": "BP Super V",
+      "grade": "20W-50",
+      "reason": "Sold in Bangladesh (Ayan about ৳720) but listings say API CF/SF, a diesel/petrol car oil, not JASO MA."
+    }
+  ],
+  "unassigned_leads": [
+    {
+      "name": "Lubrex Race 4T",
+      "grade": "10W-40",
+      "url": "https://www.bikebd.com/motorcycle/category/engine-Oil"
+    },
+    {
+      "name": "Lubrex Race 4T",
+      "grade": "20W-50",
+      "url": "https://www.bikebd.com/motorcycle/category/engine-Oil"
+    },
+    {
+      "name": "Bizol Moto",
+      "grade": "10W-40",
+      "url": "https://www.motorcyclevalley.com/oil/info/oil-price/"
+    },
+    {
+      "name": "Bizol Moto JASO MA",
+      "grade": "20W-50",
+      "url": "https://www.motorcyclevalley.com/oil/info/oil-price/"
+    },
+    {
+      "name": "Rowe Hightec Formula TS-Z 4T",
+      "grade": "10W-40",
+      "url": "https://www.oilco.com.bd/products/YMLB0003-1/yamalube-super-sport-10w-40-full-synthetic-1l"
+    },
+    {
+      "name": "Lucas 4T",
+      "grade": "20W-50",
+      "url": "https://ayanmotors.com/public/product/ecstar-10w-40-minarel-engine-oil-for-suzuki-bike-qmbzs"
+    },
+    {
+      "name": "PTT",
+      "grade": "10W-40",
+      "url": "https://www.bikebd.com/motorcycle/yamalube-sporty-premium-10w40"
+    },
+    {
+      "name": "Codex synthetic blended",
+      "grade": "20W-50",
+      "url": "https://ayanmotors.com/public/product/ecstar-10w-40-minarel-engine-oil-for-suzuki-bike-qmbzs"
+    }
+  ],
+  "doubts": [
+    "BNO Bike-4T ৳500 on the BSCIC shop does not state the pack volume. It is treated as 1 L because the PDS includes a 1 L pack and the other oils on that page cost about ৳2,200.",
+    "Bajaj 1 L prices run from about ৳550 to ৳790. The recorded price is Ayan's ৳570. GripBlack, which says it buys from the authorised importer, charges ৳790. Uttara Motors did not publish a price.",
+    "HPCL's DTS-i 10000 sheet may not be the blender of the bottle now sold in Bangladesh. The 2026 Bajaj manual asks for API SN, while shops and the HP sheet say API SL. The recorded figures are HP's min/max bands.",
+    "Ecstar R9000 is Synthesis Technology on the 2021 Europe catalogue (recorded as semi) and fully synthetic on Suzuki Germany and on Bangladesh shops.",
+    "Ecstar R5000 shop prices are ৳650, ৳670 and ৳870. The recorded price is ৳670.",
+    "Yamalube Singapore semi-synthetic is API SP on the Ayan table. The only Yamaha spec table found is the 2020 EU semi-synthetic, which is API SG, so those numbers were not used.",
+    "LubeBD's Yamalube Racing 4T at ৳1,850 and 4T SYN at ৳1,130 may be RS4GP and Super Sport under different titles. They were not given their own rows.",
+    "Essenza Gooddeal prices for the 20W-50 were taken from a search extraction of the product page after a direct fetch of the shop returned HTTP 500.",
+    "No current Kawasaki, Hero 20W-50, TVS 20W-50, Lifan, Tribo or Proveo price was found in Bangladesh."
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "worker": "w5-leads",
+  "brands": ["Lubrex", "Bizol", "Rowe", "Lucas", "Codex"],
+  "oils": [
+    {
+      "grade": "20W-50",
+      "id": "lubrex-race-4t-nano-max",
+      "name": "Lubrex Race 4T Nano Max",
+      "sub": "Made in UAE",
+      "price": 780,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": "SM",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 199.6,
+      "kv100": 20.4,
+      "vi": "≥120",
+      "hths": null,
+      "flash": "≥220",
+      "pour": "≤-24",
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/lubrex/lubrex-race-4t-nano-max-tds-2024-03.pdf",
+        "datasheets/lubrex/lubrex-race-4t-nano-max-20w50-msds-2025-01.pdf"
+      ],
+      "datasheet_urls": [
+        "https://lubrex.net/wp-content/uploads/2021/12/Race-4T-Nano-MAX-2.pdf",
+        "https://lubrex.net/wp-content/uploads/2021/12/Race-4T-Nano-Max-SAE-20W-50.pdf"
+      ],
+      "datasheet_date": "2024-03",
+      "prices": [
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/lubrex-race-4t-20w50-nano-max-semii-synthetic-engine-oil",
+          "pack": "1 L",
+          "pack_price": 780,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Grade page on lubrex.net is titled MINERAL (race-4t-nano-max-sm-20w-50-mineral). The family TDS, version 03-2024, covers synthetic, semi-synthetic and mineral grades in one table and calls the line a synthetic blend; the 20W-50 column is the only 20W-50 Nano Max on the site. BikeBD calls the same bottle semi-synthetic. Viscosity index, flash and pour are printed as min/min/max. The 20W-50 MSDS (revised 1 Jan 2025, code 00348) lists the same three base-oil CAS numbers as the other Race 4T sheets, including PAO 68037-01-4, at 70–90% combined, so it does not separate this grade. Not on the 1 Nov 2026 JASO list (that list's Lubrex MA2 20W-50 is Nano Plus, M971LBX339). BikeBD page title Dec 2026, updated 12 Oct 2026, shows out of stock. The same page also prints '12 X 1 LT 730' under the description; the displayed price is ৳780. No second shop found."
+    },
+    {
+      "grade": "10W-40",
+      "id": "bizol-moto-10w40",
+      "name": "Bizol Moto 10W-40",
+      "sub": "Made in Germany",
+      "price": 820,
+      "type": "synthetic",
+      "base": "HC-synthetic",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [
+        "https://bizol.com/products/phase-out/moto-10w-40"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "MotorcycleValley",
+          "url": "https://www.motorcyclevalley.com/oil/info/oil-price/",
+          "pack": "1 L",
+          "pack_price": 820,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Only price found is MotorcycleValley's December 2026 oil-price table (also on the brand page). The spec page copies the maker's HC-synthesis description and does not itself print the taka. The bottle photo filename is unix 1636875915 (14 Nov 2021). Oil House's Bizol catalogue, fetched 1 Dec 2026, has car oils and brake fluid, not Moto. Bizol lists Moto 10W-40 as a phase-out product; the indexed phase-out pages say HC synthesis, API SN and JASO MA-2. Those pages returned 403/404 to a direct fetch, so no current PDF was saved and every lab figure is null. A 2020 sheet (API SL, kv40 89, kv100 15, VI 157, flash 225, pour −39, TBN 8) was not used. Not on the JASO list. The Allround 10W-40 at the same ৳820 on MotorcycleValley is a different, car, oil."
+    },
+    {
+      "grade": "20W-50",
+      "id": "bizol-moto-20w50",
+      "name": "Bizol Moto 20W-50",
+      "sub": "Made in Germany",
+      "price": 550,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": "SJ",
+      "jaso": "MA",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 145,
+      "kv100": 17.5,
+      "vi": 133,
+      "hths": null,
+      "flash": 220,
+      "pour": -30,
+      "noack": null,
+      "tbn": 11,
+      "sa": null,
+      "datasheets": [
+        "datasheets/bizol/bizol-moto-20w50-tds-2024-02.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.bizol.com/_files/ugd/2fbb53_7ab7c5415fa449c2a50c90080e0d04e6.pdf"
+      ],
+      "datasheet_date": "2024-02",
+      "prices": [
+        {
+          "retailer": "MotorcycleValley",
+          "url": "https://www.motorcyclevalley.com/oil/specs/bizol-moto-jaso-ma-sj-20w50-mineral/",
+          "pack": "1 L",
+          "pack_price": 550,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "MotorcycleValley",
+          "url": "https://www.motorcyclevalley.com/oil/specs/bizol-moto-20w50/",
+          "pack": "1 L",
+          "pack_price": 620,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Official TDS Ver. 2024-02-21: mineral, API SJ, JASO MA (not MA2), art. 18320 (1 L). The two MotorcycleValley rows use the same maker text and look like one oil; the ৳550 row is titled JASO MA / SJ mineral and the ৳620 row is titled Moto 20W50. Neither names a shop. Spec-page photos are dated 14 Nov 2021 by filename. Oil House does not list Moto 20W-50. Not on the JASO list. A 2020 distributor sheet had different viscosities (kv40 165, kv100 19.1) and was not used."
+    },
+    {
+      "grade": "10W-40",
+      "id": "rowe-hightec-formula-ts-z-4t",
+      "name": "Rowe Hightec Formula TS-Z 4T",
+      "sub": "Made in Germany",
+      "price": 1350,
+      "type": "synthetic",
+      "base": "HC-synthetic",
+      "ester": null,
+      "api": "SP",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 96.4,
+      "kv100": 14.5,
+      "vi": 156,
+      "hths": null,
+      "flash": ">230",
+      "pour": -30,
+      "noack": null,
+      "tbn": 7.6,
+      "sa": null,
+      "datasheets": [
+        "datasheets/rowe/rowe-hightec-formula-ts-z-10w40-pi-en-2026-11.pdf",
+        "datasheets/rowe/rowe-hightec-formula-ts-z-10w40-sds-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://assets.rowegmbh.de/var/assets/brandhub/pi-pdf/en/20049_rowe.pdf",
+        "https://assets.rowegmbh.de/var/assets/brandhub/safety-data-sheets/en/20049-998-00_IRL-en_2,00.pdf"
+      ],
+      "datasheet_date": "2026-11",
+      "prices": [
+        {
+          "retailer": "Oilco",
+          "url": "https://www.oilco.com.bd/products/RWE0003-1/rowe-4t-formula-ts-z-10w-40-hc-synthetic-motor-oil-1l",
+          "pack": "1 L",
+          "pack_price": 1350,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/rowe-formula-ts-z-10w40-1l",
+          "pack": "1 L",
+          "pack_price": 1400,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Product information 20049 dated 18 Nov 2026. HC synthetic oil and selected base oils, API SP through SG, JASO MA2. Flash is printed '>230', not a typical value. No ester claim. SDS revision 2 Feb 2026 (print 23 Feb 2026) discloses only the hazardous fraction: hydrotreated base oils at 2.5–<5% each, so the bulk base oil is not stated. Not on the JASO list. Oilco schema says in stock at ৳1,350 and the picture title says advanced full synthetic; the maker does not say full synthetic. BikeBD is ৳1,400, out of stock, page updated 6 Aug 2026, and the body calls it semi-synthetic, HC-synthetic and fully synthetic on the same page. No 20W-50 motorcycle oil from Rowe was found in Bangladesh."
+    },
+    {
+      "grade": "20W-50",
+      "id": "codex-formula-7-4t",
+      "name": "Codex Formula-7 4T",
+      "sub": "1 L",
+      "price": 550,
+      "type": "semi",
+      "base": "Synthetic blended, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/product/codex-synthetic-blended-20w-50-kodvo",
+          "pack": "1 L",
+          "pack_price": 550,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/product/codex-synthetic-blended-20w-50-kodvo",
+          "pack": "1 L",
+          "pack_price": 600,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No TDS or SDS found on codexlube.com (product page and the automotive category; the only PDF linked nearby is a diesel Alexa 15W-40 brochure). API SN, JASO MA2 and synthetic blended are printed on the 1 L can photo on codexlube.com, which is the same can Ayan shows. The product page was modified 8 Nov 2026, is marked in stock, and has an empty price. Ayan's table says API SP and 'manufactured in UEA'; the can does not. Ayan list price ৳600, discount ৳550, 95 in stock. Recorded price is the discount. Not on the JASO list. No country of blend is printed on the can. No Codex 10W-40 motorcycle oil was found."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Lubrex Race 4T Nano XP",
+      "grade": "10W-40",
+      "reason": "JASO MB, not an MA oil. BikeBD has the fully synthetic 1 L in stock at ৳1,300 (page title Dec 2026, updated 12 Oct 2026, https://www.bikebd.com/motorcycle/lubrex-race-4t-10w-40-nano-xp-fully-synthetic-engine-oil) and both BikeBD and the maker's fully-synthetic page say JASO MA2. The family TDS version 03-2024 (datasheets/lubrex/lubrex-race-4t-nano-xp-tds-2024-03.pdf) says 'meets or exceeds' JASO MA2 but the approval line is 'JASO MB - (10W-40)'. JASO's 1 Nov 2026 list files LUBREX RACE 4T NANO XP 10W-40 as MB, code M971LBX341. The 10W-40 column on that TDS is kv40 99.55, kv100 14.1, VI ≥145, flash ≥220, pour ≤−36, API SN. Do not rank it as MA2."
+    },
+    {
+      "name": "Lubrex Race 4T Nano Plus",
+      "grade": "10W-40",
+      "reason": "JASO MA2 code M971LBX340, and the 20W-50 is M971LBX339. Maker page calls 10W-40 semi-synthetic and 20W-50 mineral. No Bangladesh shop listing for Nano Plus in either grade. TDS saved at datasheets/lubrex/lubrex-race-4t-nano-plus-tds-2024-03.pdf. Not the oil BikeBD sells."
+    },
+    {
+      "name": "Lubrex Race 4T Nano Max",
+      "grade": "10W-40",
+      "reason": "Maker sells a mineral and a semi-synthetic 10W-40. No Bangladesh price found. BikeBD's 10W-40 is the Nano XP, which is excluded as MB."
+    },
+    {
+      "name": "Lubrex 10W-40 and 20W-50 mineral",
+      "grade": "10W-40",
+      "reason": "MotorcycleValley lists 'lubrex 10W40 Mineral' and 'Lubrex 20W50 Mineral' at ৳650 with no JASO and no pack size. Not identified as the Race 4T motorcycle oils."
+    },
+    {
+      "name": "Bizol Allround 10W-40",
+      "grade": "10W-40",
+      "reason": "Car oil. Oil House lists ALLROUND 10W-40 HC synthetic 4 L at ৳3,800, out of stock, category Car Oil (https://oilhouse.com.bd/product/bizol-allround-10w-40-hc-synthetic-engine-oil-4l/). MotorcycleValley also shows an Allround SN/CF 10W-40 at ৳820."
+    },
+    {
+      "name": "Bizol Allround 20W-50",
+      "grade": "20W-50",
+      "reason": "Passenger-car Allround line, not Moto. MotorcycleValley lists All-rounder 20W-50 at ৳690. Not a JASO motorcycle oil."
+    },
+    {
+      "name": "Bizol Moto 10W-30 and Moto 20W-40",
+      "grade": "10W-30",
+      "reason": "On MotorcycleValley (৳820 each) but outside these two grades. Moto 10W-40 is a phase-out product at the maker."
+    },
+    {
+      "name": "Lucas Super 4T",
+      "grade": "20W-50",
+      "reason": "Ayan Motors has a 1 L can in stock, list ৳600, discount ৳550 (https://ayanmotors.com/public/product/lucas-4t-20w-50-synthetic-engine-oil-1l-2ynr6). The can reads LUCAS SUPER 4T, API-SL, 4T Synthetic Formula, 1 liter, and shows no JASO. It is a yellow metal can with an Ayan Motors wholesaler mark, not Lucas Oil Products' US motorcycle oil (1 US quart, API SN, JASO MA/MA-2). The US sheets in datasheets/lucas/ do not belong to this can and were not used. No other Bangladesh listing of Lucas Oil motorcycle oil was found."
+    },
+    {
+      "name": "Lucas Oil motorcycle oil",
+      "grade": "10W-40",
+      "reason": "No Bangladesh listing in 10W-40 or of the genuine US 20W-50."
+    },
+    {
+      "name": "Rowe Hightec Formula TS-Z",
+      "grade": "20W-50",
+      "reason": "No Bangladesh listing. The motorcycle oil on Oilco and BikeBD is the 10W-40 only."
+    },
+    {
+      "name": "Codex Formula-7 4T",
+      "grade": "20W-40",
+      "reason": "On codexlube.com as a 20W-40 synthetic-blended MA2 oil. Wrong grade. No 10W-40 Codex motorcycle oil was found."
+    },
+    {
+      "name": "Codex Engine Oil 20W-50 Gasoline",
+      "grade": "20W-50",
+      "reason": "Listed on codexlube.com as a gasoline engine oil, not the Formula-7 motorcycle can. No JASO claim seen."
+    }
+  ],
+  "doubts": [
+    "Lubrex Race 4T Nano XP 10W-40 is in stock at BikeBD for ৳1,300 and is labelled JASO MA2. The March 2024 TDS approval line and JASO code M971LBX341 both say MB. It is excluded so it is not ranked as an MA oil.",
+    "Lubrex Nano Max 20W-50 is out of stock at BikeBD. The maker's grade page says mineral, BikeBD says semi-synthetic, and the family TDS calls the line a synthetic blend. The MSDS base-oil block looks copied across grades.",
+    "BikeBD's Nano Max page prints 730 beside a 12×1 L line and 780 as the price.",
+    "Bizol Moto prices exist only on MotorcycleValley. The spec-page photos date from 14 Nov 2021, and Oil House's current Bizol list has no Moto oil. The 10W-40 and 20W-50 may be stale. The 20W-50 is listed twice, at ৳550 and ৳620.",
+    "Bizol Moto 10W-40 is a maker phase-out product. bizol.com returned 403, so no current PDF was saved and the lab fields are empty. API SN is from the indexed phase-out page, not from a PDF.",
+    "The Lucas can at Ayan Motors uses the Lucas name but is not Lucas Oil's US motorcycle oil, and it shows no JASO. A Shopify page indexed at ৳1,160 for Rowe could not be opened (HTTP 402) and is not in the price list.",
+    "Codex Formula-7 has no datasheet. codexlube.com shows the can and an empty price. Ayan's specification table says API SP and UAE; the can says API SN and does not state a country.",
+    "Oilco's Rowe picture is titled advanced full synthetic. The 18 Nov 2026 product information says HC-synthetic and selected base oils."
+  ]
+}

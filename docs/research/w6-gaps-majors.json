@@ -1,0 +1,722 @@
+{
+  "worker": "w6-gaps-majors",
+  "brands": [
+    "Castrol",
+    "Shell",
+    "Valvoline",
+    "ELF",
+    "Mobil",
+    "Motul",
+    "Repsol"
+  ],
+  "oils": [
+    {
+      "grade": "10W-40",
+      "id": "castrol-power1-racing-4t-10w-40",
+      "name": "Castrol POWER1 Racing 4T",
+      "sub": "1 L",
+      "price": 1100,
+      "type": "synthetic",
+      "base": "Fully synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 93.5,
+      "kv100": 14.6,
+      "vi": 164,
+      "hths": null,
+      "flash": 211,
+      "pour": -34,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/castrol/castrol-power1-racing-4t-10w40-pds-2021-12-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://varlopsolutions.net/wp-content/uploads/2025/10/Power-1-10w40-4t.pdf",
+        "https://msdspds.castrol.com/msdspds/msdspds.nsf/CastrolResults?OpenForm=&autoload=No&autosearch=No&b=All&c=All&cols=0&l=English+%28GB%29&n=464622&output=Full&p=POWER1+Racing+4T+10W-40"
+      ],
+      "datasheet_date": "2021-12",
+      "prices": [
+        {
+          "retailer": "KSA Motors",
+          "url": "https://ksamotorsbd.com/product/castol-power-racing-4t-10w-40-fully-synthetic/",
+          "pack": "1 L",
+          "pack_price": 1100,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Oilco (sold out)",
+          "url": "https://www.oilco.com.bd/products/CSB0005-1/castrol-power-1-racing-4t-10w-40-full-synthetic-1l",
+          "pack": "1 L",
+          "pack_price": 1250,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "KSA Motors has it in stock at ৳1,100. Oilco lists ৳1,250 and is sold out; Oilco says the bottle is imported from the UAE. PDS is the English Castrol sheet dated 09 Dec 2021 (product code 464622 on Castrol's portal): fully synthetic, API SN, JASO MA2, kv40 93.5, kv100 14.60, VI 164, pour -34, flash 211 by Pensky-Martens closed cup (ASTM D93, not COC). No HTHS, Noack, TBN or ash. Castrol's portal also lists a Global English PDS for the same code dated 06 Feb 2025, but the portal's AWS WAF blocked the download, so the 2025 sheet was not read and these figures are the 2021 sheet. JASO list has POWER1 Racing 4T only at 10W-50 (M044CAS531, MA) and 5W-40 (M044CAS532, MA), not 10W-40."
+    },
+    {
+      "grade": "10W-40",
+      "id": "castrol-power1-ultimate-4t-10w-40",
+      "name": "Castrol POWER1 Ultimate 4T",
+      "sub": "1 L",
+      "price": 1530,
+      "type": "synthetic",
+      "base": "Fully synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": "M044CAS548",
+      "jaso_note": "registered; bottle code not seen",
+      "jaso_reg": true,
+      "kv40": 93.5,
+      "kv100": 14.6,
+      "vi": 164,
+      "hths": null,
+      "flash": 211,
+      "pour": -35,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/castrol/castrol-power1-ultimate-4t-10w40-pds-2025-03-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.lubecontrolshop.com.au/cdn/shop/files/branded_Castrol_POWER1_ULTIMATE_10W-40_4T.pdf?v=9304413760254276426"
+      ],
+      "datasheet_date": "2025-03",
+      "prices": [
+        {
+          "retailer": "Oilco",
+          "url": "https://www.oilco.com.bd/products/CSC00021-1/castrol-power1-ultimate-4t-10w-40-full-synthetic-1l",
+          "pack": "1 L",
+          "pack_price": 1530,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "GripBlack",
+          "url": "https://gripblack.com/product/castrol-power1-ultimate-4t-10w40-1l",
+          "pack": "1 L",
+          "pack_price": 1350,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "New oil for this grade. Oilco has it in stock at ৳1,530 (no sale discount). GripBlack has it in stock at ৳1,350 and says five bottles were left. Used 1530. PDS dated 11 Mar 2025, saved from an Australian reseller copy that still carries Castrol's sheet: full synthetic, API SN, JASO MA-2, kv40 93.5, kv100 14.60, VI 164, pour -35, flash 211 by Pensky-Martens closed cup (ASTM D93). No HTHS, Noack, TBN or ash. JASO list has Castrol POWER1 ULTIMATE 4T 10W-40 as M044CAS548 (MA2) and an older MA filing M044CAS539. Bottle code not seen. This is not POWER1 4T 10W-40 without the Ultimate name, and not POWER1 Racing."
+    },
+    {
+      "grade": "10W-40",
+      "id": "shell-advance-long-ride-10w-40",
+      "name": "Shell Advance Long Ride",
+      "sub": "1 L",
+      "price": 1080,
+      "type": "synthetic",
+      "base": "100% synthetic PurePlus",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": 14.2,
+      "vi": null,
+      "hths": null,
+      "flash": 235,
+      "pour": -33,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/shell/shell-advance-long-ride-10w40-sn-ma2-tds-2019-ph.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.shell-livedocs.com/data/published/en-PH/faca94b7-d4dc-432b-a736-92c30eed5edc.pdf"
+      ],
+      "datasheet_date": "2019-03",
+      "prices": [
+        {
+          "retailer": "Ranks Petroleum Shell estore",
+          "url": "https://estore.rkpl.com.bd/shop",
+          "pack": "1 L",
+          "pack_price": 1080,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Oilco (sold out)",
+          "url": "https://www.oilco.com.bd/products/SHB0006-1/shell-advance-long-ride-10w-40-full-synthetic-1l",
+          "pack": "1 L",
+          "pack_price": 1080,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/index.php?manufacturer_id=98&route=product%2Fmanufacturer%2Finfo",
+          "pack": "1 L",
+          "pack_price": 900,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Official Ranks Petroleum catalogue price is ৳1,080 for 1 L. Oilco lists the same ৳1,080 and is sold out; that card says Thailand origin. Shops are lower (the earlier LubeBD and MotorcycleValley figures were ৳900). Used 1080. TDS is Shell LiveDocs Philippines, Advance 4T Long Ride 10W-40 (SN/MA2) v1.0 dated 22.03.2019: 100% synthetic, PurePlus, API SN, JASO MA2, density 858 kg/m3, flash 235 (ASTM D92), kv100 14.2, pour -33. No kv40, viscosity index, HTHS, Noack, TBN or ash. Not on the JASO list. It is not a renamed AX7. AX7 is a separate synthetic-technology oil (2018 sheet: API SL, kv40 98.6, kv100 15.8, VI 172). Shell launched Long Ride in 2020 as its own fully synthetic oil while AX7 was still a separate line. AX7 10W-40 is not on the current Ranks catalogue."
+    },
+    {
+      "grade": "10W-40",
+      "id": "valvoline-4tech-ultimate-10w-40",
+      "name": "Valvoline 4Tech Ultimate",
+      "sub": "1 L",
+      "price": 730,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": "M091VCP105",
+      "jaso_note": "registered; bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [
+        "https://www.valvolineglobal.com/en-asia/4t-ultimate/"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "BikeBD (out of stock; regular price)",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4tech-ultimate-10w40-full-synthetic",
+          "pack": "1 L",
+          "pack_price": 730,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BikeBD (same page, other printed prices)",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4tech-ultimate-10w40-full-synthetic",
+          "pack": "1 L",
+          "pack_price": 570,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BikeBD (same page, other printed prices)",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4tech-ultimate-10w40-full-synthetic",
+          "pack": "1 L",
+          "pack_price": 520,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "BikeBD's December 2026 page schema is OutOfStock. Regular price ৳730; the same page also prints ৳570 and ৳520. Used 730. No product-information sheet with a viscosity table was found. Looked at Valvoline's Asia 4Tech Ultimate page (full synthetic, API SN, JASO MA2, no numbers), the Valvoline PI portal, and a Valvoline Cummins dealer file set that has 4T Premium 10W-40 and 20W-50 sheets but not 4 Tech Ultimate. Type, API and JASO are from the Asia product page, not a TDS. Lab fields stay null. JASO list: Valvoline 4 Tech Ultimate, Valvoline Cummins Private Ltd., M091VCP105, MA2, 10W-40. Bottle code not seen. The Europe SynPower 4T 10W-40 sheet is a different product and was not used."
+    },
+    {
+      "grade": "10W-40",
+      "id": "mobil-1-racing-4t-10w-40",
+      "name": "Mobil 1 Racing 4T",
+      "sub": "1 L",
+      "price": 2050,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 85.9,
+      "kv100": 13.4,
+      "vi": 159,
+      "hths": null,
+      "flash": 204,
+      "pour": -48,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/mobil/mobil-1-racing-4t-10w40-pds-bd-mjl.pdf",
+        "datasheets/mobil/mobil-1-racing-4t-10w40-pds-2025.pdf"
+      ],
+      "datasheet_urls": [
+        "https://portal.mjlbl.com/uploads/products/pdf/automotive/AP-XX-Mobil-1-Racing-4T-10W40.pdf",
+        "https://www.exxonmobil.com/en/passenger-vehicle-lube/mobil-1-racing-4t-10w-40/pds-us"
+      ],
+      "datasheet_date": "2022-03",
+      "prices": [
+        {
+          "retailer": "MJL Bangladesh (buymobil)",
+          "url": "https://buymobil.mjlbl.com/motorcycle-engine-oils",
+          "pack": "1 L",
+          "pack_price": 2050,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "MJL's motorcycle shop still lists Mobil 1 Racing 4T 10W-40 at ৳2,050 for 1 L. The PDF linked from that shop is the Bangladesh passenger-vehicle-lube sheet, printed 27.03.2022, footer 07-2020, MJL Bangladesh Limited: advanced synthetic, meets API SN, JASO MA2 and JASO MA. kv40 85.9, kv100 13.4, VI 159, density 0.849 (ASTM D1298), flash 204 by Pensky-Martens closed cup (ASTM D93, not COC), pour -48. No HTHS, Noack, TBN or ash. The May 2025 US sheet already in the repo has the same typicals. Not on the 1 Nov 2026 JASO list."
+    },
+    {
+      "grade": "10W-40",
+      "id": "elf-moto-4-race-10w-40",
+      "name": "ELF Moto 4 Race",
+      "sub": "1 L",
+      "price": 1250,
+      "type": "synthetic",
+      "base": "Fully synthetic, group not stated",
+      "ester": null,
+      "api": "SP",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 94.9,
+      "kv100": 14.2,
+      "vi": 153,
+      "hths": null,
+      "flash": 248,
+      "pour": -39,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/elf/elf-moto-4-race-10w40-tds-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://total-cdn-lmdb.afineo.io/tdsV2/TDS_ELF_MOTO-4-RACE-10W-40_8RN_EN.pdf"
+      ],
+      "datasheet_date": "2024-10",
+      "prices": [
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/product/elf-moto-race-10w-40-full-synthetic-motorcycle-engine-oil-1-litre-copy/",
+          "pack": "1 L",
+          "pack_price": 1250,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Was out of stock at Oilco with no price. LubeBD's product schema on 1 Dec 2026 is InStock at ৳1,250, offer valid through 2027-12-31. Oilco is still sold out and its local price is 0; that card says Singapore origin and calls it full synthetic. TDS updated 14 Oct 2024: fully synthetic, API SP, JASO MA2, density 855.7 (ASTM D1298), kv40 94.9, kv100 14.2, VI 153, pour -39, flash 248 (ASTM D92). No HTHS number, Noack, TBN or ash. The ELF catalogue page still says API SN; the October 2024 TDS says SP, so API is SP. Not on the JASO list. The list's ELF MOTO 4 RACER rows are 5W-40, 10W-60, 10W-50 and 15W-50, not this 10W-40 Race oil. LubeBD's description text also says SAE 10W-30 in one sentence; the title and the TDS are 10W-40."
+    },
+    {
+      "grade": "10W-40",
+      "id": "repsol-moto-sintetico-4t-10w-40",
+      "name": "Repsol Moto Sintético 4T",
+      "sub": "Made in Spain",
+      "price": 890,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SP",
+      "jaso": "MA2",
+      "jaso_code": "M034RLE031",
+      "jaso_note": "registered; bottle code not seen",
+      "jaso_reg": true,
+      "kv40": 89,
+      "kv100": 14.1,
+      "vi": 160,
+      "hths": null,
+      "flash": 244,
+      "pour": -39,
+      "noack": null,
+      "tbn": 7,
+      "sa": 0.8,
+      "datasheets": [
+        "datasheets/repsol/repsol-smarter-synthetic-4t-tds-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://lubricants.repsol.com/content/dam/repsol-lubricantes/en/productos-y-servicios/lubricantes-documentos/smarter-synthetic-4t.pdf"
+      ],
+      "datasheet_date": "2025-03",
+      "prices": [
+        {
+          "retailer": "RM Automobiles (419 in stock)",
+          "url": "https://shop.rmautomobiles.com/en/products/59/repsol-moto-syntetico-fully-synthetic-4t-10w40",
+          "pack": "1 L",
+          "pack_price": 890,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "RM Automobiles (10 in stock; page calls it semi-synthetic)",
+          "url": "https://shop.rmautomobiles.com/en/products/21/repsol-moto-sintetico-4t-10w40",
+          "pack": "1 L",
+          "pack_price": 680,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "RM Automobiles in Dhaka has two in-stock 1 L listings of the orange Moto Sintético 10W-40 bottle. The deep-stock listing (419) is ৳890 and the text says API SN, JASO MA2, fully synthetic. A second listing (10 left) is ৳680 and the text says semi-synthetic, API SN, JASO MA2. Used 890. Repsol's 2021 motorcycle catalogue maps Moto Sintético 4T 10W-40 to Smarter Synthetic 4T 10W-40. That current sheet, printed March 2025 (technical files RP_2064M/N/J), says synthetic, API SP, JASO T 903:2023 MA2 formal approval. 10W-40 column: density 0.851, kv40 89, kv100 14.1, VI 160, flash 244 (D92), pour -39, sulfated ash 0.8, TBN 7. No HTHS or Noack. The direct Repsol URL returned HTTP 418; the PDF was saved from the Internet Archive copy of that official file. Shop text that says semi-synthetic and API SN disagrees with this sheet; type and API follow the sheet. JASO list has REPSOL MOTO SINTETICO 4T 10W-40 (M034RLE031, MA2) and several REPSOL SMARTER SYNTHETIC 4T 10W-40 rows (M062RLE087, M034RLE122, M034RLE174, M052RLE182). Bottle code not seen."
+    },
+    {
+      "grade": "20W-50",
+      "id": "castrol-activ-4t-20w-50",
+      "name": "Castrol Activ 4T",
+      "sub": "Imported from UAE · 1 L",
+      "price": 750,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [
+        "https://msdspds.castrol.com/msdspds/msdspds.nsf/CastrolResults?OpenForm=&autoload=No&autosearch=No&b=All&c=All&cols=0&l=All&n=458694&output=Full&p=Activ+4T+20W-50"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Oilco (sale price; list ৳760)",
+          "url": "https://www.oilco.com.bd/products/CSB0003-1/castrol-activ-4t-20w-50-mineral-1l",
+          "pack": "1 L",
+          "pack_price": 750,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Oilco has it in stock. List price ৳760, sale price ৳750. The card says mineral, imported from the UAE, and JASO MA2. The image filename on that page says SYNTHETIC-TECHNOLOGY. Castrol Vietnam's Activ 4T 20W-50 page says mineral base oil, API SN and JASO MA-2. A retailer page (eSmart) says API SL and viscosities 105 / 21.7, which were not copied. Type is mineral from the Castrol Vietnam page and the Oilco card. API is left null because those two public claims disagree and no PDS was read. JASO MA2 is the claim on both the Vietnam page and Oilco, and the grade is not on the JASO list. Castrol's portal lists Activ 4T 20W-50, code 458694, Global English PDS dated 06 Feb 2025 and 23 Apr 2025. The portal download is behind an AWS WAF check that blocked a direct fetch, so every lab field is null. Activ 4T 10W-40 was not found on the Bangladesh shops checked."
+    },
+    {
+      "grade": "20W-50",
+      "id": "valvoline-4t-premium-20w-50",
+      "name": "Valvoline 4T Premium",
+      "sub": "1 L",
+      "price": 430,
+      "type": "semi",
+      "base": "Synthetic blend",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": 19.7,
+      "vi": 129,
+      "hths": null,
+      "flash": "≥220",
+      "pour": null,
+      "noack": null,
+      "tbn": 7.4,
+      "sa": null,
+      "datasheets": [
+        "datasheets/valvoline/valvoline-4t-premium-20w50-pi.pdf"
+      ],
+      "datasheet_urls": [
+        "https://sriashtalakshmigroups.com/wp-content/uploads/2025/02/4T-Premium-20W50.pdf"
+      ],
+      "datasheet_date": "2020-06",
+      "prices": [
+        {
+          "retailer": "BikeBD (out of stock; regular price)",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4t-premium-20w-50",
+          "pack": "1 L",
+          "pack_price": 430,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "BikeBD (same page also prints)",
+          "url": "https://www.bikebd.com/motorcycle/valvoline-4t-premium-20w-50",
+          "pack": "1 L",
+          "pack_price": 450,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "BikeBD December 2026 schema is OutOfStock. Regular price ৳430; the page also prints ৳450. Used 430. Product information sheet is a Valvoline Cummins Pvt. Ltd. sheet dated 6/2020: synthetic blend base oils, API SN, meets JASO T903 MA2 friction. For 20W-50: kv100 19.7, VI 129, TBN 7.4 (ASTM D2896), flash point COC minimum 220 so flash is recorded as ≥220, CCS 6500 cP at -15 °C. kv40, pour point, HTHS, Noack and ash are not published. Not on the JASO list. The India filings are 4 Tech Ultimate 10W-40, Champ 4T 10W-30, and Fit 4T Eco 10W-30 and 20W-40. An Argentina 4T motorcycle oil sheet is a different product and was not used."
+    },
+    {
+      "grade": "20W-50",
+      "id": "elf-moto-pro-4t-20w-50",
+      "name": "ELF Moto 4 Pro",
+      "sub": "1 L",
+      "price": 640,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": "SG",
+      "jaso": "MA",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 170,
+      "kv100": 18.5,
+      "vi": 123,
+      "hths": null,
+      "flash": 246,
+      "pour": -27,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/elf/elf-moto-4-pro-20w50-tds-2020-06-apac.pdf"
+      ],
+      "datasheet_urls": [
+        "https://dxm.content-center.totalenergies.com/api/wedia/dam/variation/xysh7dg731tahkie65fkysboty/original,default"
+      ],
+      "datasheet_date": "2020-06",
+      "prices": [
+        {
+          "retailer": "Oilco (sale price; list ৳650)",
+          "url": "https://www.oilco.com.bd/all?brand=elf",
+          "pack": "1 L",
+          "pack_price": 640,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Oilco card ELF MOTO PRO 4T 20W-50 mineral shows ৳640 against a ৳650 list price and is not marked out of stock (the Gold and Race cards on the same page are). Asia-Pacific Total datasheet, last update 06/2020, Total Oil Asia-Pacific, Singapore: high-quality mineral, API SG, JASO MA (not MA2). Density 881, kv40 170, kv100 18.5, VI 123, pour -27, open-cup flash 246. No HTHS, Noack, TBN or ash. The name is not on the JASO list. The sheet says the formula is JASO certified; that claim is not matched to a filed row."
+    },
+    {
+      "grade": "20W-50",
+      "id": "mobil-super-4t-20w-50",
+      "name": "Mobil Super 4T",
+      "sub": "1 L",
+      "price": 715,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": 185,
+      "kv100": 20.5,
+      "vi": null,
+      "hths": null,
+      "flash": 230,
+      "pour": -33,
+      "noack": null,
+      "tbn": null,
+      "sa": 0.8,
+      "datasheets": [
+        "datasheets/mobil/mobil-super-4t-series-pds-bd-mjl.pdf"
+      ],
+      "datasheet_urls": [
+        "https://portal.mjlbl.com/uploads/products/pdf/automotive/AP-XX-Mobil-Super-4T-Series.pdf"
+      ],
+      "datasheet_date": "2019-12",
+      "prices": [
+        {
+          "retailer": "MJL Bangladesh (buymobil)",
+          "url": "https://buymobil.mjlbl.com/product/mobil-super-4t-20w-50-1l",
+          "pack": "1 L",
+          "pack_price": 715,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Oilco",
+          "url": "https://www.oilco.com.bd/all?category=Oils+and+fluids&subcategory=Motorbike+oil",
+          "pack": "1 L",
+          "pack_price": 710,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "The 20W-50 motorcycle oil on MJL's shop is Mobil Super 4T 20W-50, ৳715 for 1 L, described as a conventional oil. It is not Mobil Super Moto 20W-50. The PDF linked from the MJL product page is Mobil Super 4T Series, passenger-vehicle lube, Singapore, footer 12-2019, printed 27.03.2022. For 20W-50 it says conventional mineral oil, API SL, JASO MA2, kv40 185, kv100 20.5, sulfated ash 0.8, pour -33, flash 230 (ASTM D92), density 0.89. No viscosity index, HTHS, Noack or TBN. These replace the Caribbean multi-grade sheet, which said API SJ, kv40 167, kv100 18.8, ash 0.96, pour -24 and flash 242. mobil.com/en-bd also publishes a different product, Mobil Super Moto 20W-50, a synthetic blend (API SN, kv40 182, kv100 19.5, VI 123, HTHS 5.1, TBN 6.7, ash 0.7, flash 260, pour -33). That name is not the SKU on the motorcycle shop, and MJL's download list has Super Moto PDFs for 10W-30, 20W-40 and scooters, not 20W-50. JASO list has MOBIL SUPER MOTO 4T 20W-50 (Brazil, M055CLE011 and M055CLE013, MA2). That is not the name MJL sells. Not treated as a match."
+    },
+    {
+      "grade": "20W-50",
+      "id": "motul-3100-gold-4t-20w-50",
+      "name": "Motul 3100 Gold 4T",
+      "sub": "1 L",
+      "price": 1050,
+      "type": "semi",
+      "base": null,
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": "M065MOT283",
+      "jaso_note": "registered; list code, bottle not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [
+        "https://www.motul.com/en-IN/products/13810"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "BikeBD (out of stock)",
+          "url": "https://www.bikebd.com/motorcycle/motul-3100-gold-20w50",
+          "pack": "1 L",
+          "pack_price": 1050,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "BikeBD's December 2026 schema is OutOfStock at ৳1,050. No other current shop price was found. Motul India's product page (EMG 13810) calls it Technosynthese, API SN and JASO MA2, in 1 L and 1.2 L, but the technical-data-sheet link is only the PIM directory, not a file. The 10W-40 and 15W-50 Gold sheets exist at azupim01 as '3100 Gold 4T 10W-40_JASO 2023.pdf' and '3100 Gold 4T 15W-50_JASO 2023.pdf'. The same pattern for 20W-50 returns HTTP 404, as do 13810_en.pdf and several dated names. Those sibling 2024 sheets say API SP, so the India page's API SN was not copied. Type semi follows Technosynthese on the India page. Every lab figure stays null. JASO list has 3100 GOLD 4T 20W-50 as M065MOT283 and an older 3100 GOLD 4T 20W50 row M065MOT082, both MA2. Neither code was seen on a bottle."
+    },
+    {
+      "grade": "20W-50",
+      "id": "repsol-moto-sport-4t-20w-50",
+      "name": "Repsol Moto Sport 4T",
+      "sub": "Made in Spain",
+      "price": 890,
+      "type": "semi",
+      "base": "Synthetic blend",
+      "ester": null,
+      "api": "SP",
+      "jaso": "MA2",
+      "jaso_code": "M034RLE046",
+      "jaso_note": "registered; several 20W-50 codes, bottle not seen",
+      "jaso_reg": true,
+      "kv40": 145,
+      "kv100": 18.2,
+      "vi": 137,
+      "hths": null,
+      "flash": 254,
+      "pour": -33,
+      "noack": null,
+      "tbn": 7.8,
+      "sa": 0.8,
+      "datasheets": [
+        "datasheets/repsol/repsol-smarter-sport-4t-tds-en.pdf",
+        "datasheets/repsol/repsol-moto-sport-4t-tds-2018-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://lubricants.repsol.com/content/dam/repsol-lubricantes/en/productos-y-servicios/lubricantes-documentos/smarter-sport-4t.pdf"
+      ],
+      "datasheet_date": "2025-12",
+      "prices": [
+        {
+          "retailer": "RM Automobiles (8 in stock)",
+          "url": "https://shop.rmautomobiles.com/en/products/27/repsol-moto-sports-xti-fully-synthetic-4t-20w50",
+          "pack": "1 L",
+          "pack_price": 890,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "RM Automobiles",
+          "url": "https://shop.rmautomobiles.com/en/products/66/repsol-moto-sports-xti-fully-synthetic-4t-20w50-1200ml",
+          "pack": "1.2 L",
+          "pack_price": 980,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "RM Automobiles sells an orange bottle titled Moto Sport XTI 20W-50, shop text 'fully synthetic', API SN, JASO MA2, made in Spain, 8 bottles in stock at ৳890 for 1 L. A 1.2 L pack is ৳980 (about ৳817 per litre) and the category page has a buy button. Repsol's 2021 catalogue maps Moto Sport 4T 20W-50 to Smarter Sport 4T 20W-50, which the December 2025 sheet calls a semi-synthetic oil, API SP, JASO T 903:2023 MA2 formal approval. 20W-50 column: density 0.880, kv40 145, kv100 18.2, VI 137, flash 254 (D92), pour -33, ash 0.8, TBN 7.8. No HTHS or Noack. The April 2018 Moto Sport sheet has the same 20W-50 typicals and says semi-synthetic, API SL. Type follows the current sheet, not the shop's 'fully synthetic' line. The direct PDF URL returned HTTP 418; the file was saved from the Internet Archive copy. JASO list has REPSOL MOTO SPORT 4T 20W-50 (M034RLE046 and M034RLE074) and REPSOL SMARTER SPORT 4T 20W-50 (M034RLE127, M052RLE185, M034RLE191). The XTI name on the list is REPSOL MOTO SPORT XTI 4T 15W-50 only (M091RLE028 and M091RLE082), so the 20W-50 match is the Sport name, not an XTI filing. A separate RM listing called premium mineral is a different record."
+    },
+    {
+      "grade": "20W-50",
+      "id": "repsol-moto-sport-xti-mineral-20w-50",
+      "name": "Repsol Moto Sport XTI Mineral",
+      "sub": "Made in Spain · 1.2 L ৳740",
+      "price": 617,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "RM Automobiles (19 in stock)",
+          "url": "https://shop.rmautomobiles.com/en/products/67/repsol-moto-sports-xti-premium-mineral-4t-20w50-1200ml",
+          "pack": "1.2 L",
+          "pack_price": 740,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "RM Automobiles (1 L out of stock)",
+          "url": "https://shop.rmautomobiles.com/en/products/30/repsol-moto-sports-xti-premium-mineral-4t-20w50",
+          "pack": "1 L",
+          "pack_price": 625,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Separate from the Sport bottle RM calls fully synthetic. This listing is 'Moto Sport XTI premium mineral' 20W-50. The 1 L is out of stock at ৳625. The 1.2 L is in stock, 19 bottles, at ৳740, which is ৳616.67 per litre, recorded as 617. The shop text says API SN and JASO MA2, and the page mentions Spain. Repsol's Moto Sport and Smarter Sport sheets call 20W-50 semi-synthetic, so those numbers were not used. No mineral Sport 20W-50 TDS was found. Type mineral is the shop wording. API is left null because it is only on the shop text. JASO MA2 is the shop claim. The filed Sport 20W-50 rows belong to the semi-synthetic oil, so this mineral listing was not marked registered."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Castrol POWER1 4T",
+      "grade": "10W-40",
+      "reason": "On the JASO list (M044CAS535 MA and M044CAS546 MA2). Not listed by KSA Motors, Oilco, BDBiker or MotorcycleValley's Castrol table. The 10W-40 Castrol oils on those shelves are POWER1 Racing and POWER1 Ultimate."
+    },
+    {
+      "name": "Castrol Activ 4T",
+      "grade": "10W-40",
+      "reason": "On the JASO list (M044CAS534 MA and M044CAS540 MA2). Not found at Oilco, KSA or BDBiker. Those shops list Activ 20W-50, Activ 20W-40 and Activ 10W-30."
+    },
+    {
+      "name": "Castrol Activ 4T",
+      "grade": "20W-40",
+      "reason": "On sale (KSA ৳700, Oilco ৳800) but outside 10W-40 and 20W-50."
+    },
+    {
+      "name": "Shell Advance 4T AX7",
+      "grade": "10W-40",
+      "reason": "On the JASO list as M081RAY006 and M081RAY009, both MA2, filed by Red and Yellow Co., Ltd. Not on the Ranks Petroleum Shell catalogue, which lists AX5 10W-30, AX5 20W-40, AX5 20W-50, Long Ride 10W-40, AX5 Scooter 10W-30 and Ultra 10W-40. No Bangladesh shop price was found. It is not Long Ride renamed: AX7 is synthetic technology and the 2018 sheet is API SL with kv100 15.8, while Long Ride is 100% synthetic API SN with kv100 14.2."
+    },
+    {
+      "name": "ELF Moto 4 Gold",
+      "grade": "10W-40",
+      "reason": "Oilco lists it, sold out, local price 0, and calls it semi-synthetic. A LubeBD product URL that a search snippet called in stock at ৳590 now opens as the shop homepage, and a LubeBD search did not return a live product page. Not treated as on sale. A TotalEnergies TDS was saved at datasheets/elf/elf-moto-4-gold-10w40-tds-en.pdf (June 2020): premium mineral, API SL, JASO MA2, kv40 97, kv100 14.4, VI 152, pour -30, open-cup flash 224. Not on the JASO list. Oilco's semi-synthetic wording disagrees with that mineral sheet."
+    },
+    {
+      "name": "ELF Moto 4 Gold",
+      "grade": "20W-40",
+      "reason": "On Oilco as mineral and out of stock. Wrong grade."
+    },
+    {
+      "name": "Mobil Super Moto",
+      "grade": "20W-50",
+      "reason": "mobil.com/en-bd has a Bangladesh PDS for Mobil Super Moto 20W-50, a synthetic blend, API SN, JASO MA/MA2, kv40 182, kv100 19.5, VI 123, HTHS 5.1, TBN 6.7, ash 0.7, flash 260, pour -33. MJL's motorcycle shop sells Mobil Super 4T 20W-50 instead, and the PDFs linked from that shop are Super Moto 10W-30, Super Moto 20W-40 and scooter oils, not Super Moto 20W-50."
+    },
+    {
+      "name": "Mobil Super 4T",
+      "grade": "10W-40",
+      "reason": "The Asia Super 4T series PDS does not include 10W-40. It has 10W-30, 15W-40, 20W-40 and 20W-50. 10W-40 is not on MJL's motorcycle shop."
+    },
+    {
+      "name": "Repsol Moto Rider, Repsol scooter and Honda Repsol",
+      "grade": "10W-30 and 20W-40",
+      "reason": "RM Automobiles lists Rider mineral 10W-30 and 20W-40, a scooter 10W-30 and a Honda Repsol 10W-30. None is 10W-40 or 20W-50. Rider 10W-40 exists on the JASO list and was not on this shop."
+    }
+  ],
+  "doubts": [
+    "Castrol POWER1 Racing 10W-40 figures are from the 9 Dec 2021 English PDS. Castrol's portal lists a Global English PDS dated 6 Feb 2025 for code 464622 that could not be downloaded through the AWS WAF, so a 2025 revision may differ.",
+    "Castrol Activ 4T 20W-50 still has no lab figures. The portal lists PDS 458694 dated 6 Feb 2025 and 23 Apr 2025. Castrol Vietnam says mineral, API SN, JASO MA-2. A Bangladesh retailer page says API SL. API was left null.",
+    "Castrol POWER1 Ultimate pour point is -35 °C on the March 2025 sheet. POWER1 Racing's December 2021 sheet has the same viscosities and a pour point of -34 °C. They are separate products.",
+    "Shell Advance Long Ride's only saved TDS is v1.0 of 22 Mar 2019, which is the file Shell LiveDocs still publishes for the Philippines. kv40 and viscosity index are not on it. The Ranks estore price of ৳1,080 was taken from the catalogue render; a direct reload of that shop had failed earlier the same day.",
+    "Valvoline 4Tech Ultimate still has no viscosity sheet. BikeBD is out of stock and prints ৳730, ৳570 and ৳520.",
+    "Valvoline 4T Premium flash point is published as a COC minimum of 220 °C, so it is stored as ≥220. kv40 is not on the June 2020 India sheet. BikeBD is out of stock.",
+    "Mobil Super 4T 20W-50 now uses the Singapore series PDS linked by MJL, not the Caribbean sheet. API is SL, kv40 185, kv100 20.5, ash 0.8, pour -33, flash 230. The Caribbean sheet differs. Mobil Super Moto 20W-50 on mobil.com/en-bd is a different oil and was not found as an MJL 20W-50 SKU.",
+    "Mobil 1 Racing flash point 204 °C is Pensky-Martens closed cup on both the Bangladesh 2022 PDF and the US 2025 PDF. The typicals match.",
+    "ELF Moto 4 Race is in stock at LubeBD for ৳1,250. Oilco is sold out with no price. The October 2024 TDS says API SP; the catalogue page still says API SN.",
+    "ELF Moto 4 Gold 10W-40 was not confirmed in stock. Its June 2020 TDS says mineral, which disagrees with Oilco's semi-synthetic title. The PDF is saved in case it comes back into stock.",
+    "Motul 3100 Gold 20W-50 still has no property table. BikeBD is out of stock at ৳1,050. The India page says API SN; the 10W-40 and 15W-50 Gold sheets from 2024 say API SP.",
+    "Repsol Moto Sintético 10W-40 is ৳890 (419 in stock) and also ৳680 (10 in stock) at the same shop. The ৳680 text says semi-synthetic. The current Smarter Synthetic sheet says full synthetic and API SP. Price recorded is 890.",
+    "Repsol's Sport 20W-50 bottle at RM Automobiles is labelled fully synthetic. The December 2025 Smarter Sport sheet says semi-synthetic. Type follows the sheet. A second RM bottle, premium mineral Sport XTI 20W-50, was not given the semi-synthetic numbers.",
+    "Repsol PDF downloads from lubricants.repsol.com returned HTTP 418. The Smarter Synthetic and Smarter Sport sheets were saved from the Internet Archive copies of those official files."
+  ]
+}

@@ -1,0 +1,867 @@
+{
+  "worker": "w7-gaps-asia",
+  "brands": [
+    "Yamalube",
+    "Suzuki Ecstar",
+    "Essenza",
+    "Bajaj",
+    "Kixx / GS Caltex",
+    "Havoline",
+    "ENEOS",
+    "Idemitsu",
+    "PTT"
+  ],
+  "oils": [
+    {
+      "grade": "10W-40",
+      "id": "yamalube-4t-semi-synthetic",
+      "name": "Yamalube 4T Semi Synthetic",
+      "sub": "Made in Singapore",
+      "price": 890,
+      "type": "semi",
+      "base": "Synthetic blend, group not stated",
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed MA2; list has YAMALUBE SEMI SYN 10W-40 MA2 (M081YMC824) and YAMALUBE 4T SL 10W-40 SEMI MA2 (M081YMC829), and YAMALUBE 4T SEMI SYNTHETIC 10W-40 MA (M081YMC857). Bottle code not seen",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/product/yamalube-4t-semi-synthetic-10w40-engine",
+          "pack": "1 L",
+          "pack_price": 890,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Rokomari",
+          "url": "https://www.rokomari.com/product/358534/yamalube-10w-40-semi-synthetic-engine-oil-for-yamaha-motorcycles",
+          "pack": "1 L",
+          "pack_price": 934,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No maker TDS with lab numbers for the Singapore bottle. Looked at the 2020 EU Yamalube brochure (semi-synthetic 10W-40 is API SG, JASO MA2, M081YMC692, kv40 95.8, kv100 14.3, VI 155, flash 232, pour -36, TBN 6.83) and did not use it: it is not this API-market oil. Yamaha Motor Japan's oil page states Yamalube as SL or SJ and does not publish this grade's typicals. Yamaha Thailand's April 2026 lineup uses different names (4T Super is the semi-synthetic MA2/SL 10W-40). Yamaha Indonesia and Yamaha Malaysia product pages name a semi-synthetic 10W-40 and give no viscosity table. A Singapore listing transcribes a label as part 90793-AS468, API SL, JASO MA2, code M081YMC780, made in Singapore; that code on the 1 Nov 2026 list is YAMALUBE 4T PERFORMANCE, not SEMI SYN, so it was not adopted. Ayan's API SP remains a shop table. ACI Motors is the Yamaha distributor. price stays Ayan's ৳890."
+    },
+    {
+      "grade": "10W-40",
+      "id": "yamalube-optima-prime",
+      "name": "Yamalube Optima Prime",
+      "sub": "1 L",
+      "price": 685,
+      "type": "mineral",
+      "base": "Mineral, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA",
+      "jaso_code": null,
+      "jaso_note": "registered; SL/MA 10W-40 filings M081YMC812 and M081YMC826. A separate YAMALUBE 4T OPTIMA PRIME 10W-40 MA2 filing is M081YMC754. Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "The Redliner",
+          "url": "https://theredliner.com.bd/product/yamalube-optima-prime-mineral-10w40-1l/",
+          "pack": "1 L",
+          "pack_price": 685,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/product/yamalube-4t-semi-synthetic-10w40-engine",
+          "pack": "1 L",
+          "pack_price": 665,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/product/yamalube-4t-min-10w-40-mineral-1-litre/",
+          "pack": "1 L",
+          "pack_price": 735,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Still no Optima Prime TDS. Yamaha Motor India and Indian parts pages call it mineral, API SL, JASO MA, SAE 10W-40, part 90793-AD416-00, and publish no viscosity, flash or TBN. The 2020 EU mineral 10W-40 table was not copied onto this Asian product. API SL is the JASO filing name OPTIMA PRIME SL/MA plus those India pages, not a viscosity sheet. price remains the Redliner / Ayan list figure of 685."
+    },
+    {
+      "grade": "10W-40",
+      "id": "yamalube-super-sport",
+      "name": "Yamalube Super Sport",
+      "sub": "Made in India",
+      "price": 1250,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; YAMALUBE SUPER SPORT 10W-40 MA2 is on the list (M081YMC763, M081YMC906, M081YMC913, M081YMC934). M081YMC906 has no translation mark. Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "OilCō",
+          "url": "https://www.oilco.com.bd/products/YMLB0003-1/yamalube-super-sport-10w-40-full-synthetic-1l",
+          "pack": "1 L",
+          "pack_price": 1250,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "The Redliner",
+          "url": "https://theredliner.com.bd/product/yamalube-super-sport-full-synthetic-10w40-1l/",
+          "pack": "1 L",
+          "pack_price": 1300,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No Super Sport TDS with lab numbers. Yamaha Mataram Sakti (Indonesia dealer) calls it full synthetic, API SL, and writes JASO MA rather than MA2, part 90793-AJ423. Indian parts listings say full synthetic, API SL, JASO MA2, made in India. Neither publishes kv, VI, flash or TBN. The 2020 EU fully synthetic 10W-40 (M081YMC693, API SG, kv40 91.6, kv100 13.8) is a different oil and was not used. OilCō origin India, ৳1,250. type stays synthetic from Yamaha's own full-synthetic wording. api stays null because the SL claim is not on a Yamaha datasheet."
+    },
+    {
+      "grade": "10W-40",
+      "id": "yamalube-rs4gp",
+      "name": "Yamalube RS4GP",
+      "sub": "1 L",
+      "price": 2015,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": "M081YMC660",
+      "jaso_note": "registered; 2020 brochure code M081YMC660 is not on the 1 Nov 2026 list. Current YAMALUBE RS4GP 10W-40 MA2 filings include M081YMC040, M081YMC782, M081YMC819 and M081YMC914",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": 14.06,
+      "vi": 167,
+      "hths": null,
+      "flash": 236,
+      "pour": -40,
+      "noack": null,
+      "tbn": 5.93,
+      "sa": null,
+      "datasheets": [
+        "datasheets/yamalube/yamalube-4t-lineup-brochure-2020-en.pdf"
+      ],
+      "datasheet_urls": [
+        "https://cdn.marinshopen.se/images/artiklar/2020_yam_dealerbrochure_ylb_eu-en_print.pdf"
+      ],
+      "datasheet_date": "2020",
+      "prices": [
+        {
+          "retailer": "The Redliner",
+          "url": "https://theredliner.com.bd/product/yamalube-rs4gp-racing-10w40/",
+          "pack": "1 L",
+          "pack_price": 2015,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Rokomari",
+          "url": "https://www.rokomari.com/product/358534/yamalube-10w-40-semi-synthetic-engine-oil-for-yamaha-motorcycles",
+          "pack": "1 L",
+          "pack_price": 1999,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/product/yamalube-racing-4t-10w-40-1-litre/",
+          "pack": "1 L",
+          "pack_price": 1850,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "kv40 is still unpublished. The only Yamaha table with numbers remains the 2020 EU brochure: API SL, JASO MA2, code M081YMC660, density 0.85, kv100 14.06, VI 167, flash 236, pour -40, TBN 5.93. No kv40, HTHS, Noack or sulfated ash, and no ester claim on the RS4GP page. Yamaha's 2025 Suzuka page says the oil was reformulated in April 2023 (viscosity falls more when cold and is held when hot) and prints no new typicals, so the 2020 kv100 may not be the oil now in the bottle. Yamaha Europe's current product title is YAMALUBE RS4GP 10W-40 FULLY SYNTHETIC OIL (https://www.yamaha-motor.eu/gb/en/accessories/accessories-overview/pdp/yamalube-rs4gp-10w-40-fully-synthetic-oil-ecm-65051-01-03/); the page offers a safety data sheet but the sheet URL did not come back in the fetch, and no post-2020 TDS was found. A Russian shop table that prints kv100 >20.5 and calls the oil mineral was rejected. type synthetic follows the current Yamaha Europe name."
+    },
+    {
+      "grade": "10W-40",
+      "id": "suzuki-ecstar-r5000",
+      "name": "Suzuki Ecstar R5000",
+      "sub": "1 L",
+      "price": 670,
+      "type": "mineral",
+      "base": "Mineral, group not stated",
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; SUZUKI ECSTAR R5000 10W-40 MA2 is on the list (M081SMC027, M081SMC047, M081SMC049, M081SMC052, M081SMC055). MA and MB 10W-40 filings also exist. Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [
+        "https://www1.suzuki.co.jp/motor/accessory/oil_ch/ecstar_oil/",
+        "https://store.suzukicycles.com/p/ecstar-r5000-mineral-oil-1-gallon-10w40"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Right Stop",
+          "url": "https://rightstopbd.com/product/ecstar-5000-mineral-10w-40-1l/",
+          "pack": "1 L",
+          "pack_price": 670,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/public/product/ecstar-10w-40-minarel-engine-oil-for-suzuki-bike-qmbzs",
+          "pack": "1 L",
+          "pack_price": 650,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "OilCō",
+          "url": "https://www.oilco.com.bd/all?brand=suzuki",
+          "pack": "1 L",
+          "pack_price": 870,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Still no viscosity table. Suzuki Japan's current Ecstar page (fetched 2026-12-01) titles it エクスター R5000 MA2 10W-40 and says the base is mineral oil (鉱物油ベース). Part 99000-21E90-017 is a 1 L can. No API class, kv, flash or pour on that page. The 2021 Europe catalogue and the May 2023 German catalogue cover R7000 and R9000 only. Suzuki USA calls R5000 mineral and says it exceeds JASO MA2, with no typicals. Motul's Ecstar fiches found were R9000 and R7000 only, and both are blank. price stays 670."
+    },
+    {
+      "grade": "10W-40",
+      "id": "suzuki-ecstar-r7000",
+      "name": "Suzuki Ecstar R7000",
+      "sub": "1.3 L ৳1,250",
+      "price": 962,
+      "type": "semi",
+      "base": "Semi-synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA",
+      "jaso_code": null,
+      "jaso_note": "registered; Europe catalogues say JASO MA. Japan titles the domestic can MA2. List has R7000 10W-40 as MA (M081SMC031, M081SMC042, M081SMC057, M081SMC059) and MA2 (M081SMC034, M081SMC051), plus an MB filing. Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/suzuki/ecstar-product-catalog-en-2021.pdf",
+        "datasheets/suzuki/ecstar-katalog-de-2023-2024.pdf",
+        "datasheets/suzuki/ecstar-r7000-10w40-tds-motul-2023-04-fr.pdf"
+      ],
+      "datasheet_urls": [
+        "https://ecstareurope.com/pdf/Ecstar_product_catalog_EN.pdf",
+        "https://haendler.suzuki.de/cms/api/delivery/file/portal_1/page_66058/widget_87276/de/suzuki-zubehoer-ecstar-katalog.original.pdf",
+        "https://azupim01.motul.com/media/motulData/DO/base/ecstar_r7000_10w40_fr_fr_motul_68266_20230404.pdf",
+        "https://www1.suzuki.co.jp/motor/accessory/oil_ch/ecstar_oil/"
+      ],
+      "datasheet_date": "2023-05",
+      "prices": [
+        {
+          "retailer": "Right Stop",
+          "url": "https://rightstopbd.com/product/ecstar-7000-semi-synthetic-10w-40-1-3l/",
+          "pack": "1.3 L",
+          "pack_price": 1250,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Type stays semi. Suzuki Japan (fetched 2026-12-01) says the domestic can uses a partial-synthetic base oil (部分合成油), titled R7000 MA2 10W-40, part 99000-21EA0-017, 1 L, with no viscosity. The Sept 2021 Europe catalogue and the May 2023 German catalogue (last update May 2023) both say semi-synthetic / Teilsynthetisch, API SN, JASO MA, SAE 10W-40, part 99000-22B57, filled in France. Their application table lists flash 225 °C and pour -32 °C for that 1 L part. Those flash and pour figures were not copied into the fields: Bangladesh sells 1.3 L, which is the ASEAN pack, not part 99000-22B57. Motul's April 2023 French fiche (product 68266) is a blank template with no properties. A 2016 Caltex Australia SDS gives viscosity only as >20.5 mm²/s at 40 °C, which is the hazard cutoff, not a typical, so it was not used. price remains 1250/1.3 = ৳962 per litre."
+    },
+    {
+      "grade": "10W-40",
+      "id": "suzuki-ecstar-r9000",
+      "name": "Suzuki Ecstar R9000",
+      "sub": "1.3 L ৳1,550",
+      "price": 1192,
+      "type": "synthetic",
+      "base": "Fully synthetic, group not stated",
+      "ester": null,
+      "api": "SN",
+      "jaso": "MA",
+      "jaso_code": null,
+      "jaso_note": "registered; Europe catalogues say JASO MA. Japan titles the domestic can MA2. List has R9000 10W-40 MA2 (M081SMC025, M081SMC046) and MA (M081SMC041, M081SMC058). Bottle code not seen",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/suzuki/ecstar-product-catalog-en-2021.pdf",
+        "datasheets/suzuki/ecstar-katalog-de-2023-2024.pdf",
+        "datasheets/suzuki/ecstar-r9000-10w40-tds-motul-2023-04-fr.pdf"
+      ],
+      "datasheet_urls": [
+        "https://ecstareurope.com/pdf/Ecstar_product_catalog_EN.pdf",
+        "https://haendler.suzuki.de/cms/api/delivery/file/portal_1/page_66058/widget_87276/de/suzuki-zubehoer-ecstar-katalog.original.pdf",
+        "https://azupim01.motul.com/media/motulData/DO/base/ecstar_r9000_10w40_fr_fr_motul_68265_20230404.pdf",
+        "https://www1.suzuki.co.jp/motor/accessory/oil_ch/ecstar_oil/"
+      ],
+      "datasheet_date": "2023-05",
+      "prices": [
+        {
+          "retailer": "LubeBD",
+          "url": "https://lubebd.com/product/suzuki-4t-ecstar-r9000-10w-40-full-synthetic-1-3-liter/",
+          "pack": "1.3 L",
+          "pack_price": 1550,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Right Stop",
+          "url": "https://rightstopbd.com/product/ecstar-9000-full-synthetic-10w-40-1-3l/",
+          "pack": "1.3 L",
+          "pack_price": 1400,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Settled as full synthetic, not synthesis-technology semi. Suzuki Japan's current page (fetched 2026-12-01) says the R9000 MA2 10W-40 can uses a fully synthetic base oil (ベースオイルに全合成油), part 99000-21E80-017, 1 L, and gives no viscosity. The May 2023 German Suzuki catalogue calls the same European part 99000-22B56 Vollsynthetisch, API SN, JASO MA, 10W-40. The Sept 2021 English Europe catalogue called that same part Synthesis Technology. The later catalogue is the one followed for type. The 2021 and 2023 application tables list flash 225 °C and pour -38 °C for the French 1 L part 99000-22B56. Those two numbers were not written into the fields: the Bangladesh bottle is 1.3 L, the same pack Indonesian Suzuki sellers call full synthetic, and that pack is not part 99000-22B56 or 99000-21E80. Motul's April 2023 French fiche (product 68265) renders as an empty template. No kv40, kv100, VI, HTHS, Noack or TBN was found for either part. api SN and jaso MA remain the Europe catalogue's typical-properties box; Japan markets its can as MA2. price remains LubeBD 1550/1.3 = ৳1,192 per litre."
+    },
+    {
+      "grade": "10W-40",
+      "id": "essenza-sintetica-tour-4t",
+      "name": "Essenza Sintetica Tour 4T",
+      "sub": "1 L",
+      "price": 800,
+      "type": "semi",
+      "base": "Group II",
+      "ester": null,
+      "api": null,
+      "jaso": null,
+      "jaso_code": null,
+      "jaso_note": "no grade-specific class; Tour line brochure lists API SL or SN and JASO MA or MA2 across several grades. Not on the JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/essenza/essenza-motorcycle-oils-brochure-2018-05.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.essenzalubricants.it/wp-content/uploads/2018/05/2.2018-MCO-brochure-website.pdf"
+      ],
+      "datasheet_date": "2018-05",
+      "prices": [
+        {
+          "retailer": "Alter Energy Solution",
+          "url": "https://alterenergybd.com/item/1986/essenza-sintetica-tour-4t-10w-40-engine-oil-semi-synthetic-1l/",
+          "pack": "1 L",
+          "pack_price": 800,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No grade-specific TDS. The May 2018 Italco brochure is still the only maker document: Tour 4T is semi-synthetic and mineral Group II, grades include 10W-40, and the spec list shared across the line is API SL, API SN, JASO MA, MA2. The current essenzalubricants.it home page has no product library or scheda tecnica. No typical viscosity, and no single API or JASO class for 10W-40. Not on the 1 Nov 2026 JASO list. Bangladesh sellers call Sintetica Tour semi-synthetic. price stays Alter Energy ৳800."
+    },
+    {
+      "grade": "20W-50",
+      "id": "essenza-powerful-tour-4t",
+      "name": "Essenza Powerful Tour 4T",
+      "sub": "1 L",
+      "price": 630,
+      "type": "mineral",
+      "base": "Group II",
+      "ester": null,
+      "api": null,
+      "jaso": null,
+      "jaso_code": null,
+      "jaso_note": "no grade-specific class; Tour line brochure lists API SL or SN and JASO MA or MA2. Not on the JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/essenza/essenza-motorcycle-oils-brochure-2018-05.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.essenzalubricants.it/wp-content/uploads/2018/05/2.2018-MCO-brochure-website.pdf"
+      ],
+      "datasheet_date": "2018-05",
+      "prices": [
+        {
+          "retailer": "Gooddeal / Essenza Lubricant, Dhaka",
+          "url": "https://www.gooddeal.com.bd/product/essenza-powerful-tour-4t-20w-50-mineral-motorbike-engine-oil-1l",
+          "pack": "1 L",
+          "pack_price": 630,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No grade-specific TDS for Powerful Tour 20W-50. Same May 2018 Tour 4T brochure: mineral and semi-synthetic Group II, shared spec list API SL or SN and JASO MA or MA2, no typicals, and 20W-50 is one of several grades. essenzalubricants.it does not publish a separate sheet. Bangladesh marketing calls Powerful Tour mineral. Not on the JASO list. price stays Gooddeal ৳630."
+    },
+    {
+      "grade": "20W-50",
+      "id": "bajaj-dts-i-4t-premium",
+      "name": "Bajaj DTS-i 4T Premium",
+      "sub": "Made in India",
+      "price": 570,
+      "type": "mineral",
+      "base": "Group II",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed, not on JASO list",
+      "jaso_reg": false,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/bajaj/hp-bajaj-dts-i-10000-20w40-20w50-pds.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.hplubricants.in/sites/default/files/HP%20BAJAJ%20DTS-i%2010000.pdf"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Ayan Motors",
+          "url": "https://ayanmotors.com/product/yamalube-4t-semi-synthetic-10w40-engine",
+          "pack": "1 L",
+          "pack_price": 570,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "GripBlack",
+          "url": "https://gripblack.com/product/bajaj-dts-i-4t-premium-20w50-1l",
+          "pack": "1 L",
+          "pack_price": 790,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No typical-value sheet was found, so the HPCL min/max bands were taken out of the lab fields. HP BAJAJ DTS-i 10000 20W-50 still only publishes bands: kv100 17.5-18.5 cSt, VI min 120, TBN min 7.4, flash min 220 °C, pour max -21 °C, Group II, API SL, JASO MA2. Bajaj Pulsar NS200 (Feb 2023) and NS125 manuals specify Bajaj DTS-i 20W50 BS6 as SAE 20W50, JASO MA2, API SN, which does not match the HP sheet's API SL. A 99rpm parts line for the BS6 1 L bottle (part 83020555) names Gulf as the blender, and Colombian and Chilean sellers call Bajaj DTS-i 20W-50 a Gulf mineral oil, API SL, JASO MA2. No Gulf DTS-i PDS with a single typical value was downloaded. A Spanish ficha quoted on Scribd (kv100 17.8, VI 134, flash 264, pour -33, TBN 8.88, sulfated ash 1.14, API SL) was not saved as a PDF and its numbers were not used. Uttara Motors still has no public price. price stays Ayan ৳570. No Bajaj or HP DTS-i row is on the JASO list. api SL follows the only datasheet, not the BS6 manual."
+    },
+    {
+      "grade": "10W-40",
+      "id": "kixx-ultra-4t-sl-10w40",
+      "name": "Kixx Ultra 4T SL",
+      "sub": "Made in Korea · 1 L",
+      "price": 950,
+      "type": "semi",
+      "base": "Semi-synthetic, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": "M082GSC043",
+      "jaso_note": "registered; bottle code not seen; list also has M082GSC016 and M082GSC025 for Ultra 4T SL/MA2 10W-40",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/kixx/kixx-ultra-4t-sl-pds-venezuela.pdf"
+      ],
+      "datasheet_urls": [
+        "https://www.kixxvenezuela.com/en/fichas/Data-Sheet-Kixx-ULTRA-4T-SL.pdf"
+      ],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/kixx-ultra-4t-sn-10w40-semi-synthetic",
+          "pack": "1 L",
+          "pack_price": 950,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "GS Caltex's Ultra 4T SL datasheet and the 2020 catalogue publish 15W-40, 20W-40 and 20W-50 only. There is no 10W-40 column. Do not copy those grades onto this row. The 10W-40 figures in the same catalogue belong to Ultra 4T Scooter SL, which is JASO MB. The sheet does not call Ultra 4T SL semi-synthetic; semi is the BikeBD label. API SL and JASO MA2 are on the sheet for the grades it does list, and the 10W-40 MA2 filings are on the JASO list, so those two classes are kept. No kv, VI, flash or pour for 10W-40. price stays BikeBD ৳950."
+    },
+    {
+      "grade": "10W-40",
+      "id": "havoline-super-4t-fs-10w40",
+      "name": "Havoline Super 4T Fully Synthetic",
+      "sub": "1 L",
+      "price": 1500,
+      "type": "synthetic",
+      "base": "Fully synthetic, hydrotreated heavy paraffinic",
+      "ester": null,
+      "api": null,
+      "jaso": "MA2",
+      "jaso_code": "M065CVX216",
+      "jaso_note": "registered; bottle code not seen; SDS product name matches list name Havoline Super 4T Fully Synthetic SAE 10W-40. M065CVX217 is Havoline Super 4T SAE 10W-40 without the fully synthetic words",
+      "jaso_reg": true,
+      "kv40": 89.4,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": "≥200",
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/havoline/havoline-super-4t-fs-10w40-sds-pk-2025-07.pdf"
+      ],
+      "datasheet_urls": [
+        "https://cglapps.chevron.com/sdspds/SDSDetailPage.aspx?docDataId=656063&docFormat=PDF"
+      ],
+      "datasheet_date": "2025-07",
+      "prices": [
+        {
+          "retailer": "KSA Motors",
+          "url": "https://ksamotorsbd.com/product/havoline-super-4t-10w-40-fully-synthetic/",
+          "pack": "1 L",
+          "pack_price": 1500,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "Chevron Pakistan SDS, product 500694, SDS 55884, revision 4, 14 July 2025, title Havoline Super 4T Fully Synthetic SAE 10W-40. Section 9 typicals: density 0.855 kg/l at 15 °C, kinematic viscosity 89.4 mm²/s at 40 °C. Flash point is Cleveland Open Cup 200 °C minimum, so flash is ≥200, not a typical point. No kv100, VI, pour, HTHS, Noack, TBN or sulfated ash, and no API service category. Composition is distillates, hydrotreated heavy paraffinic, CAS 64742-54-7, 70-99%; the inhalation note says it contains a synthetic hydrocarbon oil. Ester is not claimed. The fully synthetic PDS that says Group III and API SN (product codes 500721, 500722, 500723) covers 5W-30, 5W-40 and 10W-50 only, so those figures were not used. The multi-grade Super 4T sheet (code 500744, JASO M065CVX217) is still a different oil. KSA Motors' C.O.R.E.+ wording matches Chevron's fully synthetic motorcycle line. price stays ৳1,500."
+    },
+    {
+      "grade": "10W-40",
+      "id": "eneos-4t-sl-ma-10w40",
+      "name": "ENEOS 4T SL/MA",
+      "sub": "Japan · synthetic blended · 1 L",
+      "price": 850,
+      "type": "semi",
+      "base": "Synthetic blend, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA",
+      "jaso_code": "M081ENE526",
+      "jaso_note": "registered; bottle code not seen; list name ENEOS 4T SL/MA 10W-40 is MA, not MA2",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "ENEOS Bangladesh",
+          "url": "https://eneosbd.com/product/eneos-4t-sl-ma-10w-40-synthetic-blended/",
+          "pack": "1 L",
+          "pack_price": 850,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "The Redliner",
+          "url": "https://theredliner.com.bd/product/eneos-4t-motorcycle-synthetic-blend-10w40-1l/",
+          "pack": "1 L",
+          "pack_price": 850,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "MotorcycleValley",
+          "url": "https://www.motorcyclevalley.com/oil/overview/eneos-4t-sl-ma-10w-40-1l/",
+          "pack": "1 L",
+          "pack_price": 850,
+          "seen": "2023-08-06"
+        }
+      ],
+      "notes": "No SL/MA (not MA2) 10W-40 PDS. The May 2024 synthetic-blended sheet is SL/MA2, so its 10W-40 numbers (kv40 98.44, kv100 14.58) were not used. eneos.asia's SL/MA 10W-40 page has no downloadable typicals. Official shop schema.org offer, fetched 2026-12-01, is ৳850, InStock, priceValidUntil 2027-12-31; the visible price element on the page is empty. Quality field says SYNTHETIC while the title and URL say Synthetic Blended, so type stays semi. Performance on the page is API SL and JASO MA. Redliner has the same name in stock at ৳850 (18 units). BikeBD also shows ৳850 and, in one FAQ line, ৳680; that page was not re-fetched. price stays 850, now from the official offer rather than only the 2023 MotorcycleValley date."
+    },
+    {
+      "grade": "10W-40",
+      "id": "eneos-4t-premium-10w40",
+      "name": "ENEOS 4T Premium",
+      "sub": "Fully synthetic · 1 L metal can",
+      "price": 1500,
+      "type": "synthetic",
+      "base": "Fully synthetic, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "claimed MA2 on the Premium sheet; no code printed and no list row is named Premium. Closest translated filing is M081ENE619 (ENEOS 4T SLMA2 10W40 FS). Not treated as a match",
+      "jaso_reg": false,
+      "kv40": 91.91,
+      "kv100": 14.42,
+      "vi": 163,
+      "hths": null,
+      "flash": 242,
+      "pour": -39,
+      "noack": null,
+      "tbn": 5.64,
+      "sa": null,
+      "datasheets": [
+        "datasheets/eneos/eneos-4t-premium-sl-ma2-10w30-40-50-pds-2024-10.pdf"
+      ],
+      "datasheet_urls": [
+        "https://eneos.asia/wp-content/uploads/2025/04/GEN35-ENEOS-4T-SL-MA2-10W-30-40-50-SL-MA2_Oct-2024-Premium-MCO-2.pdf"
+      ],
+      "datasheet_date": "2024-10",
+      "prices": [
+        {
+          "retailer": "Autocare",
+          "url": "https://autocare.com.bd/product/eneos-4t-10w-40",
+          "pack": "1 L",
+          "pack_price": 1500,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "JASO filing is not settled to one code. The October 2024 Premium sheet (GEN35) says fully synthetic, API SL, JASO MA2, 1 L metal can, and prints no oil code. On the 1 Nov 2026 list there is no row named Premium. M081ENE619 is ENEOS 4T SLMA2 10W40 FS, MA2, 10W-40, and it carries the list's translation asterisk, so the English name may not match the can. M081ENE570 is ENEOS MOTO FULL SYNTHETIC 10W40 SL/MA2, the Latin American name. M081ENE613 is ENEOS 4T SL/MA2 10W-40 with no FS in the name and matches the synthetic-blended GEN33 oil, not this can. jaso_reg stays false. Lab figures are the sheet's 10W-40 column, re-read from the saved PDF: kv40 91.91, kv100 14.42, VI 163, flash 242, pour -39, base number 5.64. The base-number method is printed as ASTM D4684, which is the MRV method, so 5.64 is what is printed and the method code looks wrong. Not on the eneosbd.com motorcycle menu. price stays Autocare ৳1,500."
+    },
+    {
+      "grade": "20W-50",
+      "id": "eneos-4t-sl-ma2-20w50",
+      "name": "ENEOS 4T SL/MA2",
+      "sub": "Mineral · 1 L",
+      "price": 650,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA2",
+      "jaso_code": "M081ENE608",
+      "jaso_note": "registered; bottle code not seen; list name ENEOS 4T SL/MA2 20W-50 matches the shop title. A mineral export name, ENEOS MOTO MINERAL 20W50 SL/MA2, is M081ENE566",
+      "jaso_reg": true,
+      "kv40": 154.0,
+      "kv100": 17.0,
+      "vi": 119,
+      "hths": null,
+      "flash": 252,
+      "pour": -33,
+      "noack": null,
+      "tbn": 5.85,
+      "sa": null,
+      "datasheets": [
+        "datasheets/eneos/eneos-4t-mineral-sl-ma2-20w40-20w50-pds-2025-04.pdf"
+      ],
+      "datasheet_urls": [
+        "https://eneos.asia/wp-content/uploads/2025/04/GEN38-ENEOS-MCO-Mineral-4T-SL-MA2-20W-40-20W-50_3-Apr-25.pdf"
+      ],
+      "datasheet_date": "2025-04",
+      "prices": [
+        {
+          "retailer": "ENEOS Bangladesh",
+          "url": "https://eneosbd.com/product/eneos-4t-sl-ma2-20w-50/",
+          "pack": "1 L",
+          "pack_price": 650,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Safe Energy",
+          "url": "https://safeenergybd.com/product-category/lubricants/engine_oil/eneos/",
+          "pack": "1 L",
+          "pack_price": 550,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "MotorcycleValley",
+          "url": "https://www.motorcyclevalley.com/oil/overview/eneos-4t-sl-ma-20w-50-1l/",
+          "pack": "1 L",
+          "pack_price": 580,
+          "seen": "2023-08-06"
+        }
+      ],
+      "notes": "GEN38, ENEOS Asia, mineral 4T SL/MA2, typicals dated April 2025 (the safety footer on the same page still says 8 August 2021). 20W-50 column: density 0.8782, kv40 154.0, kv100 17.00, VI 119, flash 252, pour -33, base number 5.85. API SL, JASO MA2. Description says mineral base oil. Base number is printed under ASTM D4684, the MRV method, so 5.85 is the printed figure and the method code looks wrong. No HTHS, Noack or sulfated ash. Official shop schema.org offer fetched 2026-12-01 is ৳650, InStock, priceValidUntil 2027-12-31, quality MINERAL, API SL, JASO MA2, 1 L. The visible price element is empty. That official ৳650 replaces Safe Energy's ৳550, whose listing name is ENEOS 4T MOTO OIL 20W-50 rather than SL/MA2. The page description that mentions synthetic base oil still conflicts with the mineral quality field and with this mineral PDS."
+    },
+    {
+      "grade": "10W-40",
+      "id": "idemitsu-4t-10w40-fs",
+      "name": "Idemitsu 4T SL/MA Fully Synthetic",
+      "sub": "1 L",
+      "price": 1250,
+      "type": "synthetic",
+      "base": "Synthetic, group not stated",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA",
+      "jaso_code": "M066IKC001",
+      "jaso_note": "registered; bottle code not seen; list name IDEMITSU 4T SL/MA 10W-40 FS matches the shop title",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Idemitsu Bangladesh (Asian Petroleum)",
+          "url": "https://idemitsu.com.bd/",
+          "pack": "1 L",
+          "pack_price": 1250,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No full-synthetic 10W-40 TDS. Idemitsu Indonesia publishes the 2016 semi-synthetic 10W-40 sheet and a fully synthetic 10W-30 sheet (12 July 2018: kv40 61.96, kv100 10.36), and IRG7 10W-40 MA2 (API SN, fully synthetic, 2 Nov 2022). IRG7 and the 10W-30 FS sheet are different oils and their numbers were not used. The guessed 10W-40 FS filenames on ilti.idemitsu.com returned 404. Idemitsu India's blog names Idemitsu 4T 10W-40 MA FS and gives no figures. API SL and JASO MA follow the shop title and filing M066IKC001, not a datasheet. idemitsu.com.bd did not resolve by DNS and then returned HTTP 500 on 2026-12-01. The ৳1,250 figure is the price still shown for Idemitsu 4T 10W-40 Fylly-Synthetic SL/MA 1L in the search rendering of that homepage, the same figure as the earlier worker. It was not re-read from a page this worker fetched."
+    },
+    {
+      "grade": "20W-50",
+      "id": "idemitsu-4t-20w50",
+      "name": "Idemitsu 4T SL/MA",
+      "sub": "Mineral · 1 L",
+      "price": 500,
+      "type": "mineral",
+      "base": "Mineral",
+      "ester": null,
+      "api": "SL",
+      "jaso": "MA",
+      "jaso_code": "M066IKC004",
+      "jaso_note": "registered; bottle code not seen; list name IDEMITSU 4T SL/MA 20W-50 is MA. List also has M081IKC032",
+      "jaso_reg": true,
+      "kv40": null,
+      "kv100": null,
+      "vi": null,
+      "hths": null,
+      "flash": null,
+      "pour": null,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [],
+      "datasheet_urls": [],
+      "datasheet_date": null,
+      "prices": [
+        {
+          "retailer": "Idemitsu Bangladesh (Asian Petroleum)",
+          "url": "https://idemitsu.com.bd/",
+          "pack": "1 L",
+          "pack_price": 500,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "Idemitsu Bangladesh (Asian Petroleum)",
+          "url": "https://idemitsu.com.bd/",
+          "pack": "0.6 L",
+          "pack_price": 300,
+          "seen": "2026-12-01"
+        },
+        {
+          "retailer": "DeshiBiker",
+          "url": "https://deshibiker.com/idemitsu-4t-20w50-mineral-price-in-bd/",
+          "pack": "1 L",
+          "pack_price": 500,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "No 20W-50 TDS. Indonesia's product PDFs cover 10W-40 semi-synthetic, 10W-30 mineral and fully synthetic, and 5W-40 fully synthetic, not 20W-50. South Africa's Idemoil page describes the 20W-50 and has no typicals. API SL and JASO MA follow filing M066IKC004 and the shop's SL/MA name. DeshiBiker's SN and MA2 claims were not used. idemitsu.com.bd failed DNS and then HTTP 500 on 2026-12-01, so ৳500 for 1 L and ৳300 for 0.6 L are the search rendering of the homepage, not a page fetched here. A BikeBD search snippet showed ৳360 for a 20W-50 4T; that page returned HTTP 406 when fetched, so 360 was not recorded. price stays ৳500 per litre."
+    },
+    {
+      "grade": "10W-40",
+      "id": "ptt-challenger-synthetic-4t-10w40",
+      "name": "PTT Challenger Synthetic 4T",
+      "sub": "Thailand · 1 L",
+      "price": 620,
+      "type": "synthetic",
+      "base": "Fully synthetic, group not stated",
+      "ester": null,
+      "api": "SP",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; the 2026 sheet does not print a code. Current PTT Oil and Retail filings for this name and grade are M066POR004 and M066POR024. Older PTT Public filing is M066PTT024",
+      "jaso_reg": true,
+      "kv40": 95.0,
+      "kv100": 14.9,
+      "vi": 164,
+      "hths": null,
+      "flash": 254,
+      "pour": -36,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/ptt/ptt-challenger-synthetic-4t-10w40-15w50-pds-2026.pdf"
+      ],
+      "datasheet_urls": [
+        "https://pttlubricants.pttor.com/admin/public/files/pds/en/239.pdf"
+      ],
+      "datasheet_date": "2026",
+      "prices": [
+        {
+          "retailer": "BikeBD",
+          "url": "https://www.bikebd.com/motorcycle/ptt-challenger-10w40-synthetic",
+          "pack": "1 L",
+          "pack_price": 620,
+          "seen": "2026-12-01"
+        }
+      ],
+      "notes": "PTT Oil and Retail Business PDS, Challenger Synthetic 4T, SAE 10W-40 and 15W-50, revision 0/2026. The sheet says premium fully synthetic. 10W-40 column: density 0.853, kv40 95.0, kv100 14.9, VI 164, CCS 4,950 mPa·s at -25 °C, flash 254, pour -36. Performance standards JASO MA2 and API SP. No HTHS, Noack, TBN or sulfated ash, and no ester claim. API on this row is SP from the sheet; BikeBD says SN, which may be an older bottle. A different 2026 sheet, Challenger 4T (not Synthetic), is synthetic technology and was not used. The sheet's company name matches the current PTTOR filings; the code itself is not printed, so jaso_code is null. price stays BikeBD ৳620, schema OutOfStock."
+    }
+  ],
+  "excluded": [],
+  "doubts": [
+    "Yamalube RS4GP was reformulated in April 2023. The only published typicals are the 2020 brochure, which has no kv40, and Yamaha has not published a replacement table.",
+    "No Asian TDS was found for Yamalube semi-synthetic, Optima Prime or Super Sport. The 2020 EU tables are a different market and were not used.",
+    "Ecstar R9000 is full synthetic on Suzuki Japan's current page and in the May 2023 German catalogue. The Sept 2021 Europe catalogue called the French 1 L part Synthesis Technology. Bangladesh sells 1.3 L, so the European flash 225 °C and pour -38 °C were not applied. No kinematic viscosity was found for R5000, R7000 or R9000.",
+    "Ecstar Japan titles R7000 and R9000 as MA2. The Europe catalogues' typical-properties box says JASO MA. The Bangladesh 1.3 L bottle's class was not seen.",
+    "Essenza still has no grade-specific TDS. Sintetica Tour 10W-40 and Powerful Tour 20W-50 share one 2018 line brochure that lists both API SL and SN and both JASO MA and MA2.",
+    "Bajaj DTS-i 20W-50: HPCL publishes only min/max bands and API SL. BS6 owner manuals ask for API SN. A parts listing and Latin American sellers name Gulf as the blender, and no Gulf typical-value PDS was downloaded.",
+    "Kixx Ultra 4T SL has JASO filings for 10W-40, but the maker's SL datasheet has no 10W-40 column.",
+    "Havoline Super 4T Fully Synthetic 10W-40 has an SDS typical kv40 of 89.4 and a minimum flash of 200 °C, and no kv100 or API category. The Group III / API SN PDS is a different grade set.",
+    "ENEOS 4T Premium 10W-40 claims MA2 and prints no code. M081ENE619 (ENEOS 4T SLMA2 10W40 FS) is the closest list row and is not an unambiguous name match, so jaso_reg stays false. Its base number is printed under ASTM D4684.",
+    "ENEOS 4T SL/MA 10W-40 still has no PDS. The MA2 synthetic-blend sheet was not used. Official schema price is now ৳850.",
+    "ENEOS 4T SL/MA2 20W-50 official schema price is ৳650. Safe Energy's ৳550 is a different title. The mineral PDS base number is also printed under ASTM D4684.",
+    "idemitsu.com.bd failed DNS and then HTTP 500 on 2026-12-01. The ৳1,250, ৳500 and ৳300 figures were not re-read from the live page. No TDS for the fully synthetic 10W-40 or the 20W-50.",
+    "PTT's 2026 Challenger Synthetic 4T sheet says API SP. BikeBD still says API SN. The sheet does not print a JASO code; M066POR024 and M066POR004 are both current filings for that name and grade."
+  ]
+}

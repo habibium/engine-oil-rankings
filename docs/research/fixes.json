@@ -1,0 +1,22 @@
+{
+ "10W-40|Bizol Moto 10W-40": null,
+ "20W-50|Bizol Moto 20W-50": null,
+ "10W-40|Castrol POWER1 Racing 4T": {
+  "flash": "211 (CC)"
+ },
+ "10W-40|Castrol POWER1 Ultimate 4T": {
+  "flash": "211 (CC)"
+ },
+ "10W-40|Mobil 1 Racing 4T": {
+  "flash": "204 (CC)"
+ },
+ "10W-40|Sinopec Xplore 10W-40 4T": {
+  "name": "Sinopec Xplore 4T"
+ },
+ "20W-50|Sinopec Xpert 20W-50 4T": {
+  "name": "Sinopec Xpert 4T"
+ },
+ "10W-40|Motorex Four Stroke 4T": {
+  "sub": "Thai-made per Oilco"
+ }
+}
