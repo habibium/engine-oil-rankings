@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import rankings as R  # noqa: E402
 
 BASE_FILES = ["w1-europe", "w2-majors", "w3-asia", "w4-oem-local", "w5-leads"]
-OVERLAY_FILES = ["w6-gaps-majors", "w7-gaps-asia"]
+OVERLAY_FILES = ["w6-gaps-majors", "w7-gaps-asia", "w8-popular-lube", "w9-restock"]
 FIELDS = ["id", "name", "sub", "price", "type", "base", "ester", "api", "jaso", "jaso_note", "jaso_reg",
           "kv40", "kv100", "vi", "hths", "flash", "pour", "noack", "tbn", "sa", "protection_rank", "datasheets"]
 LAB = ["kv40", "kv100", "vi", "hths", "flash", "pour", "noack", "tbn", "sa"]
@@ -52,6 +52,7 @@ for k, fix in FIXES.items():
         oils.pop((grade, name.lower()), None)
     else:
         oils[(grade, name.lower())].update(fix)
+oils = {k: o for k, o in oils.items() if o.get("type") != "mineral"}
 
 
 BASE = {
@@ -113,7 +114,7 @@ def build(grade):
         o["id"] = R.slug(unicodedata.normalize("NFKD", o["name"]).encode("ascii", "ignore").decode())
         assert o["id"] not in seen, f"duplicate id {o['id']} in {grade}"
         seen.add(o["id"])
-        assert o["type"] in ("synthetic", "semi", "mineral"), f"{o['name']}: type {o['type']}"
+        assert o["type"] in ("synthetic", "semi"), f"{o['name']}: type {o['type']}"
         assert isinstance(o["price"], int), f"{o['name']}: price {o['price']}"
         o["jaso"] = o.get("jaso") or "—"
         for k in LAB:
@@ -124,14 +125,14 @@ def build(grade):
                           else "claimed, not on JASO list")
         o["jaso_reg"] = bool(o.get("jaso_reg"))
         o["base"] = BASE.get(o.get("base"), o.get("base")) or {"synthetic": "Synthetic, group not stated",
-                                                                  "semi": "Semi-synthetic", "mineral": "Mineral"}[o["type"]]
+                                                                  "semi": "Semi-synthetic"}[o["type"]]
         parts = [x.strip() for x in (o.get("sub") or "").split("·")]
         parts = [x for x in parts if x and x.lower() not in SUB_DROP]
         if o["kv100"] is None:
             parts.append("no datasheet" if not o.get("datasheets") else "no full lab data")
         o["sub"] = " · ".join(parts)
     order = []
-    for t in ("synthetic", "semi", "mineral"):
+    for t in ("synthetic", "semi"):
         order += protection([o for o in rows if o["type"] == t])
     for i, o in enumerate(order, 1):
         o["protection_rank"] = i
@@ -150,7 +151,7 @@ for grade in ("10W-40", "20W-50"):
         "grade": grade,
         "region": "Bangladesh",
         "updated": "December 2026",
-        "scope": "Mineral, semi-synthetic and synthetic oils rated JASO MA, MA1 or MA2",
+        "scope": "Semi-synthetic and synthetic oils rated JASO MA, MA1 or MA2",
         "notes": meta.get("notes", {"prices": "", "excluded": ""}),
         "sources": meta.get("sources", ""),
         "oils": [{k: o.get(k) for k in FIELDS} for o in rows],
