@@ -9,8 +9,8 @@ So far it covers three motorcycle grades, all rated JASO MA or MA2:
 | Grade | Oils | Types | Prices |
 |---|---|---|---|
 | **10W-30** | 14 | semi-synthetic and synthetic | November 2026 |
-| **10W-40** | 43 (31 ranked for protection) | mineral, semi-synthetic and synthetic | December 2026 |
-| **20W-50** | 24 (17 ranked for protection) | mineral, semi-synthetic and synthetic | December 2026 |
+| **10W-40** | 45 (32 ranked for protection) | semi-synthetic and synthetic | December 2026 |
+| **20W-50** | 9 (7 ranked for protection) | semi-synthetic and synthetic | December 2026 |
 
 More grades can be added as data files without changing any code (see [Adding a grade](#adding-a-grade)). Car oils fit the same structure but need their own columns and ranking rules (see [Car oils](#car-oils)).
 
@@ -59,20 +59,19 @@ Left out, with the reason printed on each image:
 
 ## 10W-40 and 20W-50 motorcycle oils
 
-These two grades include mineral oils, because most 20W-50 and many 10W-40 bike oils sold in Bangladesh are mineral. Leading picks from the current data:
+Mineral oils are left out here too, which removes most of the 20W-50 bike oils sold in Bangladesh. An oil counts as on sale if a Bangladeshi shop or distributor currently lists a price for it, even when that listing is out of stock; the notes on each image name those listings. Leading picks from the current data:
 
 | | 10W-40 | 20W-50 |
 |---|---|---|
-| Best protection | Liqui Moly Motorbike 4T Synth Street Race | Motul 7100 4T |
+| Best protection | Ravenol Motobike 4-T Ester | Motul 7100 4T |
 | Top sport formulation | Motul 7100 4T | Motul 7100 4T |
-| Best value (registered, with datasheet) | PTT Challenger Synthetic 4T (৳620, listing out of stock) | Gulf Pride 4T Plus (৳530) |
-| Best mineral for protection | Ravenol Motobike 4-T Standard | Ravenol Motobike 4-T Mineral |
+| Best value (registered, with datasheet) | PTT Challenger Synthetic 4T (৳620, listing out of stock) | Repsol Moto Sport 4T (৳890) |
 
-The full tables, with every oil, its price, JASO status and lab data, are on the website and in the files above. Oils that publish no viscosity figures (several Yamalube, Suzuki Ecstar, Idemitsu, Essenza and Castrol oils, among others) are listed with their price but not ranked for protection or performance. Each image lists what was left out and why.
+The full tables, with every oil, its price, JASO status and lab data, are on the website and in the files above. Oils that publish no viscosity figures (several Yamalube and Suzuki Ecstar oils, Idemitsu, Essenza, Pertamina and Zinol, among others) are listed with their price but not ranked for protection or performance. Each image lists what was left out and why.
 
 ## How each ranking works
 
-**Engine protection.** Synthetics rank above semi-synthetics, and semi-synthetics above mineral oils. Within each group, oils whose JASO registration (MA or MA2) appears on JASO's list come first. After that, the API rating and the published lab data decide the order: Noack evaporation loss, flash point, HTHS viscosity and TBN. The order is stored as `protection_rank` in the grade's data file. For 10W-30 it was set by hand. For 10W-40 and 20W-50, [`docs/research/merge.py`](docs/research/merge.py) averages each oil's position among its group on those five measures, counting an unpublished figure as slightly below the middle. Closed-cup flash points, marked (CC), read lower than the usual open-cup figure, so they count as unpublished in that average and aren't coloured. Oils with no datasheet are listed but not ranked.
+**Engine protection.** Synthetics rank above semi-synthetics. Within each group, oils whose JASO registration (MA or MA2) appears on JASO's list come first. After that, the API rating and the published lab data decide the order: Noack evaporation loss, flash point, HTHS viscosity and TBN. The order is stored as `protection_rank` in the grade's data file. For 10W-30 it was set by hand. For 10W-40 and 20W-50, [`docs/research/merge.py`](docs/research/merge.py) averages each oil's position among its group on those five measures, counting an unpublished figure as slightly below the middle. Closed-cup flash points, marked (CC), read lower than the usual open-cup figure, so they count as unpublished in that average and aren't coloured. Oils with no datasheet are listed but not ranked.
 
 **Performance and sporty feel.** A datasheet can't measure feel, so each oil gets a sport score out of 7 for formulation features linked to quick revving, smooth shifting and a firm clutch:
 
@@ -93,7 +92,6 @@ Ties go to the full synthetic, then to the higher viscosity index. The scoring i
 
 | Oil type | City | Highway |
 |---|---|---|
-| Mineral | 2,000 km | 3,000 km |
 | Semi-synthetic | 2,500 km | 3,500 km |
 | Synthetic | 3,000 km | 4,000 km |
 
@@ -111,7 +109,7 @@ The work was done in one Claude Code session; the full conversation is in [`docs
 4. **Record the data.** Everything went into `data/motorcycle-10w-30.json`, one object per oil. `null` means the maker doesn't publish that figure.
 5. **Rank and render.** `src/rankings.py` works out the intervals, Taka/km, sport scores, the three orderings and the green and red cells. The PDF/PNG images and the website both use it, so they always agree.
 
-**10W-40 and 20W-50** were researched the same way, by seven research agents (Grok 4.7) working in parallel, with Claude Code directing them and checking their work. Each agent covered a group of brands, followed the brief in [`docs/research/BRIEF.md`](docs/research/BRIEF.md) (gap-filling rounds used [`GAPS.md`](docs/research/GAPS.md)), saved the datasheets to `datasheets/<brand>/`, and wrote one JSON file in [`docs/research/`](docs/research). Those files record every price with its shop link and date, the datasheet URLs, and notes on doubts and exclusions. Before merging, every lab figure was checked against the text of the saved PDF, and every JASO code against the filed-oil list. [`docs/research/merge.py`](docs/research/merge.py) then combines the files, applies the corrections in `fixes.json` and the grade notes in `meta-*.json`, sets `protection_rank` and writes `data/motorcycle-10w-40.json` and `data/motorcycle-20w-50.json`. Large brand catalogues were cut down to the cover and the pages for the oils used.
+**10W-40 and 20W-50** were researched the same way, by nine research agents (Grok 4.7), mostly working in parallel, with Claude Code directing them and checking their work. Each agent covered a group of brands, followed the brief in [`docs/research/BRIEF.md`](docs/research/BRIEF.md) (gap-filling rounds used [`GAPS.md`](docs/research/GAPS.md)), saved the datasheets to `datasheets/<brand>/`, and wrote one JSON file in [`docs/research/`](docs/research). Those files record every price with its shop link and date, the datasheet URLs, and notes on doubts and exclusions. Before merging, every lab figure was checked against the text of the saved PDF, and every JASO code against the filed-oil list. [`docs/research/merge.py`](docs/research/merge.py) then combines the files, applies the corrections in `fixes.json` and the grade notes in `meta-*.json`, sets `protection_rank` and writes `data/motorcycle-10w-40.json` and `data/motorcycle-20w-50.json`. Large brand catalogues were cut down to the cover and the pages for the oils used.
 
 ## Project layout
 
