@@ -29,3 +29,13 @@ for page in "$BUILD"/*.html; do
     -filter Lanczos -resize 2048x "$OUT/$name.png"
   echo "wrote output/$name.{pdf,png}"
 done
+
+# Link-preview cards for Facebook and other sites, drawn at 2x and scaled to 1200x630.
+SHARE="$ROOT/web/public/og"
+mkdir -p "$SHARE"
+python3 -B "$ROOT/src/build_share.py" "$BUILD/share"
+for lang in en bn; do
+  chrome --force-device-scale-factor=2 --window-size=1200,630 --screenshot="$BUILD/share-$lang.png" "file://$BUILD/share/$lang.html"
+  magick "$BUILD/share-$lang.png" -filter Lanczos -resize 1200x630 -strip "$SHARE/$lang.png"
+  echo "wrote web/public/og/$lang.png"
+done

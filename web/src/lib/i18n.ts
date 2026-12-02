@@ -196,13 +196,16 @@ export const dict: Record<Lang, Dict> = { en, bn };
 export const pageText = {
   en: {
     title: (grades: string) => `Engine oil rankings: ${grades} motorcycle oils in Bangladesh compared`,
-    description: (grades: string) =>
-      `Compare ${grades} motorcycle engine oils sold in Bangladesh, including Motul, Liqui Moly, Ravenol, Shell, Castrol, Mobil, Petronas, ` +
-      "Yamalube and Sinopec, on datasheet specs, JASO registration and price. Ranked by engine protection and sporty feel.",
+    description: (grades: string, count: number) =>
+      `Compare ${count} ${grades} motorcycle engine oils sold in Bangladesh, from Motul, Liqui Moly, Ravenol, Shell, Castrol, Mobil, Petronas, ` +
+      "Yamalube, Sinopec and more, on datasheet specs, JASO registration and price. Ranked by engine protection and sporty feel.",
     and: " and ",
-    ogTitle: "Engine oil rankings",
-    ogDescription:
-      "Engine oils sold in Bangladesh ranked by engine protection and sporty feel, from makers' datasheets and JASO's filed-oil list.",
+    siteName: "Engine oil rankings",
+    ogTitle: "Motorcycle engine oils in Bangladesh, ranked",
+    ogDescription: (grades: string, count: number) =>
+      `${count} oils in ${grades}, compared on makers' datasheets and JASO's list. Ranked for engine protection and sporty feel; the synthetic label doesn't count.`,
+    imageAlt: (grades: string) => `Engine oil rankings: motorcycle oils in Bangladesh, with the best engine protection in ${grades}`,
+    datasetName: "Motorcycle engine oils sold in Bangladesh: specs, JASO registration, prices and rankings",
     skip: "Skip to the rankings",
     brand: "Engine oil rankings",
     toDark: "Switch to dark theme",
@@ -222,13 +225,16 @@ export const pageText = {
   },
   bn: {
     title: (grades: string) => `ইঞ্জিন অয়েল র‍্যাঙ্কিং: বাংলাদেশে বিক্রি হওয়া ${grades} মোটরসাইকেল অয়েলের তুলনা`,
-    description: (grades: string) =>
-      `বাংলাদেশে বিক্রি হওয়া ${grades} মোটরসাইকেল ইঞ্জিন অয়েলের তুলনা, যেমন Motul, Liqui Moly, Ravenol, Shell, Castrol, Mobil, Petronas, ` +
-      "Yamalube ও Sinopec: ডেটাশিটের স্পেক, JASO রেজিস্ট্রেশন আর দাম। ইঞ্জিন প্রটেকশন ও স্পোর্টি ফিল অনুযায়ী র‍্যাঙ্ক করা।",
+    description: (grades: string, count: number) =>
+      `বাংলাদেশে বিক্রি হওয়া ${grades} গ্রেডের ${count}টি মোটরসাইকেল ইঞ্জিন অয়েলের তুলনা, যেমন Motul, Liqui Moly, Ravenol, Shell, Castrol, Mobil, Petronas, ` +
+      "Yamalube, Sinopec ও আরও অনেক: ডেটাশিটের স্পেক, JASO রেজিস্ট্রেশন আর দাম। ইঞ্জিন প্রটেকশন ও স্পোর্টি ফিল অনুযায়ী র‍্যাঙ্ক করা।",
     and: " ও ",
-    ogTitle: "ইঞ্জিন অয়েল র‍্যাঙ্কিং",
-    ogDescription:
-      "বাংলাদেশে বিক্রি হওয়া ইঞ্জিন অয়েলের র‍্যাঙ্কিং: ইঞ্জিন প্রটেকশন ও স্পোর্টি ফিল অনুযায়ী, কোম্পানিগুলোর ডেটাশিট ও JASO-র লিস্ট থেকে।",
+    siteName: "ইঞ্জিন অয়েল র‍্যাঙ্কিং",
+    ogTitle: "বাংলাদেশের মোটরসাইকেল ইঞ্জিন অয়েল র‍্যাঙ্কিং",
+    ogDescription: (grades: string, count: number) =>
+      `${grades} গ্রেডের ${count}টি অয়েল, কোম্পানির ডেটাশিট আর JASO লিস্ট দিয়ে তুলনা করা। ইঞ্জিন প্রটেকশন ও স্পোর্টি ফিল অনুযায়ী র‍্যাঙ্কিং; সিন্থেটিক লেবেল ধরা হয়নি।`,
+    imageAlt: (grades: string) => `ইঞ্জিন অয়েল র‍্যাঙ্কিং: বাংলাদেশের মোটরসাইকেল অয়েল, ${grades} গ্রেডে সেরা ইঞ্জিন প্রটেকশন`,
+    datasetName: "বাংলাদেশে বিক্রি হওয়া মোটরসাইকেল ইঞ্জিন অয়েল: স্পেক, JASO রেজিস্ট্রেশন, দাম ও র‍্যাঙ্কিং",
     skip: "র‍্যাঙ্কিংয়ে চলে যান",
     brand: "ইঞ্জিন অয়েল র‍্যাঙ্কিং",
     toDark: "ডার্ক থিমে যান",

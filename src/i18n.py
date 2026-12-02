@@ -83,3 +83,12 @@ def date_bn(text):
     for en, bn in MONTH_BN.items():
         text = text.replace(en, bn)
     return text
+
+# Link-preview card (src/build_share.py)
+SITE_BN = {
+    "brand": "ইঞ্জিন অয়েল র‍্যাঙ্কিং",
+    "title": "বাংলাদেশের মোটরসাইকেল ইঞ্জিন অয়েল র‍্যাঙ্কিং",
+    "lede": "{grades} ও {last} গ্রেডের {count}টি অয়েল, কোম্পানির ডেটাশিট আর JASO লিস্ট দিয়ে তুলনা করা। "
+            "ইঞ্জিন প্রটেকশন ও স্পোর্টি ফিল অনুযায়ী র‍্যাঙ্কিং।",
+    "panel": "সেরা ইঞ্জিন প্রটেকশন",
+}

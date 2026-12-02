@@ -19,10 +19,35 @@ const repo = "habibium/engine-oil-rankings";
 const site = Astro.site!.href;
 const pageUrl = (l: Lang) => (l === "en" ? site : `${site}bn/`);
 const gradeList = grades.map((g) => g.grade).join(", ").replace(/, ([^,]*)$/, `${p.and}$1`);
+const oilCount = grades.reduce((n, g) => n + g.oils.length, 0);
 const title = p.title(gradeList);
-const description = p.description(gradeList);
-const icon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C7 14.5 11 10 16 3z' fill='%23f5a524'/%3E%3C/svg%3E";
+const description = p.description(gradeList, oilCount);
+const ogImage = `${site}og/${lang}.png`;
+const updated = new Date().toISOString().slice(0, 10);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${site}#website`, name: p.siteName, url: pageUrl(lang), inLanguage: lang },
+    {
+      "@type": "Dataset",
+      name: p.datasetName,
+      description,
+      url: pageUrl(lang),
+      inLanguage: lang,
+      isAccessibleForFree: true,
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      spatialCoverage: { "@type": "Place", name: "Bangladesh" },
+      dateModified: updated,
+      isPartOf: { "@id": `${site}#website` },
+      distribution: grades.map((g) => ({
+        "@type": "DataDownload",
+        name: g.label,
+        encodingFormat: "application/json",
+        contentUrl: `${site}data/${lang === "en" ? "" : "bn/"}${g.slug}.json`,
+      })),
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -44,14 +69,26 @@ const icon =
     <link rel="alternate" hreflang="x-default" href={pageUrl("en")} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f7" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1013" />
+    <meta property="og:site_name" content={p.siteName} />
     <meta property="og:title" content={p.ogTitle} />
-    <meta property="og:description" content={p.ogDescription} />
+    <meta property="og:description" content={p.ogDescription(gradeList, oilCount)} />
     <meta property="og:locale" content={lang === "en" ? "en_GB" : "bn_BD"} />
+    <meta property="og:locale:alternate" content={lang === "en" ? "bn_BD" : "en_GB"} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={pageUrl(lang)} />
-    <meta property="og:image" content={`${site}downloads/motorcycle-10w30-oils-ranked-by-protection.png`} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={p.imageAlt(gradeList)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href={icon} />
+    <meta name="twitter:title" content={p.ogTitle} />
+    <meta name="twitter:description" content={p.ogDescription(gradeList, oilCount)} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={p.imageAlt(gradeList)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="min-h-dvh antialiased">
     <a

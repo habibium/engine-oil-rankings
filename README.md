@@ -108,6 +108,8 @@ src/
   columns.json      table columns, units and which direction is better
   build_images.py   writes one HTML page per grade and ranking from template.html
   render.sh         prints those pages to output/*.pdf and output/*.png
+  build_share.py    writes the 1200x630 link-preview cards; render.sh saves them as web/public/og/en.png and bn.png
+  i18n.py           Bangla text for the website's data
   build_site.py     writes the website's data, downloads and datasheets into web/public
 web/         the website: Astro, with one React + TypeScript island for the table, styled with Tailwind CSS
 output/      generated PDFs and PNGs, committed so they can be linked and shared
