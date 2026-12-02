@@ -62,7 +62,7 @@ Mineral oils are left out here too, which removes most of the 20W-50 bike oils s
 | | 10W-40 | 20W-50 |
 |---|---|---|
 | Best protection | Ravenol Motobike 4-T Ester | Motul 7100 4T |
-| Top sport formulation | Motul 7100 4T | Motul 7100 4T |
+| Top sport formulation | Ravenol Racing 4-T Motobike | Motul 7100 4T |
 | Best value (registered, with datasheet) | PTT Challenger Synthetic 4T (৳620, listing out of stock) | Repsol Moto Sport 4T (৳890) |
 
 The full tables, with every oil, its price, JASO status and lab data, are on the website and in the files above. Oils without a datasheet that gives lab figures (several Yamalube and Suzuki Ecstar oils, Idemitsu, Essenza, Pertamina and Zinol, among others) are left out. Each image lists what was left out and why.
@@ -80,7 +80,7 @@ The full tables, with every oil, its price, JASO status and lab data, are on the
 | JASO registration (MA or MA2) on JASO's list | 1 |
 | Viscosity index 150 or more | 1 |
 | Viscosity at 40 °C of 70 cSt or less | 1 |
-| HTHS 3.3 mPa·s or more | 1 |
+| HTHS 3.3 mPa·s or more (every 10W-40 and 20W-50 meets this, because SAE J300 requires at least 3.5) | 1 |
 
 Ties go to the full synthetic, then to the higher viscosity index. The scoring is `sport_score()` in [`src/rankings.py`](src/rankings.py).
 

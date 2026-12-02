@@ -13,6 +13,9 @@ API_ORDER = {"SG": -2, "SJ": -1, "SH": 0, "SL": 1, "SM": 2, "SN": 3, "SN Plus": 
 BASE_SCORE = {"mineral": 1, "semi": 2, "synthetic": 3}
 TYPE_LABEL = {"synthetic": "Synthetic", "semi": "Semi-synthetic", "mineral": "Mineral"}
 RANKINGS = ("protection", "performance", "value")
+# A claim missing from JASO's list may still be filed under another name, so the wording stays neutral.
+JASO_NOTE = {"claimed, not on JASO list": "not found on JASO list", "no number on JASO list": "not found on JASO list",
+             "number not on JASO list": "not found on JASO list"}
 
 
 def num(v):
@@ -39,17 +42,28 @@ def load_grade(path):
         o["tk_city"] = round(o["price"] / city, 2)
         o["tk_hwy"] = round(o["price"] / hwy, 2)
         o["has_datasheet"] = o["kv100"] is not None
-        o["sport_score"] = sport_score(o) if o["has_datasheet"] else None
+        o["sport_score"] = sport_score(o, g["grade"]) if o["has_datasheet"] else None
     return g
 
 
-def sport_score(o):
+def sae_hths_min(grade):
+    """SAE J300 minimum HTHS at 150 °C (mPa·s) for a grade such as "10W-40"."""
+    cold, hot = (int(x) for x in re.findall(r"\d+", grade)[:2])
+    if hot <= 30:
+        return 2.9
+    if hot == 40 and cold <= 10:
+        return 3.5
+    return 3.7
+
+
+def sport_score(o, grade):
     s = 2 if o["ester"] == "Yes" else 0
     s += o["type"] == "synthetic"
     s += bool(o["jaso_reg"])
     s += (num(o["vi"]) or 0) >= 150
     s += num(o["kv40"]) is not None and o["kv40"] <= 70
-    s += num(o["hths"]) is not None and o["hths"] >= 3.3
+    # Every oil of a grade whose SAE minimum is 3.3 or more meets this, published or not.
+    s += (num(o["hths"]) or sae_hths_min(grade)) >= 3.3
     return int(s)
 
 
@@ -125,7 +139,7 @@ def rankings(g):
             title=f"{label} ranked for performance and sporty feel",
             lede=("Feel can't be read off a datasheet, so this ranks the formulation features linked to quick revving, smooth shifting and a firm clutch: "
                   "ester content (2 points), full-synthetic base, JASO registration on JASO's list, viscosity index 150 or higher, viscosity at 40 °C of 70 cSt or less, "
-                  "and HTHS 3.3 or higher (1 point each; sport score out of 7). Ties go to the full synthetic, then the higher viscosity index. "
+                  "and HTHS 3.3 or higher, which every 10W-40 and 20W-50 meets by SAE definition (1 point each; sport score out of 7). Ties go to the full synthetic, then the higher viscosity index. "
                   f"{updated} {region} prices."),
             picks=[("Top sport formulation", _first(perf_pool)),
                    ("Runner-up", perf_pool[1]["name"] if len(perf_pool) > 1 else None),
@@ -176,7 +190,7 @@ def cell_text(col, o):
     if kind == "km":
         return f"{v:,}", None
     if kind == "jaso":
-        return o["jaso"], o["jaso_note"]
+        return o["jaso"], JASO_NOTE.get(o["jaso_note"], o["jaso_note"])
     if kind == "type":
         return TYPE_LABEL[v], None
     if kind in ("ester", "api"):
