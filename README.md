@@ -9,7 +9,7 @@ So far it covers three motorcycle grades, all rated JASO MA or MA2:
 | Grade | Oils | Types | Prices |
 |---|---|---|---|
 | **10W-30** | 12 | semi-synthetic and synthetic | November 2026 |
-| **10W-40** | 32 | semi-synthetic and synthetic | December 2026 |
+| **10W-40** | 33 | semi-synthetic and synthetic | December 2026 |
 | **20W-50** | 7 | semi-synthetic and synthetic | December 2026 |
 
 More grades can be added as data files without changing any code (see [Adding a grade](#adding-a-grade)). Car oils fit the same structure but need their own columns and ranking rules (see [Car oils](#car-oils)).

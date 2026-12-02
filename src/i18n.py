@@ -54,6 +54,7 @@ SUB_BN = {
     "Sri Lanka": "শ্রীলঙ্কা",
     "Thai-made per Oilco": "থাইল্যান্ডে তৈরি (Oilco অনুযায়ী)",
     "Thailand": "থাইল্যান্ড",
+    "Made in Thailand": "থাইল্যান্ডে তৈরি",
 }
 
 LABEL_BN = "{grade} মোটরসাইকেল অয়েল"

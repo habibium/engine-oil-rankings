@@ -1,0 +1,65 @@
+{
+  "worker": "w11-ptt",
+  "brands": ["PTT"],
+  "oils": [
+    {
+      "grade": "10W-40",
+      "id": "ptt-challenger-4t-10w40",
+      "name": "PTT Challenger 4T",
+      "sub": "Made in Thailand",
+      "price": 760,
+      "type": "semi",
+      "base": "Synthetic technology, hydrotreated heavy paraffinic",
+      "ester": null,
+      "api": "SP",
+      "jaso": "MA2",
+      "jaso_code": null,
+      "jaso_note": "registered; bottle and 2026 sheet do not print a code. M066POR007 and M066POR028 are both CHALLENGER 4T, MA2, 10W-40, PTT Oil and Retail Business",
+      "jaso_reg": true,
+      "kv40": 104.0,
+      "kv100": 14.8,
+      "vi": 148,
+      "hths": null,
+      "flash": 242,
+      "pour": -39,
+      "noack": null,
+      "tbn": null,
+      "sa": null,
+      "datasheets": [
+        "datasheets/ptt/ptt-challenger-4t-10w30-10w40-15w50-pds-2026.pdf",
+        "datasheets/ptt/ptt-challenger-4t-10w40-sds-2025-12-25.pdf"
+      ],
+      "datasheet_urls": [
+        "https://pttlubricants.pttor.com/admin/public/files/pds/en/236.pdf",
+        "https://pttlubricants.pttor.com/admin/public/files/msds/th/236.pdf"
+      ],
+      "datasheet_date": "2026",
+      "prices": [
+        {
+          "retailer": "Biker Friends",
+          "url": "https://www.bikerfriendsbd.com/product/ptt-challenger-semi-synthetic-10w40-6af9452e8a45a",
+          "pack": "1 L",
+          "pack_price": 760,
+          "stock": "in",
+          "seen": "2026-12-02"
+        }
+      ],
+      "notes": "Same product as the maker's CHALLENGER 4T, not a second semi-synthetic line and not the fully synthetic Challenger Synthetic 4T already on file. Biker Friends titles it Semi Synthetic and the page says API SP, JASO MA2, 1 L, Thailand, ৳760 (struck ৳850). The bottle photo says CHALLENGER 4T, SYNTHETIC TECHNOLOGY, 10W-40, JASO MA2, API SP, 1 L. PTT's own grade guide uses synthetic technology and semi-synthetic for the same black-bottle grade. Type is semi from that wording. The 2026 PDS (revision 0/2026; file created 26 Dec 2025) covers 10W-30 / 10W-40 / 15W-50 and says synthetic technology, JASO MA2, API SP. 10W-40 column: density 0.864, kv40 104.0, kv100 14.8, VI 148, CCS 6,700 mPa·s at -25 °C, flash 242 COC, pour -39. No HTHS, Noack, TBN, sulfated ash, or ester. pds/en/235.pdf and pds/en/237.pdf are the same file. The PDF metadata title still says CHALLENGER SYNTHETIC 4T; the pages do not. The Thai SDS dated 25 Dec 2025 (QC-SDS-L1558) names CHALLENGER 4T SAE 10W-40 JASO MA2, API SP and lists distillates (petroleum), hydrotreated heavy paraffinic, CAS 64742-54-7, >80%, and an additive package <20%. It gives kv100 as the band 14.0–15.0 and flash as minimum 215 °C; the typicals above are from the PDS. The English file at msds/en/236.pdf is still the 6 Nov 2019 sheet (>85% of the same distillate). No API group and no ester. JASO also files CHALLENGER SEMI-SYNTHETIC 4T, but only as 10W-50 (M066POR010), so that row was not used. BikeBD, Oilco, Daraz's PTT shop, and MotorcycleValley do not list this 10W-40. The page sets productStock to 100 and shows Order Now and Add to Cart."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "PTT Challenger 4T-AT",
+      "grade": "10W-40",
+      "reason": "JASO MB scooter oil, not the semi-synthetic 10W-40. Biker Friends lists it twice, both in stock on 2026-12-02 at ৳640 (struck ৳750) for 0.8 L: the title 'Synthetic technology 10W40' (https://www.bikerfriendsbd.com/product/ptt-challenger-synthetic-technology-10w40-6af955ffd3566) and '4T AT Scooter 10W40' (https://www.bikerfriendsbd.com/product/ptt-challenger-4t-at-scooter-10w40-6afefe30d893c). Both photos are the black 0.8 L bottle marked CHALLENGER 4T AT, SYNTHETIC TECHNOLOGY, 10W-40, JASO MB, API SL, for automatic 4T motorcycles. The current PDS, revision 0/2026, is JASO MB and API SP (datasheets/ptt/ptt-challenger-4t-at-10w30-10w40-pds-2026.pdf, https://pttlubricants.pttor.com/admin/public/files/pds/en/326.pdf). The bottle's API SL matches the older revision 0/2021 sheet (datasheets/ptt/ptt-challenger-4t-at-10w40-pds-2021.pdf). JASO filings M066POR009 and M066POR032 are CHALLENGER 4T-AT, MB, 10W-40. Left out because it is MB, not because a datasheet is missing."
+    }
+  ],
+  "doubts": [
+    "CHALLENGER 4T 10W-40 has two current JASO codes, M066POR007 and M066POR028. Neither is printed on the bottle photo or the 2026 sheet.",
+    "The 2026 PDS file's metadata title still says CHALLENGER SYNTHETIC 4T. The page text is CHALLENGER 4T, synthetic technology, and the 10W-40 typicals are not the fully synthetic sheet's.",
+    "The 25 Dec 2025 SDS use paragraph mentions sports bikes, big bikes, and choppers, which is also how Challenger Synthetic is described. The product-name line is CHALLENGER 4T SAE 10W-40 JASO MA2, API SP, and its kv100 band 14.0–15.0 contains the PDS typical 14.8.",
+    "The SDS names hydrotreated heavy paraffinic and does not give an API group. The English SDS at the same file number is the 6 Nov 2019 edition.",
+    "No second Bangladeshi price was confirmed. A search snippet for Monirul at ৳950 for a 1 L synthetic-technology bottle returned HTTP 404 on 2026-12-02.",
+    "Biker Friends also lists a semi-synthetic 10W-30 at ৳760 and a synthetic-technology 10W-30 at ৳630, plus Hi-Speed 20W-40 and 20W-50 at ৳650. Those grades were not researched. The Nov 2020 catalogue lists Hi-Speed 4T as API SJ and does not call it synthetic technology."
+  ]
+}
