@@ -1,0 +1,146 @@
+{
+  "amsoil": {
+    "source_url": "https://amsoilcontent.com/amsoil.com/myaccount/images/elements/amsoilLogo.png",
+    "page_url": "https://my.amsoil.com/",
+    "licence_or_basis": "official site",
+    "note": "Header wordmark used on the AMSOIL account site. PNG is only 166\u00d742 (under 64 px tall); no SVG found. Red/blue italic wordmark, transparent background, readable on white and dark."
+  },
+  "castrol": {
+    "source_url": "https://www.castrol.com/apps/settings/wcm/designs/refresh/castrol/images/reignite/logo.svg",
+    "page_url": "https://www.castrol.com/",
+    "licence_or_basis": "official site",
+    "note": "Current Castrol lockup (green/red roundel plus red wordmark), same file the 2023 Commons upload matches. Readable on white and dark."
+  },
+  "champion": {
+    "source_url": "https://assets-eu-01.kc-usercontent.com/f6cd2b46-8bba-0192-295a-67d84f619e7a/fb2b3a89-ad26-4bff-a8ec-0662a67ca7da/champion-logo.png",
+    "page_url": "https://www.championlubes.com/en-us",
+    "licence_or_basis": "official site",
+    "note": "Champion Lubricants (Wolf Oil, Belgium) header logo: white CHAMPION on a red rectangle. The file itself is only 194\u00d752. No SVG found. Readable on white and dark because of the red field."
+  },
+  "elf": {
+    "source_url": "https://elf.com/themes/custom/butterfly_theme/elf-logo.svg",
+    "page_url": "https://elf.com/uk-en",
+    "licence_or_basis": "official site",
+    "note": "Letter fill is white with a heavy black stroke, so on white it reads as an outline wordmark; on dark the white fill shows. The red/blue droplet is coloured either way."
+  },
+  "eneos": {
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/ENEOS_logo.svg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:ENEOS_logo.svg",
+    "licence_or_basis": "Public domain",
+    "note": "Commons file (trademarked). Orange swirl plus dark-brown ENEOS wordmark. Matches the PNG on eneos.us. The brown word is faint on a dark background; the swirl stays visible. Official site had no SVG."
+  },
+  "gulf": {
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Gulf_Oil_logo.svg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Gulf_Oil_logo.svg",
+    "licence_or_basis": "Public domain",
+    "note": "Commons roundel (trademarked): orange disc, blue ring, white Gulf. Gulf Oil International\u2019s current homepage uses this roundel beside a separate \u201c125 years\u201d lockup, not as an SVG. Readable on white and dark."
+  },
+  "havoline": {
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Havoline_brand_logo.png",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Havoline_brand_logo.png",
+    "licence_or_basis": "Public domain",
+    "note": "Commons PNG 475\u00d7120 (trademarked). Yellow italic Havoline wordmark with a black outline, not the Chevron mark. havoline.com\u2019s header is the Chevron Lubricants logo. No SVG found. Readable on white and dark."
+  },
+  "idemitsu": {
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Idemitsu_Kosan_wordmark.svg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Idemitsu_Kosan_wordmark.svg",
+    "licence_or_basis": "Public domain",
+    "note": "Commons wordmark (trademarked), fill #727171. Gray on white is low contrast, and it is also faint on dark. No red accent in this file. idemitsu.com\u2019s header is drawn by script, no standalone SVG."
+  },
+  "kixx": {
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Kixx_Logo.svg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Kixx_Logo.svg",
+    "licence_or_basis": "CC BY-SA 4.0",
+    "note": "Same black Kixx wordmark and orange tittle as the PNG embedded in kixxoil.com\u2019s header. The Commons file had width/height and no viewBox; a viewBox was added from those dimensions. Attribute the Commons file. Readable on white and dark."
+  },
+  "liqui-moly": {
+    "source_url": "https://www.liqui-moly.com/static/version1796041238/frontend/limo/base/default/images/logo.svg",
+    "page_url": "https://www.liqui-moly.com/",
+    "licence_or_basis": "official site",
+    "note": "Blue LIQUI / red MOLY with white letters. The blocks keep it readable on white and dark."
+  },
+  "maxima": {
+    "source_url": "https://maximausa.com/cdn/shop/files/MaximaLogo_Horizontal_e813889d-b610-4fc2-ba56-12afff01dfd3.png?v=1675784126",
+    "page_url": "https://maximausa.com/",
+    "licence_or_basis": "official site",
+    "note": "Horizontal lockup from the Maxima USA shop header (865\u00d7432). The logos download page is bot-walled, so no SVG was retrieved. Black/red mark, transparent background, readable on white and dark."
+  },
+  "mobil": {
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Mobil_logo.svg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mobil_logo.svg",
+    "licence_or_basis": "Public domain",
+    "note": "Commons Mobil wordmark (trademarked), blue letters and red o. mobil.com blocked the fetch. This is the wordmark, not the Pegasus. Readable on white and dark."
+  },
+  "motorex": {
+    "source_url": "https://motorex.com/vue/app/assets/img/icons.DX7FflaX.svg",
+    "page_url": "https://motorex.com/en",
+    "licence_or_basis": "official site",
+    "note": "Symbol id motorex-logo from the site sprite: green field, yellow wave, white MOTOREX. White letters sit on the green field, so it stays visible on white and dark."
+  },
+  "motul": {
+    "source_url": "https://www.motul.com/en-US",
+    "page_url": "https://www.motul.com/en-US",
+    "licence_or_basis": "official site",
+    "note": "Inline header SVG (black wordmark, no separate fill colour). Invisible on a black background. No coloured version in the page."
+  },
+  "ptt": {
+    "source_url": "https://pttlubricants.pttor.com/images/logo/logo.svg",
+    "page_url": "https://pttlubricants.pttor.com/en/",
+    "licence_or_basis": "official site",
+    "note": "PTT Lubricants mark (drop plus ptt / Lubricants), not only the parent PTT flame. Navy wordmark is faint on a dark navy background; fine on white."
+  },
+  "pakelo": {
+    "source_url": "https://www.pakelo.com/images/logo_pakelo.png",
+    "page_url": "https://pakelo.com/en/",
+    "licence_or_basis": "official site",
+    "note": "Organisation logo from their schema markup (400\u00d7162): white wordmark on a red rectangle. The live header uses a black-outline wordmark with a white fill instead. No SVG. The red field keeps this one readable on white and dark."
+  },
+  "petronas": {
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Petronas_logo.svg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Petronas_logo.svg",
+    "licence_or_basis": "Public domain",
+    "note": "Commons droplet plus PETRONAS wordmark (trademarked). pli-petronas.com returned an empty response. Dark gray word is faint on dark; the teal drop remains. Petronas Lubricants uses this corporate mark."
+  },
+  "ravenol": {
+    "source_url": "https://ravenol.de/storage/app/uploads/public/4f3/5af/a1d/thumb__0_0_0_0_auto.png?v=1777553930",
+    "page_url": "https://ravenol.de/en",
+    "licence_or_basis": "official site",
+    "note": "Header PNG (430\u00d7135). Blue ribbon, yellow RAVENOL, and the tagline \u201cthe lifeblood of your car\u201d. No SVG found. Readable on white and dark."
+  },
+  "repsol": {
+    "source_url": "https://www.repsol.com/content/dam/global/logotipos/repsol/logo-repsol.svg",
+    "page_url": "https://www.repsol.com/",
+    "licence_or_basis": "official site",
+    "note": "Current horizontal lockup (sun symbol plus dark-navy repsol wordmark). The navy word is faint on a dark background; the symbol stays visible."
+  },
+  "rowe": {
+    "source_url": "https://www.rowe-oil.com/de",
+    "page_url": "https://www.rowe-oil.com/de",
+    "licence_or_basis": "official site",
+    "note": "Inline header SVG. The site paints it with currentColor / primary red rgb(228, 23, 15); the file sets that as fill #E4170F so it renders without their CSS. Readable on white and on neutral dark."
+  },
+  "shell": {
+    "source_url": "https://www.shell.com/etc.clientlibs/amidala/clientlibs/theme-base/resources/favicon/favicon.svg",
+    "page_url": "https://www.shell.com/",
+    "licence_or_basis": "official site",
+    "note": "Full-colour pecten (red and yellow) from shell.com, not a letter icon and not the monochrome simple-icons path. Symbol only, which is the right size at 16\u201318 px. Readable on white and dark."
+  },
+  "sinopec": {
+    "source_url": "http://www.sinopecgroup.com/r/cms/jtyw/default/images/logo2021.png",
+    "page_url": "http://www.sinopecgroup.com/group/en/index.shtml",
+    "licence_or_basis": "official site",
+    "note": "English header on the Sinopec group site: emblem plus red SINOPEC. Only 212\u00d746, so the emblem is soft. No SVG on the site, and none on Commons (a fair-use file on Chinese Wikipedia was not used). This is the SINOPEC mark, not the domestic \u957f\u57ce\u6da6\u6ed1\u6cb9 wordmark on sinolube.com. Readable on white and dark."
+  },
+  "valvoline": {
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Valvoline_company_logo.svg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Valvoline_company_logo.svg",
+    "licence_or_basis": "Public domain",
+    "note": "Commons file (trademarked): red/blue V plus navy Valvoline wordmark. valvoline.com\u2019s header logo is a small JPEG. Readable on white and dark."
+  },
+  "yamalube": {
+    "source_url": "https://yamo04mstr8hf98prod.dxcloud.episerver.net/globalassets/pages/home-page/logo-ym-corp-red.svg",
+    "page_url": "https://www.yamaha-motor.com/",
+    "licence_or_basis": "official site",
+    "note": "Yamaha Motor corporate mark (red tuning-fork circle plus YAMAHA), not a separate Yamalube wordmark. Red artwork disappears on a red background; fine on white and on neutral dark."
+  }
+}
