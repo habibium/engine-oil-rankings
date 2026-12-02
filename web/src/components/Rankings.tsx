@@ -130,15 +130,16 @@ function HeaderCell(props: {
         type="button"
         aria-description="Sortable"
         onClick={() => props.onSort(props.sortKey)}
-        className={`flex min-h-6 w-full cursor-pointer flex-col gap-0.5 px-2.5 py-2 hover:bg-[color-mix(in_oklab,var(--c-rule)_25%,transparent)] ${end ? "items-end text-right" : "items-start text-left"}`}
+        className={`flex min-h-11 w-full cursor-pointer flex-col justify-end gap-0.5 px-2 py-1.5 @2xl:min-h-6 @2xl:px-2.5 @2xl:py-2 hover:bg-[color-mix(in_oklab,var(--c-rule)_25%,transparent)] ${end ? "items-end text-right" : "items-start text-left"}`}
       >
         <span className={`flex items-center gap-1 text-[13px] leading-tight font-semibold ${active ? "text-amber" : "text-ink"}`}>
           {props.label}
           <SortIcon />
         </span>
-        {props.unit ? <span className="text-[11.5px] leading-tight text-muted">{props.unit}</span> : null}
+        {props.unit ? <span className="hidden text-[11.5px] leading-tight text-muted @2xl:block">{props.unit}</span> : null}
+        {props.unit?.includes(",") ? <span className="text-[11.5px] leading-tight text-muted @2xl:hidden">{props.unit.split(",")[0]}</span> : null}
         {props.warn ? (
-          <span className="mt-0.5 rounded bg-warn-fill px-1.5 py-px text-[11px] leading-tight font-semibold whitespace-nowrap text-warn">
+          <span className="mt-0.5 hidden rounded bg-warn-fill px-1.5 py-px text-[11px] leading-tight font-semibold whitespace-nowrap text-warn @2xl:inline">
             {props.warn}
           </span>
         ) : null}
@@ -157,107 +158,11 @@ function DataCell({ col, cell }: { col: Column; cell: Cell }) {
   const sub = col.kind === "jaso" && cell.sub != null ? JASO_NOTE[cell.sub] ?? cell.sub : cell.sub;
   return (
     <td
-      className={`border-b border-line px-2.5 py-1 text-[14px] whitespace-nowrap ${NUMERIC.has(col.kind) ? "text-right" : "text-left"} ${GROUP_START.has(col.key) ? "border-l border-l-rule" : ""} ${tone}`}
+      className={`border-b border-line px-2 py-1 text-[13.5px] whitespace-nowrap @2xl:px-2.5 @2xl:text-[14px] ${NUMERIC.has(col.kind) ? "text-right" : "text-left"} ${GROUP_START.has(col.key) ? "border-l border-l-rule" : ""} ${tone}`}
     >
       {cell.t}
       {sub ? <span className="ml-1.5 text-[11.5px] font-normal opacity-80">{sub}</span> : null}
     </td>
-  );
-}
-
-const LAB = ["kv40", "kv100", "vi", "hths", "flash", "pour", "noack", "tbn", "sa"];
-
-function toneOf(cell: Cell | undefined) {
-  if (cell?.m === "best") return "bg-best-fill text-best";
-  if (cell?.m === "worst") return "bg-worst-fill text-worst";
-  return cell?.t === "—" ? "bg-band/60 text-muted" : "";
-}
-
-function Chip({ cell, children }: { cell?: Cell; children: React.ReactNode }) {
-  return <li className={`rounded-md px-2 py-0.5 text-[12.5px] font-medium ${toneOf(cell) || "bg-band text-ink"}`}>{children}</li>;
-}
-
-function OilCard({ o, rank, columns, ride }: { o: Oil; rank: number | null; columns: Column[]; ride: Riding }) {
-  const c = o.cells;
-  const byKey = new Map(columns.map((col) => [col.key, col]));
-  const jasoNote = c.jaso.sub != null ? JASO_NOTE[c.jaso.sub] ?? c.jaso.sub : "";
-  const metrics: [string, Cell][] = [
-    ["Sport score", c.sport_score],
-    ["Taka/km", c[ride === "city" ? "tk_city" : "tk_hwy"]],
-    ["Change every", { ...c[ride === "city" ? "city_km" : "hwy_km"], t: `${c[ride === "city" ? "city_km" : "hwy_km"].t} km` }],
-  ];
-  return (
-    <li className="border-b border-line px-3 py-3.5 last:border-b-0">
-      <div className="flex gap-3">
-        <span
-          className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-bold ${
-            rank != null && rank <= 3 ? "bg-amber-fill text-amber-ink" : "text-muted ring-1 ring-rule ring-inset"
-          }`}
-        >
-          {rank ?? "–"}
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="text-[15.5px] leading-tight font-semibold text-balance">{o.name}</h3>
-            <span className={`shrink-0 rounded-md px-1.5 text-[15.5px] font-semibold tabular-nums ${toneOf(c.price)}`}>{c.price.t}</span>
-          </div>
-          {o.sub ? <p className="mt-0.5 text-[12.5px] text-muted">{o.sub}</p> : null}
-          <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Specification">
-            <Chip cell={c.type}>{c.type.t}</Chip>
-            {c.ester.t === "Yes" ? <Chip cell={c.ester}>Ester</Chip> : null}
-            {c.api.t !== "—" ? <Chip cell={c.api}>API {c.api.t}</Chip> : null}
-            <Chip cell={c.jaso}>
-              JASO {c.jaso.t}
-              {jasoNote ? `, ${jasoNote}` : ""}
-            </Chip>
-          </ul>
-          <dl className="mt-2.5 grid grid-cols-3 gap-1.5">
-            {metrics.map(([label, cell]) => (
-              <div key={label} className={`rounded-md px-2 py-1.5 ${toneOf(cell) || "bg-band/60"}`}>
-                <dt className="text-[11.5px] leading-tight opacity-80">{label}</dt>
-                <dd className="text-[15px] leading-snug font-semibold tabular-nums">{cell.t}</dd>
-              </div>
-            ))}
-          </dl>
-          <details className="mt-2">
-            <summary className="flex min-h-11 items-center gap-2 text-[14px] font-semibold text-amber">
-              <svg className="chev size-3" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" />
-              </svg>
-              Lab data and datasheets
-            </summary>
-            <dl className="grid grid-cols-2 gap-1.5 pb-1">
-              {LAB.map((key) => {
-                const col = byKey.get(key);
-                const cell = c[key];
-                if (!col || !cell) return null;
-                return (
-                  <div key={key} className={`rounded-md px-2 py-1.5 ${toneOf(cell) || "bg-band/60"}`}>
-                    <dt className="text-[12px] leading-tight font-medium">{col.label}</dt>
-                    <dd className="text-[15px] font-semibold tabular-nums">{cell.t}</dd>
-                    <dd className="text-[11.5px] leading-tight opacity-75">{col.unit}</dd>
-                  </div>
-                );
-              })}
-            </dl>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {o.datasheets.map((href, i) => (
-                <a
-                  key={href}
-                  href={`/${href}`}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex h-11 items-center rounded-lg border border-rule px-3 text-[14px] font-semibold active:bg-band"
-                >
-                  {sheetLabel(href) === "SDS" ? "Safety data sheet" : "Technical data sheet"}
-                  {o.datasheets.filter((h) => sheetLabel(h) === sheetLabel(href)).length > 1 ? ` ${i + 1}` : ""}
-                </a>
-              ))}
-            </div>
-          </details>
-        </div>
-      </div>
-    </li>
   );
 }
 
@@ -415,23 +320,12 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
           Showing {rows.length} of {g.oils.length} {g.label}. Prices from {g.updated}, {g.region}.
         </p>
         <p className="hidden @2xl:block">Select a column heading to sort by it; select it again to reverse.</p>
+        <p className="@2xl:hidden">Swipe the table sideways for more columns. Tap a heading to sort.</p>
         <p className="rounded bg-warn-fill px-1.5 font-semibold text-warn @2xl:hidden">Prices could be out of date</p>
       </div>
 
-      <section aria-labelledby="list-title" className="rounded-xl border border-line bg-surface @2xl:hidden">
-        <h2 id="list-title" className="sr-only">
-          {ranking.title}
-        </h2>
-        <ol>
-          {rows.map((o) => (
-            <OilCard key={o.id} o={o} rank={ranking.rank[o.id] ?? null} columns={columns} ride={state.ride} />
-          ))}
-        </ol>
-        {rows.length === 0 ? <p className="px-4 py-8 text-center text-muted">No oil matches. Clear the search or change the filters.</p> : null}
-      </section>
-
       <div
-        className="table-scroll hidden rounded-xl border border-line bg-surface @2xl:block"
+        className="table-scroll rounded-xl border border-line bg-surface"
         role="region"
         aria-labelledby="table-caption"
         tabIndex={0}
@@ -463,26 +357,26 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
               const rank = ranking.rank[o.id];
               return (
                 <tr key={o.id}>
-                  <th scope="row" className="col-name w-[12.5rem] max-w-[12.5rem] border-b border-line px-2.5 py-1 text-left font-normal sm:w-[18rem] sm:max-w-[18rem]">
-                    <div className="flex items-start gap-2">
+                  <th scope="row" className="col-name w-[9.5rem] max-w-[9.5rem] border-b border-line py-1 pr-2 pl-2 text-left font-normal @md:w-[12rem] @md:max-w-[12rem] @2xl:w-[18rem] @2xl:max-w-[18rem] @2xl:px-2.5">
+                    <div className="flex items-start gap-1.5 @2xl:gap-2">
                       <span
-                        className={`mt-px grid size-6 shrink-0 place-items-center rounded-full text-[12px] font-bold ${
+                        className={`mt-px grid size-5 shrink-0 @2xl:size-6 place-items-center rounded-full text-[12px] font-bold ${
                           rank != null && rank <= 3 ? "bg-amber-fill text-amber-ink" : "text-muted ring-1 ring-rule ring-inset"
                         }`}
                       >
                         {rank ?? "–"}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-[14px] leading-tight font-semibold text-balance">{o.name}</div>
-                        <div className="flex flex-wrap gap-x-2 text-[12px] leading-snug text-muted">
-                          {o.sub ? <span>{o.sub}</span> : null}
+                        <div className="text-[13.5px] leading-tight font-semibold @2xl:text-[14px] @2xl:text-balance">{o.name}</div>
+                        <div className="flex flex-wrap items-center gap-x-2 text-[12px] leading-snug text-muted">
+                          {o.sub ? <span className="hidden @md:inline">{o.sub}</span> : null}
                           {o.datasheets.map((href) => (
                             <a
                               key={href}
                               href={`/${href}`}
                               target="_blank"
                               rel="noopener"
-                              className="font-medium text-amber underline decoration-1 underline-offset-2 hover:decoration-2"
+                              className="inline-flex min-h-6 items-center font-medium text-amber underline decoration-1 underline-offset-2 hover:decoration-2"
                               aria-label={`${sheetLabel(href) === "SDS" ? "Safety data sheet" : "Technical data sheet"} for ${o.name}`}
                             >
                               {sheetLabel(href)}
