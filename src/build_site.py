@@ -1,4 +1,4 @@
-"""Builds the GitHub Pages site into the given folder: site/ + one JSON per grade + PDFs, PNGs and datasheets."""
+"""Writes the website's generated files into web/public: one JSON per grade, PDFs, PNGs, datasheets, sitemap."""
 import datetime
 import json
 import os
@@ -8,19 +8,18 @@ from pathlib import Path
 
 import rankings as R
 
-out = Path(sys.argv[1])
-# Absolute URL for canonical links and the sitemap; CI passes the Pages URL, which follows a custom domain.
+out = Path(sys.argv[1]) if len(sys.argv) > 1 else R.ROOT / "web" / "public"
+# Absolute URL for the sitemap; CI passes the Pages URL, which follows a custom domain.
 site_url = os.environ.get("SITE_URL", "https://oils.habibium.com").rstrip("/") + "/"
-shutil.rmtree(out, ignore_errors=True)
-shutil.copytree(R.ROOT / "site", out)
-page = out / "index.html"
-page.write_text(page.read_text(encoding="utf-8").replace("{{SITE_URL}}", site_url), encoding="utf-8")
+for name in ("data", "downloads", "datasheets", "sources"):
+    shutil.rmtree(out / name, ignore_errors=True)
+out.mkdir(parents=True, exist_ok=True)
 shutil.copytree(R.ROOT / "output", out / "downloads")
 shutil.copytree(R.ROOT / "datasheets", out / "datasheets")
 shutil.copytree(R.ROOT / "docs" / "sources", out / "sources")
 (out / "data").mkdir()
 
-SPORT = {"key": "sport_score", "label": "Sport score", "unit": "out of 7 · ↑ sportier", "dir": "high", "kind": "num", "d": 0}
+SPORT = {"key": "sport_score", "label": "Sport score", "unit": "out of 7, higher is sportier", "dir": "high", "kind": "num", "d": 0}
 columns = [SPORT] + R.COLUMNS
 
 index = []

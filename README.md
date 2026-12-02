@@ -2,7 +2,7 @@
 
 This project compares engine oils sold in Bangladesh, using the makers' datasheets and JASO's filed-oil list. Each grade is ranked three ways: engine protection, performance and sporty feel, and value for money.
 
-**Website: https://oils.habibium.com/** On the site you can switch vehicle, grade and ranking, filter by oil type, search, and sort any column in ascending or descending order.
+**Website: https://oils.habibium.com/** On the site you can switch grade and ranking, filter by oil type, choose city or highway riding for the change interval and Taka/km, search, sort any column in either direction, and switch between light and dark themes.
 
 So far it covers three motorcycle grades, all rated JASO MA or MA2:
 
@@ -22,7 +22,7 @@ Each ranking is a single-page PDF, which stays sharp at any zoom, and a 2048 px 
 
 | Ranking | 10W-30 | 10W-40 | 20W-50 |
 |---|---|---|---|
-| Engine protection (base oil, verified specs, lab data) | [PDF](output/motorcycle-10w30-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-10w30-oils-ranked-by-protection.png) | [PDF](output/motorcycle-10w40-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-10w40-oils-ranked-by-protection.png) | [PDF](output/motorcycle-20w50-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-20w50-oils-ranked-by-protection.png) |
+| Engine protection (oil type, verified specs, lab data) | [PDF](output/motorcycle-10w30-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-10w30-oils-ranked-by-protection.png) | [PDF](output/motorcycle-10w40-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-10w40-oils-ranked-by-protection.png) | [PDF](output/motorcycle-20w50-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-20w50-oils-ranked-by-protection.png) |
 | Performance and sporty feel | [PDF](output/motorcycle-10w30-oils-ranked-by-performance.pdf) · [PNG](output/motorcycle-10w30-oils-ranked-by-performance.png) | [PDF](output/motorcycle-10w40-oils-ranked-by-performance.pdf) · [PNG](output/motorcycle-10w40-oils-ranked-by-performance.png) | [PDF](output/motorcycle-20w50-oils-ranked-by-performance.pdf) · [PNG](output/motorcycle-20w50-oils-ranked-by-performance.png) |
 | Value for money (Taka/km) | [PDF](output/motorcycle-10w30-oils-ranked-by-value.pdf) · [PNG](output/motorcycle-10w30-oils-ranked-by-value.png) | [PDF](output/motorcycle-10w40-oils-ranked-by-value.pdf) · [PNG](output/motorcycle-10w40-oils-ranked-by-value.png) | [PDF](output/motorcycle-20w50-oils-ranked-by-value.pdf) · [PNG](output/motorcycle-20w50-oils-ranked-by-value.png) |
 
@@ -118,8 +118,8 @@ src/
   columns.json      table columns, units and which direction is better
   build_images.py   writes one HTML page per grade and ranking from template.html
   render.sh         prints those pages to output/*.pdf and output/*.png
-  build_site.py     builds the website into a folder (site/ + data + downloads)
-site/        the website: index.html, style.css, app.js (no framework, no build step)
+  build_site.py     writes the website's data, downloads and datasheets into web/public
+web/         the website: Astro, with one React + TypeScript island for the table, styled with Tailwind CSS
 output/      generated PDFs and PNGs, committed so they can be linked and shared
 datasheets/  makers' technical and safety data sheets, by brand
 docs/        conversation.md and the JASO filed-oil list
@@ -141,11 +141,13 @@ Headless Chrome prints each page to a single-page PDF; the template sets the `@p
 **Website.** Pushing to `main` deploys it automatically. To preview locally:
 
 ```sh
-python3 src/build_site.py build/site
-python3 -m http.server -d build/site 8000   # then open http://localhost:8000
+cd web
+npm install
+npm run data    # runs src/build_site.py: grade JSON, PDFs, PNGs and datasheets into web/public
+npm run dev     # then open http://localhost:4321
 ```
 
-The site loads `data/grades.json` and then the JSON for the selected grade. All values, sort keys and cell colours are worked out in Python at build time, so `app.js` only displays, filters and sorts them. The current view is stored in the URL (for example `#grade=motorcycle-10w-30&rank=value&sort=price&dir=asc`), so a sorted or filtered table can be shared as a link.
+`npm run build` writes the static site to `web/dist`, which is what the workflow deploys. All values, sort keys and cell colours are worked out in Python, so the React table only displays, filters and sorts them. The current view is stored in the URL (for example `#grade=motorcycle-10w-30&rank=value&sort=price&dir=asc`), so a sorted or filtered table can be shared as a link.
 
 ## Adding a grade
 
@@ -170,6 +172,6 @@ To correct a price or a value, edit the data file and open a pull request, or [o
 
 ## Licence
 
-- **Code** (`src/`, `site/`, `.github/`) is under the [MIT License](LICENSE).
+- **Code** (`src/`, `web/`, `.github/`) is under the [MIT License](LICENSE).
 - **Data, rankings and images** (`data/`, `output/`, and the write-ups in this README and `docs/conversation.md`) are under [Creative Commons Attribution 4.0](LICENSE-DATA). You can share and adapt them, including commercially, as long as you credit this project and link back to it.
 - **Third-party documents** are not covered by either licence. The makers' datasheets in `datasheets/` and JASO's list in `docs/sources/` are their owners' copyright and are included only as evidence for the figures.

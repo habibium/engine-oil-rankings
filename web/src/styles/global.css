@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+:root {
+  color-scheme: light dark;
+
+  /* The theme toggle writes the override into <meta name="color-scheme">; the cascade follows it. */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --c-page: light-dark(#f3f5f7, #0d1013);
+  --c-surface: light-dark(#ffffff, #15191e);
+  --c-band: light-dark(#e9edf1, #1c2127);
+  --c-ink: light-dark(#13171c, #e8ebee);
+  --c-muted: light-dark(#56606b, #9ba5b0);
+  --c-line: light-dark(#e1e5ea, #262c33);
+  --c-rule: light-dark(#c2cad3, #3a424c);
+  --c-amber: light-dark(#8f5600, #f2b650);
+  --c-amber-fill: light-dark(#f5a524, #f2b650);
+  --c-amber-ink: #1a1102;
+  --c-best-ink: light-dark(#0a6a34, #8be1a9);
+  --c-best-fill: light-dark(#e0f2e6, #11301e);
+  --c-worst-ink: light-dark(#b42318, #ff9e93);
+  --c-worst-fill: light-dark(#fce7e4, #3b1713);
+  --c-warn-ink: light-dark(#5f4500, #f6d470);
+  --c-warn-fill: light-dark(#fde8a2, #3b2f0b);
+
+  accent-color: var(--c-amber);
+  scrollbar-color: var(--c-rule) transparent;
+}
+
+/* Browsers without light-dark() follow the system scheme only. */
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --c-page: #f3f5f7; --c-surface: #ffffff; --c-band: #e9edf1; --c-ink: #13171c; --c-muted: #56606b;
+    --c-line: #e1e5ea; --c-rule: #c2cad3; --c-amber: #8f5600; --c-amber-fill: #f5a524;
+    --c-best-ink: #0a6a34; --c-best-fill: #e0f2e6; --c-worst-ink: #b42318; --c-worst-fill: #fce7e4;
+    --c-warn-ink: #5f4500; --c-warn-fill: #fde8a2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --c-page: #0d1013; --c-surface: #15191e; --c-band: #1c2127; --c-ink: #e8ebee; --c-muted: #9ba5b0;
+      --c-line: #262c33; --c-rule: #3a424c; --c-amber: #f2b650; --c-amber-fill: #f2b650;
+      --c-best-ink: #8be1a9; --c-best-fill: #11301e; --c-worst-ink: #ff9e93; --c-worst-fill: #3b1713;
+      --c-warn-ink: #f6d470; --c-warn-fill: #3b2f0b;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-band: var(--c-band);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-rule: var(--c-rule);
+  --color-amber: var(--c-amber);
+  --color-amber-fill: var(--c-amber-fill);
+  --color-amber-ink: var(--c-amber-ink);
+  --color-best: var(--c-best-ink);
+  --color-best-fill: var(--c-best-fill);
+  --color-worst: var(--c-worst-ink);
+  --color-worst-fill: var(--c-worst-fill);
+  --color-warn: var(--c-warn-ink);
+  --color-warn-fill: var(--c-warn-fill);
+}
+
+@layer base {
+  html {
+    background: var(--c-page);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-amber);
+    outline-offset: 2px;
+  }
+}
+
+/* Theme toggle: both icons are in the markup, the one for the scheme on screen shows. */
+.icon-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    .icon-light { display: none; }
+    .icon-dark { display: inline; }
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  .icon-light { display: none; }
+  .icon-dark { display: inline; }
+}
+
+/* Comparison table */
+.table-scroll {
+  overflow: auto;
+  max-block-size: calc(100dvh - 1.5rem);
+  container-type: scroll-state;
+  overscroll-behavior-inline: contain;
+}
+.oil-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-stretch: 87.5%;
+  font-variant-numeric: tabular-nums;
+}
+.oil-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--c-band);
+}
+.oil-table thead th.col-name { z-index: 3; }
+.oil-table .col-name {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+.oil-table tbody .col-name { background: var(--c-surface); }
+.oil-table tbody tr:hover > * { background-color: color-mix(in oklab, var(--c-band) 55%, var(--c-surface)); }
+.oil-table tbody tr:hover > td.best { background-color: color-mix(in oklab, var(--c-best-fill) 80%, var(--c-ink) 6%); }
+.oil-table tbody tr:hover > td.worst { background-color: color-mix(in oklab, var(--c-worst-fill) 80%, var(--c-ink) 6%); }
+
+/* Shadow on the pinned name column once the table has scrolled sideways. */
+.oil-table .col-name { transition: box-shadow 0.2s; }
+@container scroll-state(scrollable: inline-start) {
+  .oil-table .col-name { box-shadow: 6px 0 8px -6px rgb(0 0 0 / 0.28); }
+}
+@supports not (container-type: scroll-state) {
+  .oil-table .col-name {
+    animation: pin-shadow linear both;
+    animation-timeline: scroll(nearest inline);
+    animation-range: 0 2rem;
+  }
+}
+@keyframes pin-shadow {
+  from { box-shadow: 6px 0 8px -6px rgb(0 0 0 / 0); }
+  to { box-shadow: 6px 0 8px -6px rgb(0 0 0 / 0.28); }
+}
+
+.oil-table th[aria-sort="ascending"] .sort-icon .down,
+.oil-table th[aria-sort="descending"] .sort-icon .up { opacity: 0.2; }
+.oil-table th:not([aria-sort]) .sort-icon { opacity: 0.35; }
+
+.sr-only-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary .chev { transition: rotate 0.2s; }
+details[open] > summary .chev { rotate: 90deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
