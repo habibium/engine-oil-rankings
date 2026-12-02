@@ -8,9 +8,9 @@ So far it covers three motorcycle grades, all rated JASO MA or MA2:
 
 | Grade | Oils | Types | Prices |
 |---|---|---|---|
-| **10W-30** | 14 | semi-synthetic and synthetic | November 2026 |
-| **10W-40** | 45 (32 ranked for protection) | semi-synthetic and synthetic | December 2026 |
-| **20W-50** | 9 (7 ranked for protection) | semi-synthetic and synthetic | December 2026 |
+| **10W-30** | 12 | semi-synthetic and synthetic | November 2026 |
+| **10W-40** | 32 | semi-synthetic and synthetic | December 2026 |
+| **20W-50** | 7 | semi-synthetic and synthetic | December 2026 |
 
 More grades can be added as data files without changing any code (see [Adding a grade](#adding-a-grade)). Car oils fit the same structure but need their own columns and ranking rules (see [Car oils](#car-oils)).
 
@@ -44,8 +44,6 @@ Each ranking is a single-page PDF, which stays sharp at any zoom, and a 2048 px 
 | Sinopec Xplore 4T | semi-synthetic | 840 | yes |
 | Champion Moto HP 4T | semi-synthetic | 950 | yes |
 | Pakelo Multisint MBK | semi-synthetic | 1,200 | no |
-| Kixx Ultra 4T SN | synthetic | 1,350 | yes (no datasheet) |
-| Pro Honda Full Synthetic | synthetic | 1,420 | no number found (no datasheet) |
 
 Every number comes from the maker's technical or safety data sheet in [`datasheets/`](datasheets). JASO registrations were checked against JASO's filed-oil list of 1 November 2026, which is in [`docs/sources/`](docs/sources).
 
@@ -54,7 +52,7 @@ Left out, with the reason printed on each image:
 - Mineral oils.
 - Pertamina and ELF: no 10W-30 motorcycle oil on sale in Bangladesh.
 - Motorex: no current price.
-- Essenza: no datasheet.
+- Essenza, Kixx Ultra 4T SN and Pro Honda Full Synthetic: no datasheet.
 - 5W-30s: no gain in Bangladesh's heat, and most are car oils that can make a wet clutch slip.
 
 ## 10W-40 and 20W-50 motorcycle oils
@@ -67,11 +65,11 @@ Mineral oils are left out here too, which removes most of the 20W-50 bike oils s
 | Top sport formulation | Motul 7100 4T | Motul 7100 4T |
 | Best value (registered, with datasheet) | PTT Challenger Synthetic 4T (৳620, listing out of stock) | Repsol Moto Sport 4T (৳890) |
 
-The full tables, with every oil, its price, JASO status and lab data, are on the website and in the files above. Oils that publish no viscosity figures (several Yamalube and Suzuki Ecstar oils, Idemitsu, Essenza, Pertamina and Zinol, among others) are listed with their price but not ranked for protection or performance. Each image lists what was left out and why.
+The full tables, with every oil, its price, JASO status and lab data, are on the website and in the files above. Oils without a datasheet that gives lab figures (several Yamalube and Suzuki Ecstar oils, Idemitsu, Essenza, Pertamina and Zinol, among others) are left out. Each image lists what was left out and why.
 
 ## How each ranking works
 
-**Engine protection.** Synthetics rank above semi-synthetics. Within each group, oils whose JASO registration (MA or MA2) appears on JASO's list come first. After that, the API rating and the published lab data decide the order: Noack evaporation loss, flash point, HTHS viscosity and TBN. The order is stored as `protection_rank` in the grade's data file. For 10W-30 it was set by hand. For 10W-40 and 20W-50, [`docs/research/merge.py`](docs/research/merge.py) averages each oil's position among its group on those five measures, counting an unpublished figure as slightly below the middle. Closed-cup flash points, marked (CC), read lower than the usual open-cup figure, so they count as unpublished in that average and aren't coloured. Oils with no datasheet are listed but not ranked.
+**Engine protection.** Synthetics rank above semi-synthetics. Within each group, oils whose JASO registration (MA or MA2) appears on JASO's list come first. After that, the API rating and the published lab data decide the order: Noack evaporation loss, flash point, HTHS viscosity and TBN. The order is stored as `protection_rank` in the grade's data file. For 10W-30 it was set by hand. For 10W-40 and 20W-50, [`docs/research/merge.py`](docs/research/merge.py) averages each oil's position among its group on those five measures, counting an unpublished figure as slightly below the middle. Closed-cup flash points, marked (CC), read lower than the usual open-cup figure, so they count as unpublished in that average and aren't coloured.
 
 **Performance and sporty feel.** A datasheet can't measure feel, so each oil gets a sport score out of 7 for formulation features linked to quick revving, smooth shifting and a firm clutch:
 
@@ -86,7 +84,7 @@ The full tables, with every oil, its price, JASO status and lab data, are on the
 
 Ties go to the full synthetic, then to the higher viscosity index. The scoring is `sport_score()` in [`src/rankings.py`](src/rankings.py).
 
-**Value for money.** Oils that publish a datasheet *and* appear on JASO's list come first, ordered by city Taka/km. All other oils follow, also ordered by Taka/km.
+**Value for money.** Oils that appear on JASO's list come first, ordered by city Taka/km. All other oils follow, also ordered by Taka/km.
 
 **Change intervals and Taka/km.** The suggested intervals for Bangladesh's heat are:
 
@@ -153,7 +151,7 @@ The site loads `data/grades.json` and then the JSON for the selected grade. All 
 
 1. Copy `data/motorcycle-10w-30.json` to, say, `data/motorcycle-10w-40.json`.
 2. Set `grade` to `"10W-40"` (keep `category` as `"motorcycle"`), then update `updated`, `notes`, `sources` and the `oils` list.
-3. Fill in each oil's fields. Use `null` for any figure the maker doesn't publish; `"≥2.9"`-style strings are fine for minimum-only values. Set `type` to `synthetic`, `semi` or `mineral`, and `protection_rank` to an order following the protection rules (or `null` for oils without a datasheet).
+3. Fill in each oil's fields. Use `null` for any figure the maker doesn't publish; `"≥2.9"`-style strings are fine for minimum-only values. Set `type` to `synthetic`, `semi` or `mineral`, and `protection_rank` to an order following the protection rules.
 4. Put the datasheets in `datasheets/<brand>/` and list their paths in `datasheets`.
 5. Run `./src/render.sh` and commit. The website picks up the new grade automatically and shows it in the Grade switch.
 

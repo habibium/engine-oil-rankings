@@ -114,7 +114,7 @@ def rankings(g):
             title=f"{label} ranked by engine protection: base oil, verified specs and lab data",
             lede=(f"{type_order}. Within each group, oils whose JASO registration is on JASO's own list come first; "
                   "then the API rating and the makers' published lab data (evaporation loss, flash point, HTHS, TBN) set the order. "
-                  f"Oils with no published datasheet are listed last, unranked. Oils commonly sold in {region}, {updated} prices; running cost per km is on the right."),
+                  f"Oils commonly sold in {region}, {updated} prices; running cost per km is on the right."),
             picks=[("Best protection", protection_order[0]["name"]),
                    ("Best value, verified synthetic", _first(value_order, lambda o: o["type"] == "synthetic" and o in verified)),
                    ("Cheapest per km", min(oils, key=by_tk)["name"])],
@@ -126,7 +126,7 @@ def rankings(g):
             lede=("Feel can't be read off a datasheet, so this ranks the formulation features linked to quick revving, smooth shifting and a firm clutch: "
                   "ester content (2 points), full-synthetic base, JASO registration on JASO's list, viscosity index 150 or higher, viscosity at 40 °C of 70 cSt or less, "
                   "and HTHS 3.3 or higher (1 point each; sport score out of 7). Ties go to the full synthetic, then the higher viscosity index. "
-                  f"Oils with no datasheet are listed last, unranked. {updated} {region} prices."),
+                  f"{updated} {region} prices."),
             picks=[("Top sport formulation", _first(perf_pool)),
                    ("Runner-up", perf_pool[1]["name"] if len(perf_pool) > 1 else None),
                    ("Best semi-synthetic for sport", _first(perf_pool, lambda o: o["type"] == "semi"))],
@@ -135,7 +135,7 @@ def rankings(g):
         ),
         "value": dict(
             title=f"{label} ranked by value for money",
-            lede=("Oils that publish a datasheet and whose JASO registration is on JASO's own list come first, ordered by city running cost (Taka/km); "
+            lede=("Oils whose JASO registration is on JASO's own list come first, ordered by city running cost (Taka/km); "
                   "the rest follow, also by Taka/km. Taka/km already allows for the longer change interval of synthetic oils. "
                   f"Oils commonly sold in {region}, {updated} prices."),
             picks=[("Best value overall", _first(value_order)),

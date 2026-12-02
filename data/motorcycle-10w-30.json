@@ -6,7 +6,7 @@
  "scope": "Semi-synthetic and synthetic oils rated JASO MA or MA2",
  "notes": {
   "prices": "MRP or major Bangladeshi retailer price; shops often sell for less. AMSOIL is a seller's quote (৳1,750 for 946 ml) and its figures are from its 2018 datasheet. Pakelo and Motul 5100 figures are from current datasheets; stock here may be an older or regional version. JASO registration checked on JASO's own list of filed oils (1 Nov 2026).",
-  "excluded": "Mineral oils. Pertamina and ELF: no 10W-30 motorcycle oil on sale here (Pertamina's Enduro Matic-V is a JASO MB scooter oil). Motorex: no current price. Essenza: no datasheet. 5W-30s: no gain in Bangladesh's heat, and most are car oils that can make a wet clutch slip."
+  "excluded": "Mineral oils. Pertamina and ELF: no 10W-30 motorcycle oil on sale here (Pertamina's Enduro Matic-V is a JASO MB scooter oil). Motorex: no current price. No datasheet: Essenza, Kixx Ultra 4T SN and Pro Honda Full Synthetic. 5W-30s: no gain in Bangladesh's heat, and most are car oils that can make a wet clutch slip."
  },
  "sources": "makers' technical and safety data sheets, AMSOIL data bulletin G3348, JASO filed-oil list (1 November 2026), Bangladesh Honda price list, Shell Bangladesh product catalogue, retailer listings (Rokomari, BikeBD, Daraz, Oil House, Sinopec Bangladesh) and a seller quote (AMSOIL).",
  "oils": [
@@ -324,54 +324,6 @@
     "datasheets/pakelo/pakelo-multisint-mbk-10w30-tds-2024.pdf",
     "datasheets/pakelo/pakelo-multisint-mbk-10w30-sds.pdf"
    ]
-  },
-  {
-   "id": "kixx-ultra-4t-sn",
-   "name": "Kixx Ultra 4T SN",
-   "sub": "Made in Korea · no datasheet",
-   "price": 1350,
-   "type": "synthetic",
-   "base": "Synthetic, group not stated",
-   "ester": null,
-   "api": "SN",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": null,
-   "kv100": null,
-   "vi": null,
-   "hths": null,
-   "flash": null,
-   "pour": null,
-   "noack": null,
-   "tbn": null,
-   "sa": null,
-   "protection_rank": null,
-   "datasheets": []
-  },
-  {
-   "id": "pro-honda-full-synthetic",
-   "name": "Pro Honda Full Synthetic",
-   "sub": "Bangladesh Honda · no datasheet",
-   "price": 1420,
-   "type": "synthetic",
-   "base": "Synthetic, group not stated",
-   "ester": null,
-   "api": "SL",
-   "jaso": "MA",
-   "jaso_note": "no number found",
-   "jaso_reg": false,
-   "kv40": null,
-   "kv100": null,
-   "vi": null,
-   "hths": null,
-   "flash": null,
-   "pour": null,
-   "noack": null,
-   "tbn": null,
-   "sa": null,
-   "protection_rank": null,
-   "datasheets": []
   }
  ]
 }

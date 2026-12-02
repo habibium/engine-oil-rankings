@@ -93,7 +93,7 @@ API = R.API_ORDER
 
 def protection(group):
     """Within one type: JASO-registered first, then mean percentile of API, Noack, flash, HTHS, TBN."""
-    ranked = [o for o in group if o["kv100"] is not None]
+    ranked = group
     parts = [
         pct({o["id"]: API.get(o["api"]) for o in ranked}, True),
         pct({o["id"]: o["noack"] for o in ranked}, False),
@@ -108,7 +108,8 @@ def protection(group):
 
 
 def build(grade):
-    rows = [o for (g, _), o in oils.items() if g == grade]
+    rows = [o for (g, _), o in oils.items() if g == grade and o["kv100"] is not None]
+    dropped = sorted(o["name"] for (g, _), o in oils.items() if g == grade and o["kv100"] is None)
     seen = set()
     for o in rows:
         o["id"] = R.slug(unicodedata.normalize("NFKD", o["name"]).encode("ascii", "ignore").decode())
@@ -128,24 +129,21 @@ def build(grade):
                                                                   "semi": "Semi-synthetic"}[o["type"]]
         parts = [x.strip() for x in (o.get("sub") or "").split("·")]
         parts = [x for x in parts if x and x.lower() not in SUB_DROP]
-        if o["kv100"] is None:
-            parts.append("no datasheet" if not o.get("datasheets") else "no full lab data")
         o["sub"] = " · ".join(parts)
     order = []
     for t in ("synthetic", "semi"):
         order += protection([o for o in rows if o["type"] == t])
     for i, o in enumerate(order, 1):
         o["protection_rank"] = i
-    for o in rows:
-        if o not in order:
-            o["protection_rank"] = None
-    rows.sort(key=lambda o: (o["protection_rank"] is None, o["protection_rank"] or 0, o["name"]))
-    return rows
+    rows.sort(key=lambda o: o["protection_rank"])
+    return rows, dropped
 
 
 for grade in ("10W-40", "20W-50"):
-    rows = build(grade)
+    rows, dropped = build(grade)
     meta = json.loads((RES / f"meta-{grade.lower()}.json").read_text()) if (RES / f"meta-{grade.lower()}.json").exists() else {}
+    if dropped:
+        meta["notes"]["excluded"] += " No datasheet with lab figures: " + ", ".join(dropped) + "."
     doc = {
         "category": "motorcycle",
         "grade": grade,
