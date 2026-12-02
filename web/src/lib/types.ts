@@ -24,6 +24,7 @@ export interface Oil {
   sub: string;
   type: string;
   datasheets: string[];
+  logo: string | null;
   cells: Record<string, Cell>;
 }
 

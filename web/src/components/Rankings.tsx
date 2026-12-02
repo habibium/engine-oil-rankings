@@ -14,9 +14,7 @@ const GROUP_START = new Set(["sport_score", "price", "kv40", "city_km", "hwy_km"
 const NUMERIC = new Set(["num", "price", "km"]);
 const JASO_NOTE: Record<string, string> = {
   registered: "listed",
-  "claimed, not on JASO list": "not listed",
-  "no number on JASO list": "not listed",
-  "number not on JASO list": "not listed",
+  "not found on JASO list": "not found on list",
   "not stated": "",
 };
 // The interval and Taka/km columns exist for both riding styles; only the chosen pair is shown.
@@ -360,13 +358,16 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
                   <th scope="row" className="col-name w-[9.5rem] max-w-[9.5rem] border-b border-line py-1 pr-2 pl-2 text-left font-normal @md:w-[12rem] @md:max-w-[12rem] @2xl:w-[18rem] @2xl:max-w-[18rem] @2xl:px-2.5">
                     <div className="flex items-start gap-1.5 @2xl:gap-2">
                       <span
-                        className={`mt-px grid size-5 shrink-0 @2xl:size-6 place-items-center rounded-full text-[12px] font-bold ${
-                          rank != null && rank <= 3 ? "bg-amber-fill text-amber-ink" : "text-muted ring-1 ring-rule ring-inset"
+                        className={`w-4 shrink-0 text-right text-[12px] leading-[1.45] tabular-nums @2xl:w-5 ${
+                          rank != null && rank <= 3 ? "font-bold text-amber" : "text-muted"
                         }`}
                       >
                         {rank ?? "–"}
                       </span>
                       <div className="min-w-0">
+                        {o.logo ? (
+                          <img src={`/${o.logo}`} alt="" loading="lazy" decoding="async" className="brand-logo mb-0.5 h-3.5 w-auto max-w-[4.5rem] object-contain object-left @2xl:h-4" />
+                        ) : null}
                         <div className="text-[13.5px] leading-tight font-semibold @2xl:text-[14px] @2xl:text-balance">{o.name}</div>
                         <div className="flex flex-wrap items-center gap-x-2 text-[12px] leading-snug text-muted">
                           {o.sub ? <span className="hidden @md:inline">{o.sub}</span> : null}
@@ -439,27 +440,56 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
       </div>
 
       <p className="mt-8 rounded-lg bg-warn-fill px-4 py-3 text-[14.5px] text-warn">
-        Fake and refilled oil is common in Bangladesh. Buy from the official importer or a trusted shop, check the seal before paying,
+        These rankings come from the makers' own datasheets, JASO's list of filed oils and shop prices; no oil was tested for this site.
+        Fake and refilled oil is sold in Bangladesh, so buy from the official importer or a trusted shop, check the seal before paying,
         and check your bike's owner's manual for the grade it needs.
       </p>
 
       <section aria-labelledby="notes-title" className="mt-8">
         <h2 id="notes-title" className="mb-2 text-xl font-bold [font-stretch:112%]">
-          How to read this
+          Questions and answers
         </h2>
         <div className="divide-y divide-line border-y border-line">
           {[
             [
-              "Which interval is yours",
+              "How is the ranking done?",
+              `Each grade is ranked three ways, using the makers' datasheets, JASO's list of filed oils and Bangladeshi shop prices. ` +
+                `Engine protection: fully synthetic oils come before semi-synthetics. Within each group, oils whose JASO registration we found on JASO's list come first. ` +
+                `The rest of the order follows the API service category and the lab figures linked to protection: evaporation loss (Noack, lower is better), flash point, HTHS viscosity and TBN. ` +
+                (g.grade === "10W-30"
+                  ? "For 10W-30 that order was set by hand. "
+                  : `For ${g.grade}, each oil's position on those five figures is averaged; a figure the maker doesn't publish counts as slightly below the middle, and closed-cup flash points (marked CC) aren't counted because they read lower. `) +
+                `Performance: oils are ordered by sport score. Value for money: oils that publish a datasheet and are on JASO's list come first, ordered by running cost per km in the city; the rest follow in the same way.`,
+            ],
+            [
+              "How is the sport score given?",
+              "A datasheet can't measure how an oil feels, so the sport score counts recipe features linked to quick revving, smooth shifting and a firm clutch. " +
+                "Ester in the oil: 2 points. Fully synthetic: 1. JASO registration found on JASO's list: 1. Viscosity index of 150 or more: 1. Viscosity at 40 °C of 70 cSt or less: 1. HTHS viscosity of 3.3 mPa·s or more: 1. " +
+                "Every 10W-40 and 20W-50 gets the HTHS point, because the SAE grade itself requires at least 3.5. The total is out of 7. " +
+                "Ties go to the fully synthetic oil, then to the higher viscosity index. It describes the recipe, not a measured riding feel.",
+            ],
+            [
+              "Were the oils tested?",
+              "No. Every figure comes from the maker's own technical or safety data sheet, linked under each oil's name. " +
+                "Makers test in different labs and some publish fewer figures, so a blank cell means the figure isn't published, not that the oil is worse.",
+            ],
+            [
+              "What does \"not found on list\" mean for JASO?",
+              "JASO keeps a list of oils filed for its MA and MA2 wet-clutch ratings; this site uses the list dated 1 November 2026. " +
+                "\"Listed\" means the oil's JASO number, or its exact name and grade, is on that list. \"Not found on list\" means we couldn't find it there. " +
+                "The oil may be filed under another name or number, so it isn't proof that the maker's claim is wrong.",
+            ],
+            [
+              "Which change interval applies to me?",
               "City means heavy traffic, ride-hailing work and dusty village roads; highway means long steady rides and touring. Change the oil at the distance shown or every 4 months, whichever comes first, and never later than your bike maker's interval. Semi-synthetic is set at 2,500 km city and 3,500 km highway, synthetic at 3,000 and 4,000 km. Taka/km is the price of one litre divided by the interval.",
             ],
             [
-              "TBN and sulfated ash",
+              "What are TBN and sulfated ash?",
               "TBN is the acid-neutralising reserve from detergent additives. Sulfated ash is the metal content of detergent and anti-wear additives; JASO MA2 allows up to 1.2%.",
             ],
-            ["Prices and data", g.notes.prices],
-            ["What's left out", g.notes.excluded],
-            ["Sources", g.sources],
+            ["Where do the prices come from?", `${g.notes.prices} Prices change often, so check with the shop before you buy.`],
+            ["Why isn't my oil here?", g.notes.excluded],
+            ["What are the sources?", `${g.sources} Found a mistake? Report it on GitHub.`],
           ].map(([q, a]) => (
             <details key={q} className="group">
               <summary className="flex min-h-11 items-center gap-2 py-2 text-[15px] font-semibold">

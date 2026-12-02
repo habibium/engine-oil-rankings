@@ -196,3 +196,49 @@ dialog.sheet::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
 }
+
+/* One-time "turn your phone" hint */
+dialog.rotate-hint[open] {
+  display: grid;
+  place-items: center;
+  inline-size: 100dvw;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--c-page);
+  color: var(--c-ink);
+  opacity: 1;
+  transition: opacity 0.3s ease-out;
+  @starting-style {
+    opacity: 0;
+  }
+}
+dialog.rotate-hint:modal {
+  overscroll-behavior: contain;
+}
+dialog.rotate-hint::backdrop {
+  background: var(--c-page);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.rotate-phone {
+  color: var(--c-amber);
+  animation: turn-phone 2.4s ease-in-out 0.4s 3 forwards;
+}
+@keyframes turn-phone {
+  0%, 15% { rotate: 0deg; }
+  45%, 100% { rotate: -90deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotate-phone { animation: none; rotate: -90deg; }
+}
+
+/* Brand logos are drawn for light backgrounds; give them a light plate in dark mode. */
+.brand-logo {
+  background: light-dark(transparent, #f5f6f7);
+  border-radius: 3px;
+  padding-inline: light-dark(0px, 3px);
+}
