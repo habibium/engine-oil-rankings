@@ -10,10 +10,10 @@
  },
  "sources": "makers' technical and safety data sheets, AMSOIL data bulletin G3348, JASO filed-oil list (1 November 2026), Bangladesh Honda price list, Shell Bangladesh product catalogue, retailer listings (Rokomari, BikeBD, Daraz, Oil House, Sinopec Bangladesh) and a seller quote (AMSOIL).",
  "notes_bn": {
-  "prices": "MRP বা দেশের বড় খুচরা বিক্রেতার দাম; দোকানে প্রায়ই এর চেয়ে কমে বিক্রি হয়। AMSOIL-এর দাম একজন বিক্রেতার কোট (946 ml ৳1,750), আর এর সংখ্যাগুলো 2018 সালের ডেটাশিট থেকে নেওয়া। Pakelo ও Motul 5100-এর সংখ্যা বর্তমান ডেটাশিট থেকে; দেশে থাকা স্টক পুরোনো বা অন্য অঞ্চলের সংস্করণ হতে পারে। JASO রেজিস্ট্রেশন JASO-র নিজস্ব ফাইল করা অয়েলের তালিকায় (1 নভেম্বর 2026) মিলিয়ে দেখা।",
-  "excluded": "মিনারেল অয়েল। Pertamina ও ELF: দেশে এদের 10W-30 মোটরসাইকেল অয়েল বিক্রি হয় না (Pertamina-র Enduro Matic-V একটি JASO MB স্কুটার অয়েল)। Motorex: বর্তমান দাম পাওয়া যায়নি। ডেটাশিট নেই: Essenza, Kixx Ultra 4T SN ও Pro Honda Full Synthetic। 5W-30: বাংলাদেশের গরমে কোনো বাড়তি সুবিধা নেই, আর বেশিরভাগই গাড়ির অয়েল, যা ভেজা ক্লাচ পিছলে দিতে পারে।"
+  "prices": "MRP বা বাংলাদেশের বড় রিটেইলারের দাম; দোকানে প্রায়ই এর চেয়ে কমে বিক্রি হয়। AMSOIL-এর দাম একজন সেলারের কোট (946 ml ৳1,750), আর এর ডেটাগুলো 2018 সালের ডেটাশিট থেকে নেওয়া। Pakelo ও Motul 5100-এর ডেটা এখনকার ডেটাশিট থেকে নেওয়া; দেশের স্টক পুরোনো বা অন্য রিজিয়নের ভার্সন হতে পারে। JASO রেজিস্ট্রেশন JASO-র নিজস্ব ফাইল করা অয়েলের লিস্টে (1 নভেম্বর 2026) চেক করা হয়েছে।",
+  "excluded": "মিনারেল অয়েল। Pertamina ও ELF: দেশে এদের 10W-30 মোটরসাইকেল অয়েল বিক্রি হয় না (Pertamina-র Enduro Matic-V একটি JASO MB স্কুটার অয়েল)। Motorex: এখনকার দাম পাওয়া যায়নি। ডেটাশিট নেই: Essenza, Kixx Ultra 4T SN ও Pro Honda Full Synthetic। 5W-30: বাংলাদেশের গরমে কোনো বাড়তি সুবিধা নেই, আর বেশিরভাগই গাড়ির অয়েল, যা ওয়েট ক্লাচ স্লিপ করাতে পারে।"
  },
- "sources_bn": "নির্মাতাদের টেকনিক্যাল ও সেফটি ডেটাশিট, AMSOIL ডেটা বুলেটিন G3348, JASO-র ফাইল করা অয়েলের তালিকা (1 নভেম্বর 2026), বাংলাদেশ হোন্ডার মূল্যতালিকা, Shell Bangladesh-এর পণ্য ক্যাটালগ, খুচরা বিক্রেতাদের লিস্টিং (Rokomari, BikeBD, Daraz, Oil House, Sinopec Bangladesh) এবং একজন বিক্রেতার কোট (AMSOIL)।",
+ "sources_bn": "কোম্পানিগুলোর টেকনিক্যাল ও সেফটি ডেটাশিট, AMSOIL ডেটা বুলেটিন G3348, JASO-র ফাইল করা অয়েলের লিস্ট (1 নভেম্বর 2026), Bangladesh Honda-র প্রাইস লিস্ট, Shell Bangladesh-এর প্রোডাক্ট ক্যাটালগ, রিটেইলারদের লিস্টিং (Rokomari, BikeBD, Daraz, Oil House, Sinopec Bangladesh) আর একজন সেলারের কোট (AMSOIL)।",
  "oils": [
   {
    "id": "ravenol-motobike-4-t-ester",

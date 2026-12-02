@@ -112,7 +112,7 @@ for grade in ("10W-40", "20W-50"):
     meta = json.loads((RES / f"meta-{grade.lower()}.json").read_text()) if (RES / f"meta-{grade.lower()}.json").exists() else {}
     if dropped:
         meta["notes"]["excluded"] += " No datasheet with lab figures: " + ", ".join(dropped) + "."
-        meta["notes_bn"]["excluded"] += " ল্যাব সংখ্যাসহ ডেটাশিট নেই: " + ", ".join(dropped) + "।"
+        meta["notes_bn"]["excluded"] += " ল্যাব ডেটাসহ ডেটাশিট নেই: " + ", ".join(dropped) + "।"
     doc = {
         "category": "motorcycle",
         "grade": grade,
