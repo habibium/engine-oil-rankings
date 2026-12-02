@@ -58,7 +58,6 @@ def sae_hths_min(grade):
 
 def sport_score(o, grade):
     s = 2 if o["ester"] == "Yes" else 0
-    s += o["type"] == "synthetic"
     s += bool(o["jaso_reg"])
     s += (num(o["vi"]) or 0) >= 150
     s += num(o["kv40"]) is not None and o["kv40"] <= 70
@@ -90,13 +89,37 @@ def marks(oils):
             out[k] = _extremes([(o["id"], API_ORDER.get(o["api"])) for o in oils])
         elif kind == "jaso":
             out[k] = _extremes([(o["id"], 2 if o["jaso_reg"] else 1) for o in oils])
-        elif kind == "type":
-            out[k] = _extremes([(o["id"], BASE_SCORE[o["type"]]) for o in oils], want_best=False)
         elif kind == "ester":
             out[k] = ({o["id"] for o in oils if o["ester"] == "Yes"}, set())
         else:
             out[k] = (set(), set())
     return out
+
+
+def _pct(values, want_high):
+    """Rank percentile 0..1 per id among the numeric values; ties share a score."""
+    vals = {i: v for i, v in values.items() if num(v) is not None}
+    srt = sorted(set(vals.values()), reverse=not want_high)
+    if len(srt) < 2:
+        return {}
+    return {i: srt.index(v) / (len(srt) - 1) for i, v in vals.items()}
+
+
+def protection_order(oils):
+    """JASO-listed oils first, then the mean percentile of API, Noack, flash point, HTHS and TBN.
+
+    The synthetic or semi-synthetic label plays no part. A figure the maker doesn't publish (or gives only as a
+    minimum, or as a closed-cup flash point) scores 0.4, just below the middle of the field.
+    """
+    parts = [
+        _pct({o["id"]: API_ORDER.get(o["api"]) for o in oils}, True),
+        _pct({o["id"]: o["noack"] for o in oils}, False),
+        _pct({o["id"]: o["flash"] for o in oils}, True),
+        _pct({o["id"]: o["hths"] for o in oils}, True),
+        _pct({o["id"]: o["tbn"] for o in oils}, True),
+    ]
+    score = {o["id"]: sum(p.get(o["id"], 0.4) for p in parts) / len(parts) for o in oils}
+    return sorted(oils, key=lambda o: (not o["jaso_reg"], -score[o["id"]], o["name"]))
 
 
 def _first(oils, pred=lambda o: True):
@@ -106,55 +129,52 @@ def _first(oils, pred=lambda o: True):
 def rankings(g):
     """The three orderings of one grade: title, lede, picks and rows (each row a copy of the oil with "rank")."""
     oils, region, updated = g["oils"], g["region"], g["updated"]
-    present = [n for t, n in (("synthetic", "synthetics"), ("semi", "semi-synthetics"), ("mineral", "mineral oils"))
-               if any(o["type"] == t for o in oils)]
-    type_order = ", and ".join(f"{a} rank above {b}" if i == 0 else f"{a} above {b}"
-                               for i, (a, b) in enumerate(zip(present, present[1:]))).capitalize() or "All oils are the same type"
     label = g["label"]
     by_tk = lambda o: o["tk_city"]
 
     verified = [o for o in oils if o["jaso_reg"] and o["has_datasheet"]]
     value_order = sorted(verified, key=by_tk) + sorted([o for o in oils if o not in verified], key=by_tk)
 
-    protection_order = sorted([o for o in oils if o["protection_rank"] is not None], key=lambda o: o["protection_rank"])
-    protection_order += [o for o in oils if o["protection_rank"] is None]
+    prot = protection_order(oils)
+    top_half = {o["id"] for o in prot[: (len(prot) + 1) // 2]}
 
     perf_pool = sorted([o for o in oils if o["has_datasheet"]],
-                       key=lambda o: (-o["sport_score"], o["type"] != "synthetic", -(num(o["vi"]) or 0)))
+                       key=lambda o: (-o["sport_score"], -(num(o["vi"]) or 0), o["name"]))
     perf_order = perf_pool + [o for o in oils if not o["has_datasheet"]]
 
     out = {
         "protection": dict(
-            title=f"{label} ranked by engine protection: oil type, verified specs and lab data",
-            lede=(f"{type_order}. Within each group, oils whose JASO registration is on JASO's own list come first; "
-                  "then the API rating and the makers' published lab data (evaporation loss, flash point, HTHS, TBN) set the order. "
+            title=f"{label} ranked by engine protection: verified specs and lab data",
+            lede=("Oils whose JASO registration is on JASO's own list come first. Then the API rating and the makers' published lab data "
+                  "(evaporation loss, flash point, HTHS, TBN) set the order, whatever the oil's synthetic or semi-synthetic label; "
+                  "a figure the maker doesn't publish counts as slightly below average. "
                   f"Oils commonly sold in {region}, {updated} prices; running cost per km is on the right."),
-            picks=[("Best protection", protection_order[0]["name"]),
-                   ("Best value, verified synthetic", _first(value_order, lambda o: o["type"] == "synthetic" and o in verified)),
-                   ("Cheapest per km", min(oils, key=by_tk)["name"])],
-            order=protection_order,
-            unranked={o["id"] for o in oils if o["protection_rank"] is None},
+            picks=[("Best protection", prot[0]["name"]),
+                   ("Runner-up", prot[1]["name"] if len(prot) > 1 else None),
+                   ("Best value with top-half protection", _first(value_order, lambda o: o["id"] in top_half and o in verified and o not in prot[:2]))],
+            order=prot,
+            unranked=set(),
         ),
         "performance": dict(
             title=f"{label} ranked for performance and sporty feel",
             lede=("Feel can't be read off a datasheet, so this ranks the formulation features linked to quick revving, smooth shifting and a firm clutch: "
-                  "ester content (2 points), full-synthetic base, JASO registration on JASO's list, viscosity index 150 or higher, viscosity at 40 °C of 70 cSt or less, "
-                  "and HTHS 3.3 or higher, which every 10W-40 and 20W-50 meets by SAE definition (1 point each; sport score out of 7). Ties go to the full synthetic, then the higher viscosity index. "
+                  "ester content (2 points), JASO registration on JASO's list, viscosity index 150 or higher, viscosity at 40 °C of 70 cSt or less, "
+                  "and HTHS 3.3 or higher, which every 10W-40 and 20W-50 meets by SAE definition (1 point each; sport score out of 6). Ties go to the higher viscosity index. "
                   f"{updated} {region} prices."),
             picks=[("Top sport formulation", _first(perf_pool)),
                    ("Runner-up", perf_pool[1]["name"] if len(perf_pool) > 1 else None),
-                   ("Best semi-synthetic for sport", _first(perf_pool, lambda o: o["type"] == "semi"))],
+                   ("Best value with sport score 4 or more", _first(value_order, lambda o: (o["sport_score"] or 0) >= 4 and o not in perf_pool[:2]))],
             order=perf_order,
             unranked={o["id"] for o in oils if not o["has_datasheet"]},
         ),
         "value": dict(
             title=f"{label} ranked by value for money",
             lede=("Oils whose JASO registration is on JASO's own list come first, ordered by city running cost (Taka/km); "
-                  "the rest follow, also by Taka/km. Taka/km already allows for the longer change interval of synthetic oils. "
+                  "the rest follow, also by Taka/km. Taka/km is the price of a litre divided by the suggested change interval. "
                   f"Oils commonly sold in {region}, {updated} prices."),
             picks=[("Best value overall", _first(value_order)),
-                   ("Best-value synthetic", _first(value_order, lambda o: o["type"] == "synthetic")),
-                   ("Best-value ester oil", _first(value_order, lambda o: o["ester"] == "Yes"))],
+                   ("Runner-up", value_order[1]["name"] if len(value_order) > 1 else None),
+                   ("Best-value ester oil", _first(value_order, lambda o: o["ester"] == "Yes" and o not in value_order[:2]))],
             order=value_order,
             unranked=set(),
         ),

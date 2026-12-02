@@ -11,9 +11,9 @@ sys.path.insert(0, str(ROOT / "src"))
 import rankings as R  # noqa: E402
 
 BASE_FILES = ["w1-europe", "w2-majors", "w3-asia", "w4-oem-local", "w5-leads"]
-OVERLAY_FILES = ["w6-gaps-majors", "w7-gaps-asia", "w8-popular-lube", "w9-restock"]
+OVERLAY_FILES = ["w6-gaps-majors", "w7-gaps-asia", "w8-popular-lube", "w9-restock", "w11-ptt"]
 FIELDS = ["id", "name", "sub", "price", "type", "base", "ester", "api", "jaso", "jaso_note", "jaso_reg",
-          "kv40", "kv100", "vi", "hths", "flash", "pour", "noack", "tbn", "sa", "protection_rank", "datasheets"]
+          "kv40", "kv100", "vi", "hths", "flash", "pour", "noack", "tbn", "sa", "datasheets"]
 LAB = ["kv40", "kv100", "vi", "hths", "flash", "pour", "noack", "tbn", "sa"]
 FIXES = json.loads((RES / "fixes.json").read_text()) if (RES / "fixes.json").exists() else {}
 
@@ -79,34 +79,6 @@ SUB_DROP = {"1 l", "1 l metal can", "mineral", "fully synthetic", "synthetic ble
             "no datasheet", "motul · no datasheet"}
 
 
-def pct(values, want_high):
-    """Rank-percentile 0..1 per id among numeric values; ties share a score."""
-    vals = {i: v for i, v in values.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
-    srt = sorted(set(vals.values()), reverse=not want_high)
-    if len(srt) < 2:
-        return {}
-    return {i: srt.index(v) / (len(srt) - 1) for i, v in vals.items()}
-
-
-API = R.API_ORDER
-
-
-def protection(group):
-    """Within one type: JASO-registered first, then mean percentile of API, Noack, flash, HTHS, TBN."""
-    ranked = group
-    parts = [
-        pct({o["id"]: API.get(o["api"]) for o in ranked}, True),
-        pct({o["id"]: o["noack"] for o in ranked}, False),
-        pct({o["id"]: o["flash"] for o in ranked}, True),
-        pct({o["id"]: o["hths"] for o in ranked}, True),
-        pct({o["id"]: o["tbn"] for o in ranked}, True),
-    ]
-    for o in ranked:
-        # an unpublished figure counts slightly below the middle of the field
-        o["_score"] = sum(p.get(o["id"], 0.4) for p in parts) / len(parts)
-    return sorted(ranked, key=lambda o: (not o["jaso_reg"], -o["_score"]))
-
-
 def build(grade):
     rows = [o for (g, _), o in oils.items() if g == grade and o["kv100"] is not None]
     dropped = sorted(o["name"] for (g, _), o in oils.items() if g == grade and o["kv100"] is None)
@@ -130,12 +102,8 @@ def build(grade):
         parts = [x.strip() for x in (o.get("sub") or "").split("·")]
         parts = [x for x in parts if x and x.lower() not in SUB_DROP]
         o["sub"] = " · ".join(parts)
-    order = []
-    for t in ("synthetic", "semi"):
-        order += protection([o for o in rows if o["type"] == t])
-    for i, o in enumerate(order, 1):
-        o["protection_rank"] = i
-    rows.sort(key=lambda o: o["protection_rank"])
+    # Rankings are worked out by src/rankings.py when the site and images are built; the file keeps protection order for reading.
+    rows = R.protection_order(rows)
     return rows, dropped
 
 
@@ -144,6 +112,7 @@ for grade in ("10W-40", "20W-50"):
     meta = json.loads((RES / f"meta-{grade.lower()}.json").read_text()) if (RES / f"meta-{grade.lower()}.json").exists() else {}
     if dropped:
         meta["notes"]["excluded"] += " No datasheet with lab figures: " + ", ".join(dropped) + "."
+        meta["notes_bn"]["excluded"] += " ল্যাব সংখ্যাসহ ডেটাশিট নেই: " + ", ".join(dropped) + "।"
     doc = {
         "category": "motorcycle",
         "grade": grade,
@@ -152,11 +121,12 @@ for grade in ("10W-40", "20W-50"):
         "scope": "Semi-synthetic and synthetic oils rated JASO MA, MA1 or MA2",
         "notes": meta.get("notes", {"prices": "", "excluded": ""}),
         "sources": meta.get("sources", ""),
+        "notes_bn": meta.get("notes_bn", {"prices": "", "excluded": ""}),
+        "sources_bn": meta.get("sources_bn", ""),
         "oils": [{k: o.get(k) for k in FIELDS} for o in rows],
     }
     out = ROOT / "data" / f"motorcycle-{grade.lower()}.json"
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"\n{grade}: {len(rows)} oils -> {out.relative_to(ROOT)}")
-    for o in rows:
-        print(f'  {str(o["protection_rank"] or "-"):>3} {o["type"]:9} ৳{o["price"]:<5} reg={int(o["jaso_reg"])} '
-              f'{o["name"][:40]:40} score={o.get("_score", 0):.2f} src={o["_src"]}')
+    for i, o in enumerate(rows, 1):
+        print(f'  {i:>3} {o["type"]:9} ৳{o["price"]:<5} reg={int(o["jaso_reg"])} {o["name"][:40]:40} src={o["_src"]}')
