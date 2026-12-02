@@ -90,7 +90,7 @@
     };
   }
 
-  function headCell(key, label, unit, cls) {
+  function headCell(key, label, unit, cls, warn) {
     var active = state.sort === key;
     var arrow = active ? (state.dir === "asc" ? "▲" : "▼") : "↕";
     return el("th", {
@@ -102,7 +102,8 @@
         title: "Sort by " + label + (active && state.dir === "asc" ? " (descending)" : " (ascending)")
       }, [
         el("span", { class: "h-label" }, [label, el("span", { class: "arrow", "aria-hidden": "true", text: arrow })]),
-        unit ? el("span", { class: "h-unit", text: unit }) : null
+        unit ? el("span", { class: "h-unit", text: unit }) : null,
+        warn ? el("span", { class: "h-warn", text: warn }) : null
       ])
     ]);
   }
@@ -151,7 +152,7 @@
       headCell("rank", "#", "this ranking", "c-rank"),
       headCell("name", "Engine oil", g.grade + ", 1 L", "c-name")
     ].concat(g.columns.map(function (c) {
-      return headCell(c.key, c.label, c.unit, GROUP_START[c.key] ? "col-start" : null);
+      return headCell(c.key, c.label, c.unit, GROUP_START[c.key] ? "col-start" : null, c.warn);
     })));
     $("table").tHead.replaceChildren(head);
 

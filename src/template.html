@@ -18,6 +18,8 @@
     --best-fill: #e6f4e3;
     --worst-ink: #b42318;
     --worst-fill: #fce8e6;
+    --warn-ink: #6b4e00;
+    --warn-fill: #fde9a6;
   }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html, body { margin: 0; background: #fcfcfb; }
@@ -41,6 +43,7 @@
     font-size: 13.5px; font-weight: 650; line-height: 1.25; color: var(--text-primary);
     padding: 10px 6px; border-bottom: 1px solid var(--baseline);
   }
+  th .warn { display: inline-block; margin-top: 5px; padding: 2px 5px; border-radius: 4px; font-size: 11px; font-weight: 650; line-height: 1.2; color: var(--warn-ink); background: var(--warn-fill); }
   th .unit { display: block; font-weight: 400; font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
   td {
     text-align: center; vertical-align: middle; font-size: 15.5px;

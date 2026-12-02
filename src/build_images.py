@@ -12,7 +12,8 @@ esc = html.escape
 
 
 def table(rows, marks):
-    head = "".join(f'<th class="c-{c["key"]}">{esc(c["label"])}<span class="unit">{esc(c["unit"])}</span></th>' for c in R.COLUMNS)
+    head = "".join(f'<th class="c-{c["key"]}">{esc(c["label"])}<span class="unit">{esc(c["unit"])}</span>'
+                   + (f'<span class="warn">{esc(c["warn"])}</span>' if c.get("warn") else "") + "</th>" for c in R.COLUMNS)
     body = []
     for r in rows:
         tds = []

@@ -1,5 +1,5 @@
 [
- {"key": "price", "label": "Price", "unit": "৳ per litre", "dir": "low", "kind": "price"},
+ {"key": "price", "label": "Price", "unit": "৳ per litre", "warn": "Could be out of date", "dir": "low", "kind": "price"},
  {"key": "base", "label": "Base oil", "unit": "API group", "dir": null, "kind": "base"},
  {"key": "ester", "label": "Ester", "unit": "", "dir": null, "kind": "ester"},
  {"key": "api", "label": "API", "unit": "newer is better", "dir": null, "kind": "api"},
