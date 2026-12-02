@@ -14,6 +14,7 @@
 
   --c-page: light-dark(#f3f5f7, #0d1013);
   --c-surface: light-dark(#ffffff, #15191e);
+  --c-seg-on: light-dark(#ffffff, #353d47);
   --c-band: light-dark(#e9edf1, #1c2127);
   --c-ink: light-dark(#13171c, #e8ebee);
   --c-muted: light-dark(#56606b, #9ba5b0);
@@ -36,14 +37,14 @@
 /* Browsers without light-dark() follow the system scheme only. */
 @supports not (color: light-dark(white, black)) {
   :root {
-    --c-page: #f3f5f7; --c-surface: #ffffff; --c-band: #e9edf1; --c-ink: #13171c; --c-muted: #56606b;
+    --c-page: #f3f5f7; --c-surface: #ffffff; --c-seg-on: #ffffff; --c-band: #e9edf1; --c-ink: #13171c; --c-muted: #56606b;
     --c-line: #e1e5ea; --c-rule: #c2cad3; --c-amber: #8f5600; --c-amber-fill: #f5a524;
     --c-best-ink: #0a6a34; --c-best-fill: #e0f2e6; --c-worst-ink: #b42318; --c-worst-fill: #fce7e4;
     --c-warn-ink: #5f4500; --c-warn-fill: #fde8a2;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --c-page: #0d1013; --c-surface: #15191e; --c-band: #1c2127; --c-ink: #e8ebee; --c-muted: #9ba5b0;
+      --c-page: #0d1013; --c-surface: #15191e; --c-seg-on: #353d47; --c-band: #1c2127; --c-ink: #e8ebee; --c-muted: #9ba5b0;
       --c-line: #262c33; --c-rule: #3a424c; --c-amber: #f2b650; --c-amber-fill: #f2b650;
       --c-best-ink: #8be1a9; --c-best-fill: #11301e; --c-worst-ink: #ff9e93; --c-worst-fill: #3b1713;
       --c-warn-ink: #f6d470; --c-warn-fill: #3b2f0b;
@@ -164,4 +165,34 @@ details[open] > summary .chev { rotate: 90deg; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
+}
+
+/* Phone filter sheet */
+dialog.sheet {
+  margin: auto auto 0;
+  inline-size: 100%;
+  max-inline-size: 34rem;
+  max-block-size: 88dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--c-surface);
+  color: var(--c-ink);
+}
+dialog.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  translate: 0 0;
+  transition: translate 0.25s ease-out;
+  @starting-style {
+    translate: 0 100%;
+  }
+}
+dialog.sheet:modal {
+  overscroll-behavior: contain;
+}
+dialog.sheet::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }

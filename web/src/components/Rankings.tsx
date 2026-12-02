@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Cell, Column, Grade, Oil, RankingId, Riding } from "../lib/types";
 
 const RANKINGS: { id: RankingId; label: string }[] = [
@@ -67,25 +67,33 @@ function writeHash(s: State) {
 }
 
 function Segmented<T extends string>(props: {
+  id: string;
   label: string;
   items: { id: T; label: string }[];
   value: T;
   onChange: (id: T) => void;
+  stacked?: boolean;
 }) {
-  const id = `seg-${props.label.toLowerCase().replace(/\W+/g, "-")}`;
+  const id = `seg-${props.id}`;
   return (
-    <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-1.5">
-      <span id={id} className="w-[4.75rem] shrink-0 text-[13px] text-muted sm:w-auto">
+    <div
+      className={
+        props.stacked
+          ? "flex flex-col gap-1.5"
+          : "flex flex-col gap-1.5 @min-[22rem]:flex-row @min-[22rem]:items-center @min-[22rem]:gap-3 @2xl:flex-col @2xl:items-start @2xl:gap-1.5"
+      }
+    >
+      <span id={id} className={`shrink-0 text-[13px] text-muted ${props.stacked ? "" : "@min-[22rem]:w-[4.25rem] @2xl:w-auto"}`}>
         {props.label}
       </span>
-      <div role="group" aria-labelledby={id} className="inline-flex w-fit rounded-lg bg-band p-0.5">
+      <div role="group" aria-labelledby={id} className="flex flex-1 rounded-lg bg-band p-0.5 @2xl:w-fit @2xl:flex-none">
         {props.items.map((it) => (
           <button
             key={it.id}
             type="button"
             aria-pressed={it.id === props.value}
             onClick={() => props.onChange(it.id)}
-            className="h-11 rounded-md px-2.5 text-sm whitespace-nowrap sm:h-9 sm:px-3 text-muted transition-colors hover:text-ink active:scale-[0.98] aria-pressed:bg-surface aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
+            className="h-11 flex-1 rounded-md px-2 text-sm whitespace-nowrap @2xl:h-9 @2xl:flex-none @2xl:px-3 text-muted transition-colors hover:text-ink active:scale-[0.98] aria-pressed:bg-[var(--c-seg-on)] aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
           >
             {it.label}
           </button>
@@ -157,6 +165,102 @@ function DataCell({ col, cell }: { col: Column; cell: Cell }) {
   );
 }
 
+const LAB = ["kv40", "kv100", "vi", "hths", "flash", "pour", "noack", "tbn", "sa"];
+
+function toneOf(cell: Cell | undefined) {
+  if (cell?.m === "best") return "bg-best-fill text-best";
+  if (cell?.m === "worst") return "bg-worst-fill text-worst";
+  return cell?.t === "—" ? "bg-band/60 text-muted" : "";
+}
+
+function Chip({ cell, children }: { cell?: Cell; children: React.ReactNode }) {
+  return <li className={`rounded-md px-2 py-0.5 text-[12.5px] font-medium ${toneOf(cell) || "bg-band text-ink"}`}>{children}</li>;
+}
+
+function OilCard({ o, rank, columns, ride }: { o: Oil; rank: number | null; columns: Column[]; ride: Riding }) {
+  const c = o.cells;
+  const byKey = new Map(columns.map((col) => [col.key, col]));
+  const jasoNote = c.jaso.sub != null ? JASO_NOTE[c.jaso.sub] ?? c.jaso.sub : "";
+  const metrics: [string, Cell][] = [
+    ["Sport score", c.sport_score],
+    ["Taka/km", c[ride === "city" ? "tk_city" : "tk_hwy"]],
+    ["Change every", { ...c[ride === "city" ? "city_km" : "hwy_km"], t: `${c[ride === "city" ? "city_km" : "hwy_km"].t} km` }],
+  ];
+  return (
+    <li className="border-b border-line px-3 py-3.5 last:border-b-0">
+      <div className="flex gap-3">
+        <span
+          className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-bold ${
+            rank != null && rank <= 3 ? "bg-amber-fill text-amber-ink" : "text-muted ring-1 ring-rule ring-inset"
+          }`}
+        >
+          {rank ?? "–"}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="text-[15.5px] leading-tight font-semibold text-balance">{o.name}</h3>
+            <span className={`shrink-0 rounded-md px-1.5 text-[15.5px] font-semibold tabular-nums ${toneOf(c.price)}`}>{c.price.t}</span>
+          </div>
+          {o.sub ? <p className="mt-0.5 text-[12.5px] text-muted">{o.sub}</p> : null}
+          <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Specification">
+            <Chip cell={c.type}>{c.type.t}</Chip>
+            {c.ester.t === "Yes" ? <Chip cell={c.ester}>Ester</Chip> : null}
+            {c.api.t !== "—" ? <Chip cell={c.api}>API {c.api.t}</Chip> : null}
+            <Chip cell={c.jaso}>
+              JASO {c.jaso.t}
+              {jasoNote ? `, ${jasoNote}` : ""}
+            </Chip>
+          </ul>
+          <dl className="mt-2.5 grid grid-cols-3 gap-1.5">
+            {metrics.map(([label, cell]) => (
+              <div key={label} className={`rounded-md px-2 py-1.5 ${toneOf(cell) || "bg-band/60"}`}>
+                <dt className="text-[11.5px] leading-tight opacity-80">{label}</dt>
+                <dd className="text-[15px] leading-snug font-semibold tabular-nums">{cell.t}</dd>
+              </div>
+            ))}
+          </dl>
+          <details className="mt-2">
+            <summary className="flex min-h-11 items-center gap-2 text-[14px] font-semibold text-amber">
+              <svg className="chev size-3" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+              Lab data and datasheets
+            </summary>
+            <dl className="grid grid-cols-2 gap-1.5 pb-1">
+              {LAB.map((key) => {
+                const col = byKey.get(key);
+                const cell = c[key];
+                if (!col || !cell) return null;
+                return (
+                  <div key={key} className={`rounded-md px-2 py-1.5 ${toneOf(cell) || "bg-band/60"}`}>
+                    <dt className="text-[12px] leading-tight font-medium">{col.label}</dt>
+                    <dd className="text-[15px] font-semibold tabular-nums">{cell.t}</dd>
+                    <dd className="text-[11.5px] leading-tight opacity-75">{col.unit}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {o.datasheets.map((href, i) => (
+                <a
+                  key={href}
+                  href={`/${href}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex h-11 items-center rounded-lg border border-rule px-3 text-[14px] font-semibold active:bg-band"
+                >
+                  {sheetLabel(href) === "SDS" ? "Safety data sheet" : "Technical data sheet"}
+                  {o.datasheets.filter((h) => sheetLabel(h) === sheetLabel(href)).length > 1 ? ` ${i + 1}` : ""}
+                </a>
+              ))}
+            </div>
+          </details>
+        </div>
+      </div>
+    </li>
+  );
+}
+
 export default function Rankings({ grades }: { grades: Grade[] }) {
   const initial: State = { grade: grades[0].slug, rank: "protection", type: "all", ride: "city", sort: "rank", dir: "ascending" };
   const [state, setState] = useState<State>(initial);
@@ -223,42 +327,85 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
   };
 
   const title = ranking.title.split(":")[0];
+  const sheet = useRef<HTMLDialogElement>(null);
+  const changed = Number(type !== "all") + Number(state.ride !== "city") + Number(state.sort !== "rank");
+
+  useEffect(() => {
+    // Light dismiss where <dialog closedby> isn't supported (Safari).
+    const d = sheet.current;
+    if (!d || "closedBy" in HTMLDialogElement.prototype) return;
+    const onClick = (e: MouseEvent) => {
+      if (e.target !== d) return;
+      const r = d.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) d.close();
+    };
+    d.addEventListener("click", onClick);
+    return () => d.removeEventListener("click", onClick);
+  }, []);
 
   return (
-    <>
+    <div className="@container">
       <section className="mb-5 max-w-[68rem]">
-        <h1 className="text-[clamp(1.75rem,1.05rem+2.4vw,2.85rem)] leading-[1.05] font-extrabold tracking-[-0.01em] text-balance [font-stretch:125%]">
+        <h1 className="text-[clamp(1.6rem,1rem+2.4vw,2.85rem)] leading-[1.05] font-extrabold tracking-[-0.01em] text-balance [font-stretch:125%]">
           {title}
         </h1>
-        <p className="mt-3 max-w-[72ch] text-[14.5px] leading-relaxed text-muted text-pretty sm:text-[15.5px]">{ranking.lede}</p>
+        <p className="mt-3 hidden max-w-[72ch] text-[15.5px] leading-relaxed text-muted text-pretty @2xl:block">{ranking.lede}</p>
+        <details className="mt-2 @2xl:hidden">
+          <summary className="flex min-h-11 items-center gap-2 text-[14px] font-semibold text-muted">
+            <svg className="chev size-3" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
+            How this ranking works
+          </summary>
+          <p className="pb-1 text-[14.5px] leading-relaxed text-muted text-pretty">{ranking.lede}</p>
+        </details>
       </section>
 
-      <section aria-label="Table options" className="mb-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end sm:gap-x-6 sm:gap-y-3">
-        <Segmented label="Grade" items={grades.map((x) => ({ id: x.slug, label: x.grade }))} value={g.slug} onChange={pickGrade} />
-        <Segmented label="Rank by" items={RANKINGS} value={state.rank} onChange={pickRanking} />
-        <Segmented label="Oil type" items={[{ id: "all", label: "All" }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
-        <Segmented label="Your riding" items={RIDING} value={state.ride} onChange={pickRiding} />
-        <div className="mt-1 flex min-w-[13rem] flex-1 flex-col gap-1.5 sm:mt-0 sm:max-w-xs">
-          <label htmlFor="search" className="text-[13px] text-muted">
-            Find an oil
-          </label>
-          <input
-            id="search"
-            type="search"
-            autoComplete="off"
-            placeholder="Brand or oil name"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="h-10 rounded-lg border border-rule bg-surface px-3 text-[15px] placeholder:text-muted sm:h-9"
-          />
+      <section aria-label="Ranking options" className="mb-4 flex flex-col gap-2 @2xl:flex-row @2xl:flex-wrap @2xl:items-end @2xl:gap-x-6 @2xl:gap-y-3">
+        <Segmented id="grade" label="Grade" items={grades.map((x) => ({ id: x.slug, label: x.grade }))} value={g.slug} onChange={pickGrade} />
+        <Segmented id="rank" label="Rank by" items={RANKINGS} value={state.rank} onChange={pickRanking} />
+        <div className="hidden @2xl:contents">
+          <Segmented id="type" label="Oil type" items={[{ id: "all", label: "All" }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
+          <Segmented id="ride" label="Your riding" items={RIDING} value={state.ride} onChange={pickRiding} />
+        </div>
+        <div className="mt-1 flex items-end gap-2 @2xl:mt-0 @2xl:max-w-xs @2xl:min-w-[13rem] @2xl:flex-1">
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <label htmlFor="search" className="sr-only text-[13px] text-muted @2xl:not-sr-only">
+              Find an oil
+            </label>
+            <input
+              id="search"
+              type="search"
+              autoComplete="off"
+              placeholder="Find a brand or oil"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="h-11 w-full rounded-lg border border-rule bg-surface px-3 text-[16px] placeholder:text-muted @2xl:h-9 @2xl:text-[15px]"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => sheet.current?.showModal()}
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg border border-rule bg-surface px-3.5 text-[15px] font-semibold active:bg-band @2xl:hidden"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            Filter and sort
+            {changed ? (
+              <span className="grid size-5 place-items-center rounded-full bg-amber-fill text-[12px] text-amber-ink" aria-label={`${changed} changed`}>
+                {changed}
+              </span>
+            ) : null}
+          </button>
         </div>
       </section>
 
-      <dl className="mb-4 flex flex-wrap gap-x-10 gap-y-3 border-y border-line py-3">
+      <dl className="mb-4 grid gap-y-1.5 border-y border-line py-3 @2xl:flex @2xl:flex-wrap @2xl:gap-x-10 @2xl:gap-y-3">
         {ranking.picks.map((p) => (
-          <div key={p.label}>
+          <div key={p.label} className="flex items-baseline justify-between gap-4 @2xl:block">
             <dt className="text-[13px] text-muted">{p.label}</dt>
-            <dd className="text-[15px] font-semibold">{p.name ?? "None yet"}</dd>
+            <dd className="text-right text-[14.5px] font-semibold @2xl:text-left @2xl:text-[15px]">{p.name ?? "None yet"}</dd>
           </div>
         ))}
       </dl>
@@ -267,11 +414,24 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
         <p>
           Showing {rows.length} of {g.oils.length} {g.label}. Prices from {g.updated}, {g.region}.
         </p>
-        <p>Select a column heading to sort by it; select it again to reverse.</p>
+        <p className="hidden @2xl:block">Select a column heading to sort by it; select it again to reverse.</p>
+        <p className="rounded bg-warn-fill px-1.5 font-semibold text-warn @2xl:hidden">Prices could be out of date</p>
       </div>
 
+      <section aria-labelledby="list-title" className="rounded-xl border border-line bg-surface @2xl:hidden">
+        <h2 id="list-title" className="sr-only">
+          {ranking.title}
+        </h2>
+        <ol>
+          {rows.map((o) => (
+            <OilCard key={o.id} o={o} rank={ranking.rank[o.id] ?? null} columns={columns} ride={state.ride} />
+          ))}
+        </ol>
+        {rows.length === 0 ? <p className="px-4 py-8 text-center text-muted">No oil matches. Clear the search or change the filters.</p> : null}
+      </section>
+
       <div
-        className="table-scroll rounded-xl border border-line bg-surface"
+        className="table-scroll hidden rounded-xl border border-line bg-surface @2xl:block"
         role="region"
         aria-labelledby="table-caption"
         tabIndex={0}
@@ -419,6 +579,73 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
           ))}
         </div>
       </section>
-    </>
+
+      <dialog
+        ref={sheet}
+        {...({ closedby: "any" } as object)}
+        aria-labelledby="sheet-title"
+        className="sheet"
+      >
+        <div className="flex items-center justify-between border-b border-line px-4 py-2">
+          <h1 id="sheet-title" className="text-[17px] font-bold [font-stretch:112%]">
+            Filter and sort
+          </h1>
+          <form method="dialog">
+            <button type="submit" className="grid size-11 place-items-center rounded-lg text-muted active:bg-band">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M4 4l10 10M14 4 4 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+              <span className="sr-only">Close</span>
+            </button>
+          </form>
+        </div>
+        <div className="flex flex-col gap-4 overflow-y-auto px-4 py-4">
+          <Segmented stacked id="m-type" label="Oil type" items={[{ id: "all", label: "All" }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
+          <Segmented stacked id="m-ride" label="Your riding, for change interval and Taka/km" items={RIDING} value={state.ride} onChange={pickRiding} />
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="m-sort" className="text-[13px] text-muted">
+              Sort by
+            </label>
+            <select
+              id="m-sort"
+              value={state.sort}
+              onChange={(e) => update({ sort: e.target.value, dir: "ascending" })}
+              className="h-11 rounded-lg border border-rule bg-surface px-3 text-[16px]"
+            >
+              <option value="rank">Rank in this ranking</option>
+              <option value="name">Name</option>
+              {columns.map((c) => (
+                <option key={c.key} value={c.key}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <Segmented
+            stacked
+            id="m-dir"
+            label="Order"
+            items={[
+              { id: "ascending", label: "Low to high" },
+              { id: "descending", label: "High to low" },
+            ]}
+            value={state.dir}
+            onChange={(dir) => update({ dir })}
+          />
+        </div>
+        <form method="dialog" className="flex gap-2 border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <button
+            type="button"
+            onClick={() => update({ type: "all", ride: "city", sort: "rank", dir: "ascending" })}
+            className="h-11 rounded-lg border border-rule px-4 text-[15px] font-semibold active:bg-band"
+          >
+            Reset
+          </button>
+          <button type="submit" className="h-11 flex-1 rounded-lg bg-ink text-[15px] font-semibold text-page active:opacity-90">
+            Show {rows.length} {rows.length === 1 ? "oil" : "oils"}
+          </button>
+        </form>
+      </dialog>
+    </div>
   );
 }
