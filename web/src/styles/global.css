@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/noto-sans-bengali/wdth.css";
 
 :root {
   color-scheme: light dark;
@@ -53,7 +54,7 @@
 }
 
 @theme inline {
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo Variable", "Noto Sans Bengali Variable", ui-sans-serif, system-ui, sans-serif;
   --color-page: var(--c-page);
   --color-surface: var(--c-surface);
   --color-band: var(--c-band);

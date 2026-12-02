@@ -6,6 +6,9 @@ import shutil
 import sys
 from pathlib import Path
 
+import copy
+
+import i18n as T
 import rankings as R
 
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else R.ROOT / "web" / "public"
@@ -31,10 +34,40 @@ def logo(name):
     return next((f"logos/{f.name}" for f in sorted((out / "logos").glob(f"{R.slug(brand)}.*")) if f.suffix in (".svg", ".png")), None)
 
 
-SPORT = {"key": "sport_score", "label": "Sport score", "unit": "out of 7, higher is sportier", "dir": "high", "kind": "num", "d": 0}
+SPORT = {"key": "sport_score", "label": "Sport score", "unit": "out of 6, higher is sportier", "dir": "high", "kind": "num", "d": 0}
 columns = [SPORT] + R.COLUMNS
 
-index = []
+
+
+def bangla(doc, g):
+    """The same grade document with every word a reader sees in Bangla; names, codes and numbers stay as they are."""
+    bn = copy.deepcopy(doc)
+    bn["label"] = T.LABEL_BN.format(grade=g["grade"])
+    bn["region"] = T.REGION_BN.get(g["region"], g["region"])
+    bn["updated"] = T.date_bn(g["updated"])
+    bn["notes"] = g["notes_bn"]
+    bn["sources"] = g["sources_bn"]
+    bn["types"] = [{"id": t["id"], "label": T.TYPE_BN[t["id"]]} for t in doc["types"]]
+    for c in bn["columns"]:
+        c["label"], c["unit"] = T.COLUMNS_BN[c["key"]]
+        if c.get("warn"):
+            c["warn"] = T.WARN_BN[c["key"]]
+    for o in bn["oils"]:
+        o["sub"] = T.SUB_BN.get(o["sub"], o["sub"])
+        for cell in o["cells"].values():
+            cell["t"] = T.CELL_BN.get(cell["t"], cell["t"])
+            if cell["sub"]:
+                cell["sub"] = T.CELL_BN.get(cell["sub"], cell["sub"])
+    for key, r in bn["rankings"].items():
+        words = dict(grade=g["grade"], region_in=T.REGION_IN_BN.get(g["region"], bn["region"]), updated=bn["updated"])
+        r["title"] = T.RANKINGS_BN[key]["title"].format(**words)
+        r["lede"] = T.RANKINGS_BN[key]["lede"].format(**words)
+        r["picks"] = [{"label": T.PICKS_BN[p["label"]], "name": p["name"]} for p in r["picks"]]
+    return bn
+
+
+index, index_bn = [], []
+(out / "data" / "bn").mkdir()
 for g in R.load_grades():
     marks = R.marks(g["oils"])
     marks["sport_score"] = R._extremes([(o["id"], o["sport_score"]) for o in g["oils"]])
@@ -70,13 +103,18 @@ for g in R.load_grades():
         "oils": oils,
     }
     (out / "data" / f'{g["slug"]}.json').write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    bn = bangla(doc, g)
+    (out / "data" / "bn" / f'{g["slug"]}.json').write_text(json.dumps(bn, ensure_ascii=False), encoding="utf-8")
     index.append({k: g[k] for k in ("category", "grade", "label", "slug", "updated")} | {"count": len(oils)})
+    index_bn.append({k: bn[k] for k in ("category", "grade", "label", "slug", "updated")} | {"count": len(oils)})
     print(f'{g["grade"]}: {len(oils)} oils')
 
 (out / "data" / "grades.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+(out / "data" / "bn" / "grades.json").write_text(json.dumps(index_bn, ensure_ascii=False), encoding="utf-8")
 
 today = datetime.date.today().isoformat()
 (out / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    f"  <url><loc>{site_url}</loc><lastmod>{today}</lastmod></url>\n</urlset>\n", encoding="utf-8")
+    f"  <url><loc>{site_url}</loc><lastmod>{today}</lastmod></url>\n"
+    f"  <url><loc>{site_url}bn/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n", encoding="utf-8")
 (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}sitemap.xml\n", encoding="utf-8")

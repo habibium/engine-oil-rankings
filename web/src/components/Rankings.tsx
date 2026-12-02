@@ -1,26 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { dict, type Dict, type Lang } from "../lib/i18n";
 import type { Cell, Column, Grade, Oil, RankingId, Riding } from "../lib/types";
 
-const RANKINGS: { id: RankingId; label: string }[] = [
-  { id: "protection", label: "Protection" },
-  { id: "performance", label: "Performance" },
-  { id: "value", label: "Value" },
-];
-const RIDING: { id: Riding; label: string }[] = [
-  { id: "city", label: "City" },
-  { id: "hwy", label: "Highway" },
-];
+const RANKING_IDS: RankingId[] = ["protection", "performance", "value"];
 const GROUP_START = new Set(["sport_score", "price", "kv40", "city_km", "hwy_km"]);
 const NUMERIC = new Set(["num", "price", "km"]);
-const JASO_NOTE: Record<string, string> = {
-  registered: "listed",
-  "not found on JASO list": "not found on list",
-  "not stated": "",
-};
 // The interval and Taka/km columns exist for both riding styles; only the chosen pair is shown.
-const RIDING_KEYS: Record<Riding, Record<string, string>> = {
-  city: { city_km: "Change every", tk_city: "Taka/km" },
-  hwy: { hwy_km: "Change every", tk_hwy: "Taka/km" },
+const RIDING_KEYS: Record<Riding, Record<string, "km" | "tk">> = {
+  city: { city_km: "km", tk_city: "tk" },
+  hwy: { hwy_km: "km", tk_hwy: "tk" },
 };
 const SWAP: Record<string, string> = { city_km: "hwy_km", hwy_km: "city_km", tk_city: "tk_hwy", tk_hwy: "tk_city" };
 
@@ -41,7 +29,7 @@ function readHash(grades: Grade[], fallback: State): State {
   const grade = p.get("grade");
   if (grade && grades.some((g) => g.slug === grade)) s.grade = grade;
   const rank = p.get("rank");
-  if (RANKINGS.some((r) => r.id === rank)) s.rank = rank as RankingId;
+  if (RANKING_IDS.some((r) => r === rank)) s.rank = rank as RankingId;
   if (p.get("type")) s.type = p.get("type")!;
   if (p.get("ride") === "hwy") s.ride = "hwy";
   if (p.get("sort")) {
@@ -119,6 +107,7 @@ function HeaderCell(props: {
   onSort: (key: string) => void;
   className?: string;
   align?: "start" | "end";
+  sortable: string;
 }) {
   const active = props.state.sort === props.sortKey;
   const end = props.align === "end";
@@ -126,7 +115,7 @@ function HeaderCell(props: {
     <th scope="col" aria-sort={active ? props.state.dir : undefined} className={`p-0 align-bottom font-normal ${props.className ?? ""}`}>
       <button
         type="button"
-        aria-description="Sortable"
+        aria-description={props.sortable}
         onClick={() => props.onSort(props.sortKey)}
         className={`flex min-h-11 w-full cursor-pointer flex-col justify-end gap-0.5 px-2 py-1.5 @2xl:min-h-6 @2xl:px-2.5 @2xl:py-2 hover:bg-[color-mix(in_oklab,var(--c-rule)_25%,transparent)] ${end ? "items-end text-right" : "items-start text-left"}`}
       >
@@ -150,10 +139,10 @@ function sheetLabel(href: string) {
   return /(^|[-_])sds([-_.]|$)/.test(href.split("/").pop() ?? "") ? "SDS" : "TDS";
 }
 
-function DataCell({ col, cell }: { col: Column; cell: Cell }) {
+function DataCell({ col, cell, t }: { col: Column; cell: Cell; t: Dict }) {
   const na = cell.t === "—";
   const tone = cell.m === "best" ? "best bg-best-fill text-best font-semibold" : cell.m === "worst" ? "worst bg-worst-fill text-worst" : na ? "text-muted" : "";
-  const sub = col.kind === "jaso" && cell.sub != null ? JASO_NOTE[cell.sub] ?? cell.sub : cell.sub;
+  const sub = col.kind === "jaso" && cell.sub != null ? t.jaso[cell.sub] ?? (cell.sub === "not stated" ? "" : cell.sub) : cell.sub;
   return (
     <td
       className={`border-b border-line px-2 py-1 text-[13.5px] whitespace-nowrap @2xl:px-2.5 @2xl:text-[14px] ${NUMERIC.has(col.kind) ? "text-right" : "text-left"} ${GROUP_START.has(col.key) ? "border-l border-l-rule" : ""} ${tone}`}
@@ -164,7 +153,13 @@ function DataCell({ col, cell }: { col: Column; cell: Cell }) {
   );
 }
 
-export default function Rankings({ grades }: { grades: Grade[] }) {
+export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang }) {
+  const t = dict[lang];
+  const RANKINGS = RANKING_IDS.map((id) => ({ id, label: t.rankings[id] }));
+  const RIDING: { id: Riding; label: string }[] = [
+    { id: "city", label: t.riding.city },
+    { id: "hwy", label: t.riding.hwy },
+  ];
   const initial: State = { grade: grades[0].slug, rank: "protection", type: "all", ride: "city", sort: "rank", dir: "ascending" };
   const [state, setState] = useState<State>(initial);
   const [query, setQuery] = useState("");
@@ -188,8 +183,8 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
     () =>
       g.columns
         .filter((c) => !(c.key in SWAP) || c.key in RIDING_KEYS[state.ride])
-        .map((c) => (c.key in RIDING_KEYS[state.ride] ? { ...c, label: RIDING_KEYS[state.ride][c.key] } : c)),
-    [g, state.ride],
+        .map((c) => (c.key in RIDING_KEYS[state.ride] ? { ...c, label: t.ridingCols[RIDING_KEYS[state.ride][c.key]] } : c)),
+    [g, state.ride, t],
   );
 
   const rows = useMemo(() => {
@@ -224,9 +219,9 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
 
   const onSort = (key: string) => {
     const dir = state.sort === key && state.dir === "ascending" ? "descending" : "ascending";
-    const label = key === "rank" ? "rank" : key === "name" ? "name" : columns.find((c) => c.key === key)?.label ?? key;
+    const label = key === "rank" ? t.rank : key === "name" ? t.name : columns.find((c) => c.key === key)?.label ?? key;
     update({ sort: key, dir });
-    setStatus(`Sorted by ${label}, ${dir}`);
+    setStatus(t.sortedBy(label, dir));
   };
 
   const title = ranking.title.split(":")[0];
@@ -246,11 +241,49 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
     return () => d.removeEventListener("click", onClick);
   }, []);
 
+  const f = t.faq;
+  const faq: [string, React.ReactNode][] = [
+    [f.ranking.q, f.ranking.a.map((para) => <p key={para}>{para}</p>)],
+    [
+      f.sport.q,
+      <>
+        <p>{f.sport.intro}</p>
+        <table className="w-full max-w-xl border-collapse text-[14px]">
+          <thead>
+            <tr className="border-b border-rule text-left text-ink">
+              <th scope="col" className="py-1.5 pr-4 font-semibold">{f.sport.head[0]}</th>
+              <th scope="col" className="py-1.5 text-right font-semibold">{f.sport.head[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {f.sport.rows.map(([feature, points], i) => {
+              const total = i === f.sport.rows.length - 1;
+              return (
+                <tr key={feature} className={total ? "border-t border-rule font-semibold text-ink" : "border-b border-line"}>
+                  <td className="py-1.5 pr-4">{feature}</td>
+                  <td className="py-1.5 text-right tabular-nums">{points}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p>{f.sport.outro}</p>
+      </>,
+    ],
+    [f.tested.q, <p>{f.tested.a}</p>],
+    [f.jaso.q, <p>{f.jaso.a}</p>],
+    [f.interval.q, <p>{f.interval.a}</p>],
+    [f.tbn.q, <p>{f.tbn.a}</p>],
+    [f.prices.q, <p>{`${g.notes.prices} ${f.prices.after}`}</p>],
+    [f.missing.q, <p>{g.notes.excluded}</p>],
+    [f.sources.q, <p>{`${g.sources} ${f.sources.after}`}</p>],
+  ];
+
   return (
     <div className="@container">
       <section className="mb-5 max-w-[68rem]">
         <h1 className="text-[clamp(1.6rem,1rem+2.4vw,2.85rem)] leading-[1.05] font-extrabold tracking-[-0.01em] text-balance [font-stretch:125%]">
-          {title}
+          {title.split(g.grade).flatMap((part, i) => (i === 0 ? [part] : [<span key={i} className="whitespace-nowrap">{g.grade}</span>, part]))}
         </h1>
         <p className="mt-3 hidden max-w-[72ch] text-[15.5px] leading-relaxed text-muted text-pretty @2xl:block">{ranking.lede}</p>
         <details className="mt-2 @2xl:hidden">
@@ -258,29 +291,29 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
             <svg className="chev size-3" viewBox="0 0 12 12" aria-hidden="true">
               <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" />
             </svg>
-            How this ranking works
+            {t.howRanking}
           </summary>
           <p className="pb-1 text-[14.5px] leading-relaxed text-muted text-pretty">{ranking.lede}</p>
         </details>
       </section>
 
-      <section aria-label="Ranking options" className="mb-4 flex flex-col gap-2 @2xl:flex-row @2xl:flex-wrap @2xl:items-end @2xl:gap-x-6 @2xl:gap-y-3">
-        <Segmented id="grade" label="Grade" items={grades.map((x) => ({ id: x.slug, label: x.grade }))} value={g.slug} onChange={pickGrade} />
-        <Segmented id="rank" label="Rank by" items={RANKINGS} value={state.rank} onChange={pickRanking} />
+      <section aria-label={t.options} className="mb-4 flex flex-col gap-2 @2xl:flex-row @2xl:flex-wrap @2xl:items-end @2xl:gap-x-6 @2xl:gap-y-3">
+        <Segmented id="grade" label={t.grade} items={grades.map((x) => ({ id: x.slug, label: x.grade }))} value={g.slug} onChange={pickGrade} />
+        <Segmented id="rank" label={t.rankBy} items={RANKINGS} value={state.rank} onChange={pickRanking} />
         <div className="hidden @2xl:contents">
-          <Segmented id="type" label="Oil type" items={[{ id: "all", label: "All" }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
-          <Segmented id="ride" label="Your riding" items={RIDING} value={state.ride} onChange={pickRiding} />
+          <Segmented id="type" label={t.oilType} items={[{ id: "all", label: t.all }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
+          <Segmented id="ride" label={t.yourRiding} items={RIDING} value={state.ride} onChange={pickRiding} />
         </div>
         <div className="mt-1 flex items-end gap-2 @2xl:mt-0 @2xl:max-w-xs @2xl:min-w-[13rem] @2xl:flex-1">
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <label htmlFor="search" className="sr-only text-[13px] text-muted @2xl:not-sr-only">
-              Find an oil
+              {t.find}
             </label>
             <input
               id="search"
               type="search"
               autoComplete="off"
-              placeholder="Find a brand or oil"
+              placeholder={t.findPlaceholder}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="h-11 w-full rounded-lg border border-rule bg-surface px-3 text-[16px] placeholder:text-muted @2xl:h-9 @2xl:text-[15px]"
@@ -294,9 +327,9 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
-            Filter and sort
+            {t.filterSort}
             {changed ? (
-              <span className="grid size-5 place-items-center rounded-full bg-amber-fill text-[12px] text-amber-ink" aria-label={`${changed} changed`}>
+              <span className="grid size-5 place-items-center rounded-full bg-amber-fill text-[12px] text-amber-ink" aria-label={t.changed(changed)}>
                 {changed}
               </span>
             ) : null}
@@ -308,18 +341,16 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
         {ranking.picks.map((p) => (
           <div key={p.label} className="flex items-baseline justify-between gap-4 @2xl:block">
             <dt className="text-[13px] text-muted">{p.label}</dt>
-            <dd className="text-right text-[14.5px] font-semibold @2xl:text-left @2xl:text-[15px]">{p.name ?? "None yet"}</dd>
+            <dd className="text-right text-[14.5px] font-semibold @2xl:text-left @2xl:text-[15px]">{p.name ?? t.noneYet}</dd>
           </div>
         ))}
       </dl>
 
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[13px] text-muted">
-        <p>
-          Showing {rows.length} of {g.oils.length} {g.label}. Prices from {g.updated}, {g.region}.
-        </p>
-        <p className="hidden @2xl:block">Select a column heading to sort by it; select it again to reverse.</p>
-        <p className="@2xl:hidden">Swipe the table sideways for more columns. Tap a heading to sort.</p>
-        <p className="rounded bg-warn-fill px-1.5 font-semibold text-warn @2xl:hidden">Prices could be out of date</p>
+        <p>{t.showing(rows.length, g.oils.length, g.label, g.updated, g.region)}</p>
+        <p className="hidden @2xl:block">{t.sortHint}</p>
+        <p className="@2xl:hidden">{t.swipeHint}</p>
+        <p className="rounded bg-warn-fill px-1.5 font-semibold text-warn @2xl:hidden">{t.pricesOld}</p>
       </div>
 
       <div
@@ -334,7 +365,7 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
           </caption>
           <thead>
             <tr>
-              <HeaderCell label="Oil" unit={`${g.grade}, 1 L, by rank`} sortKey="rank" state={state} onSort={onSort} className="col-name border-b border-rule" />
+              <HeaderCell label={t.oil} unit={t.oilUnit(g.grade)} sortKey="rank" state={state} onSort={onSort} sortable={t.sortable} className="col-name border-b border-rule" />
               {columns.map((c) => (
                 <HeaderCell
                   key={c.key}
@@ -344,6 +375,7 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
                   sortKey={c.key}
                   state={state}
                   onSort={onSort}
+                  sortable={t.sortable}
                   align={NUMERIC.has(c.kind) ? "end" : "start"}
                   className={`border-b border-rule ${GROUP_START.has(c.key) ? "border-l border-l-rule" : ""} ${c.kind === "num" || c.kind === "km" ? "max-w-[7.5rem]" : ""}`}
                 />
@@ -378,7 +410,7 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
                               target="_blank"
                               rel="noopener"
                               className="inline-flex min-h-6 items-center font-medium text-amber underline decoration-1 underline-offset-2 hover:decoration-2"
-                              aria-label={`${sheetLabel(href) === "SDS" ? "Safety data sheet" : "Technical data sheet"} for ${o.name}`}
+                              aria-label={t.sheetFor(t.sheet[sheetLabel(href)], o.name)}
                             >
                               {sheetLabel(href)}
                             </a>
@@ -388,7 +420,7 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
                     </div>
                   </th>
                   {columns.map((c) => (
-                    <DataCell key={c.key} col={c} cell={o.cells[c.key]} />
+                    <DataCell key={c.key} col={c} cell={o.cells[c.key]} t={t} />
                   ))}
                 </tr>
               );
@@ -396,7 +428,7 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
             {rows.length === 0 ? (
               <tr>
                 <td colSpan={columns.length + 1} className="px-4 py-8 text-center text-muted">
-                  No oil matches. Clear the search or pick another oil type.
+                  {t.noMatch}
                 </td>
               </tr>
             ) : null}
@@ -410,17 +442,17 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[13px] text-muted">
         <ul className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
           <li className="flex items-center gap-1.5">
-            <span className="rounded bg-best-fill px-1.5 font-semibold text-best">Green</span> best in its column
+            <span className="rounded bg-best-fill px-1.5 font-semibold text-best">{t.legend.green}</span> {t.legend.best}
           </li>
           <li className="flex items-center gap-1.5">
-            <span className="rounded bg-worst-fill px-1.5 text-worst">Red</span> worst in its column
+            <span className="rounded bg-worst-fill px-1.5 text-worst">{t.legend.red}</span> {t.legend.worst}
           </li>
-          <li>— not published by the maker</li>
-          <li>≥ or &gt; only a minimum is published, so it isn't coloured</li>
-          <li>TDS technical data sheet, SDS safety data sheet</li>
+          <li>{t.legend.na}</li>
+          <li>{t.legend.min}</li>
+          <li>{t.legend.sheets}</li>
         </ul>
         <div className="flex flex-wrap items-center gap-2">
-          <span>Download this ranking:</span>
+          <span>{t.download}</span>
           {[
             ["PDF", ranking.pdf],
             ["PNG", ranking.png],
@@ -440,57 +472,15 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
       </div>
 
       <p className="mt-8 rounded-lg bg-warn-fill px-4 py-3 text-[14.5px] text-warn">
-        These rankings come from the makers' own datasheets, JASO's list of filed oils and shop prices; no oil was tested for this site.
-        Fake and refilled oil is sold in Bangladesh, so buy from the official importer or a trusted shop, check the seal before paying,
-        and check your bike's owner's manual for the grade it needs.
+        {t.caution}
       </p>
 
       <section aria-labelledby="notes-title" className="mt-8">
         <h2 id="notes-title" className="mb-2 text-xl font-bold [font-stretch:112%]">
-          Questions and answers
+          {t.qa}
         </h2>
         <div className="divide-y divide-line border-y border-line">
-          {[
-            [
-              "How is the ranking done?",
-              `Each grade is ranked three ways, using the makers' datasheets, JASO's list of filed oils and Bangladeshi shop prices. ` +
-                `Engine protection: fully synthetic oils come before semi-synthetics. Within each group, oils whose JASO registration we found on JASO's list come first. ` +
-                `The rest of the order follows the API service category and the lab figures linked to protection: evaporation loss (Noack, lower is better), flash point, HTHS viscosity and TBN. ` +
-                (g.grade === "10W-30"
-                  ? "For 10W-30 that order was set by hand. "
-                  : `For ${g.grade}, each oil's position on those five figures is averaged; a figure the maker doesn't publish counts as slightly below the middle, and closed-cup flash points (marked CC) aren't counted because they read lower. `) +
-                `Performance: oils are ordered by sport score. Value for money: oils that publish a datasheet and are on JASO's list come first, ordered by running cost per km in the city; the rest follow in the same way.`,
-            ],
-            [
-              "How is the sport score given?",
-              "A datasheet can't measure how an oil feels, so the sport score counts recipe features linked to quick revving, smooth shifting and a firm clutch. " +
-                "Ester in the oil: 2 points. Fully synthetic: 1. JASO registration found on JASO's list: 1. Viscosity index of 150 or more: 1. Viscosity at 40 °C of 70 cSt or less: 1. HTHS viscosity of 3.3 mPa·s or more: 1. " +
-                "Every 10W-40 and 20W-50 gets the HTHS point, because the SAE grade itself requires at least 3.5. The total is out of 7. " +
-                "Ties go to the fully synthetic oil, then to the higher viscosity index. It describes the recipe, not a measured riding feel.",
-            ],
-            [
-              "Were the oils tested?",
-              "No. Every figure comes from the maker's own technical or safety data sheet, linked under each oil's name. " +
-                "Makers test in different labs and some publish fewer figures, so a blank cell means the figure isn't published, not that the oil is worse.",
-            ],
-            [
-              "What does \"not found on list\" mean for JASO?",
-              "JASO keeps a list of oils filed for its MA and MA2 wet-clutch ratings; this site uses the list dated 1 November 2026. " +
-                "\"Listed\" means the oil's JASO number, or its exact name and grade, is on that list. \"Not found on list\" means we couldn't find it there. " +
-                "The oil may be filed under another name or number, so it isn't proof that the maker's claim is wrong.",
-            ],
-            [
-              "Which change interval applies to me?",
-              "City means heavy traffic, ride-hailing work and dusty village roads; highway means long steady rides and touring. Change the oil at the distance shown or every 4 months, whichever comes first, and never later than your bike maker's interval. Semi-synthetic is set at 2,500 km city and 3,500 km highway, synthetic at 3,000 and 4,000 km. Taka/km is the price of one litre divided by the interval.",
-            ],
-            [
-              "What are TBN and sulfated ash?",
-              "TBN is the acid-neutralising reserve from detergent additives. Sulfated ash is the metal content of detergent and anti-wear additives; JASO MA2 allows up to 1.2%.",
-            ],
-            ["Where do the prices come from?", `${g.notes.prices} Prices change often, so check with the shop before you buy.`],
-            ["Why isn't my oil here?", g.notes.excluded],
-            ["What are the sources?", `${g.sources} Found a mistake? Report it on GitHub.`],
-          ].map(([q, a]) => (
+          {faq.map(([q, a]) => (
             <details key={q} className="group">
               <summary className="flex min-h-11 items-center gap-2 py-2 text-[15px] font-semibold">
                 <svg className="chev size-3 text-muted" viewBox="0 0 12 12" aria-hidden="true">
@@ -498,7 +488,7 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
                 </svg>
                 {q}
               </summary>
-              <p className="max-w-[78ch] pb-4 pl-5 text-[14.5px] leading-relaxed text-muted">{a}</p>
+              <div className="flex max-w-[78ch] flex-col gap-2.5 pb-4 pl-5 text-[14.5px] leading-relaxed text-muted">{a}</div>
             </details>
           ))}
         </div>
@@ -512,23 +502,23 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-2">
           <h1 id="sheet-title" className="text-[17px] font-bold [font-stretch:112%]">
-            Filter and sort
+            {t.filterSort}
           </h1>
           <form method="dialog">
             <button type="submit" className="grid size-11 place-items-center rounded-lg text-muted active:bg-band">
               <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                 <path d="M4 4l10 10M14 4 4 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{t.close}</span>
             </button>
           </form>
         </div>
         <div className="flex flex-col gap-4 overflow-y-auto px-4 py-4">
-          <Segmented stacked id="m-type" label="Oil type" items={[{ id: "all", label: "All" }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
-          <Segmented stacked id="m-ride" label="Your riding, for change interval and Taka/km" items={RIDING} value={state.ride} onChange={pickRiding} />
+          <Segmented stacked id="m-type" label={t.oilType} items={[{ id: "all", label: t.all }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
+          <Segmented stacked id="m-ride" label={t.yourRidingLong} items={RIDING} value={state.ride} onChange={pickRiding} />
           <div className="flex flex-col gap-1.5">
             <label htmlFor="m-sort" className="text-[13px] text-muted">
-              Sort by
+              {t.sortBy}
             </label>
             <select
               id="m-sort"
@@ -536,8 +526,8 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
               onChange={(e) => update({ sort: e.target.value, dir: "ascending" })}
               className="h-11 rounded-lg border border-rule bg-surface px-3 text-[16px]"
             >
-              <option value="rank">Rank in this ranking</option>
-              <option value="name">Name</option>
+              <option value="rank">{t.sortRank}</option>
+              <option value="name">{t.sortName}</option>
               {columns.map((c) => (
                 <option key={c.key} value={c.key}>
                   {c.label}
@@ -548,10 +538,10 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
           <Segmented
             stacked
             id="m-dir"
-            label="Order"
+            label={t.order}
             items={[
-              { id: "ascending", label: "Low to high" },
-              { id: "descending", label: "High to low" },
+              { id: "ascending", label: t.asc },
+              { id: "descending", label: t.desc },
             ]}
             value={state.dir}
             onChange={(dir) => update({ dir })}
@@ -563,10 +553,10 @@ export default function Rankings({ grades }: { grades: Grade[] }) {
             onClick={() => update({ type: "all", ride: "city", sort: "rank", dir: "ascending" })}
             className="h-11 rounded-lg border border-rule px-4 text-[15px] font-semibold active:bg-band"
           >
-            Reset
+            {t.reset}
           </button>
           <button type="submit" className="h-11 flex-1 rounded-lg bg-ink text-[15px] font-semibold text-page active:opacity-90">
-            Show {rows.length} {rows.length === 1 ? "oil" : "oils"}
+            {t.show(rows.length)}
           </button>
         </form>
       </dialog>
