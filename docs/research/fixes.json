@@ -36,5 +36,8 @@
   "type": "synthetic",
   "sub": "Made in Japan per BikeBD"
  },
- "20W-50|Pertamina Enduro 4T": null
+ "20W-50|Pertamina Enduro 4T": null,
+ "10W-40|PTT Challenger Synthetic 4T": {
+  "price": 1150
+ }
 }

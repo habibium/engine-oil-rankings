@@ -5,10 +5,15 @@
  "updated": "December 2026",
  "scope": "Semi-synthetic and synthetic oils rated JASO MA, MA1 or MA2",
  "notes": {
-  "prices": "MRP or major Bangladeshi retailer price checked on 1 December 2026; shops often sell for less, and online prices vary between sellers. Where a shop sells 1.2 or 1.3 L packs, the price shown is per litre. JASO registration checked on JASO's own list of filed oils (1 Nov 2026); where the bottle's code wasn't visible, the oil counts as registered only if its exact name and grade are on the list. Several makers publish only some lab figures; a blank cell means the maker doesn't publish it. (CC) marks a closed-cup flash point (Castrol, Mobil 1), which reads lower than the open-cup figure the others publish, so it isn't coloured. Listings that were out of stock still count: PTT Challenger (৳620), Yamalube Sporty Premium and Pertamina Enduro Racing. Motul 300V's 10W-40 is filed with JASO as MA, though its datasheet says it was tested to MA2.",
+  "prices": "MRP or major Bangladeshi retailer price checked on 1 December 2026; shops often sell for less, and online prices vary between sellers. Where a shop sells 1.2 or 1.3 L packs, the price shown is per litre. JASO registration checked on JASO's own list of filed oils (1 Nov 2026); where the bottle's code wasn't visible, the oil counts as registered only if its exact name and grade are on the list. Several makers publish only some lab figures; a blank cell means the maker doesn't publish it. (CC) marks a closed-cup flash point (Castrol, Mobil 1), which reads lower than the open-cup figure the others publish, so it isn't coloured. Listings that are out of stock still count. PTT Challenger Synthetic is Biker Friends' ৳1,150 (2 December 2026); an older ৳620 listing was dropped. Motul 300V's 10W-40 is filed with JASO as MA, though its datasheet says it was tested to MA2.",
   "excluded": "Mineral oils, scooter (JASO MB) and car oils (Scope Pegaso is sold with bike oils but its maker calls it a car oil). No Bangladesh price in this grade: Shell AX7, Castrol POWER1 4T and Activ 4T, ELF Moto 4 Gold, Gulf Pride 4T Plus, Kixx MX7/MX9, Motul 5000, Essenza Sintetica XR, Lubrex Nano Plus (Nano XP is MB), Ipone, Putoline, Silkolene, S-Oil, Servo, HP. Bizol Moto, Petronas Sprinta F500, Eni i-Ride and Kawasaki: only stale aggregator prices. Pro Honda, TVS and Hero: no 10W-40 sold here. No datasheet with lab figures: ENEOS 4T SL/MA, Essenza Sintetica Tour 4T, Havoline Super 4T Fully Synthetic, Idemitsu 4T SL/MA Fully Synthetic, Kixx Ultra 4T SL, Pertamina Enduro 4T Racing, Suzuki Ecstar R7000, Suzuki Ecstar R9000, Valvoline 4Tech Ultimate, Yamalube 4T Semi Synthetic, Yamalube Sporty Premium, Yamalube Super Sport, Zinol Power Plus."
  },
- "sources": "makers' technical, product and safety data sheets (saved in datasheets/), JASO filed-oil list (1 November 2026), and Bangladeshi retailer and distributor listings (Oilco, BikeBD, BDBiker, KSA Motors, The Redliner, GripBlack, LubeBD, Rokomari, Popular Lube, Daraz, PartsChai, RM Automobiles, MJL, Ranks Petroleum Shell catalogue, Sinopec Bangladesh, ACI, Rancon).",
+ "sources": "makers' technical, product and safety data sheets (saved in datasheets/), JASO filed-oil list (1 November 2026), and Bangladeshi retailer and distributor listings (Oilco, BikeBD, BDBiker, KSA Motors, The Redliner, GripBlack, LubeBD, Rokomari, Popular Lube, Biker Friends, Daraz, PartsChai, RM Automobiles, MJL, Ranks Petroleum Shell catalogue, Sinopec Bangladesh, ACI, Rancon).",
+ "notes_bn": {
+  "prices": "1 ডিসেম্বর 2026-এ যাচাই করা MRP বা দেশের বড় খুচরা বিক্রেতার দাম; দোকানে প্রায়ই এর চেয়ে কমে বিক্রি হয়, আর অনলাইনে বিক্রেতাভেদে দাম আলাদা। যেখানে দোকানে 1.2 বা 1.3 লিটারের প্যাক বিক্রি হয়, সেখানে প্রতি লিটারের দাম দেখানো হয়েছে। JASO রেজিস্ট্রেশন JASO-র নিজস্ব তালিকায় (1 নভেম্বর 2026) মিলিয়ে দেখা; বোতলের কোড দেখা না গেলে অয়েলটির হুবহু নাম ও গ্রেড তালিকায় থাকলেই কেবল রেজিস্টার্ড ধরা হয়েছে। কয়েকটি নির্মাতা সব ল্যাব সংখ্যা প্রকাশ করে না; ফাঁকা ঘর মানে নির্মাতা সেটি প্রকাশ করেনি। (CC) মানে ক্লোজড-কাপ ফ্ল্যাশ পয়েন্ট (Castrol, Mobil 1), যা অন্যদের প্রকাশ করা ওপেন-কাপ সংখ্যার চেয়ে কম দেখায়, তাই এটি রং করা হয়নি। স্টকে না থাকা লিস্টিংও গোনা হয়েছে। PTT Challenger Synthetic-এর দাম Biker Friends-এর ৳1,150 (2 ডিসেম্বর 2026); আগের ৳620-এর লিস্টিং বাদ দেওয়া হয়েছে। Motul 300V-এর 10W-40 JASO-তে MA হিসেবে ফাইল করা, যদিও এর ডেটাশিটে MA2 পরীক্ষার কথা আছে।",
+  "excluded": "মিনারেল অয়েল, স্কুটার (JASO MB) ও গাড়ির অয়েল (Scope Pegaso বাইকের অয়েলের সঙ্গে বিক্রি হলেও নির্মাতা একে গাড়ির অয়েল বলে)। এই গ্রেডে দেশে দাম পাওয়া যায়নি: Shell AX7, Castrol POWER1 4T ও Activ 4T, ELF Moto 4 Gold, Gulf Pride 4T Plus, Kixx MX7/MX9, Motul 5000, Essenza Sintetica XR, Lubrex Nano Plus (Nano XP একটি MB অয়েল), Ipone, Putoline, Silkolene, S-Oil, Servo, HP। Bizol Moto, Petronas Sprinta F500, Eni i-Ride ও Kawasaki: শুধু পুরোনো অ্যাগ্রিগেটর সাইটের দাম। Pro Honda, TVS ও Hero: দেশে এদের 10W-40 বিক্রি হয় না। ল্যাব সংখ্যাসহ ডেটাশিট নেই: ENEOS 4T SL/MA, Essenza Sintetica Tour 4T, Havoline Super 4T Fully Synthetic, Idemitsu 4T SL/MA Fully Synthetic, Kixx Ultra 4T SL, Pertamina Enduro 4T Racing, Suzuki Ecstar R7000, Suzuki Ecstar R9000, Valvoline 4Tech Ultimate, Yamalube 4T Semi Synthetic, Yamalube Sporty Premium, Yamalube Super Sport, Zinol Power Plus।"
+ },
+ "sources_bn": "নির্মাতাদের টেকনিক্যাল, প্রোডাক্ট ও সেফটি ডেটাশিট (datasheets/ ফোল্ডারে রাখা), JASO-র ফাইল করা অয়েলের তালিকা (1 নভেম্বর 2026), এবং দেশের খুচরা বিক্রেতা ও পরিবেশকদের লিস্টিং (Oilco, BikeBD, BDBiker, KSA Motors, The Redliner, GripBlack, LubeBD, Rokomari, Popular Lube, Biker Friends, Daraz, PartsChai, RM Automobiles, MJL, Ranks Petroleum-এর Shell ক্যাটালগ, Sinopec Bangladesh, ACI, Rancon)।",
  "oils": [
   {
    "id": "ravenol-motobike-4-t-ester",
@@ -31,7 +36,6 @@
    "noack": 3.6,
    "tbn": 7.8,
    "sa": 0.85,
-   "protection_rank": 1,
    "datasheets": [
     "datasheets/ravenol/ravenol-motobike-4t-ester-10w40-tds-en.pdf",
     "datasheets/ravenol/ravenol-motobike-4t-ester-10w40-sds-en.pdf"
@@ -58,7 +62,6 @@
    "noack": 3.7,
    "tbn": 7.0,
    "sa": 0.8,
-   "protection_rank": 2,
    "datasheets": [
     "datasheets/liqui-moly/lm-motorbike-4t-synth-10w40-street-race-pi-en.pdf"
    ]
@@ -67,7 +70,7 @@
    "id": "ptt-challenger-synthetic-4t",
    "name": "PTT Challenger Synthetic 4T",
    "sub": "Thailand",
-   "price": 620,
+   "price": 1150,
    "type": "synthetic",
    "base": "Synthetic, group not stated",
    "ester": null,
@@ -84,7 +87,6 @@
    "noack": null,
    "tbn": null,
    "sa": null,
-   "protection_rank": 3,
    "datasheets": [
     "datasheets/ptt/ptt-challenger-synthetic-4t-10w40-15w50-pds-2026.pdf"
    ]
@@ -110,35 +112,58 @@
    "noack": null,
    "tbn": 7,
    "sa": 0.8,
-   "protection_rank": 4,
    "datasheets": [
     "datasheets/repsol/repsol-smarter-synthetic-4t-tds-en.pdf"
    ]
   },
   {
-   "id": "motul-7100-4t",
-   "name": "Motul 7100 4T",
+   "id": "motul-3100-gold-4t",
+   "name": "Motul 3100 Gold 4T",
    "sub": "Made in France",
-   "price": 1650,
-   "type": "synthetic",
-   "base": "Synthetic, group not stated",
-   "ester": "Yes",
+   "price": 1050,
+   "type": "semi",
+   "base": "Semi-synthetic",
+   "ester": null,
    "api": "SP",
    "jaso": "MA2",
    "jaso_note": "registered",
    "jaso_reg": true,
-   "kv40": 85.8,
-   "kv100": 13.2,
-   "vi": 155,
-   "hths": 3.8,
-   "flash": 246,
-   "pour": -30,
+   "kv40": 101.4,
+   "kv100": 14.6,
+   "vi": 149,
+   "hths": null,
+   "flash": 242,
+   "pour": -40,
    "noack": null,
-   "tbn": null,
+   "tbn": 6.6,
    "sa": null,
-   "protection_rank": 5,
    "datasheets": [
-    "datasheets/motul/motul-7100-10w40-tds-2024-06-en-de.pdf"
+    "datasheets/motul/motul-3100-gold-4t-10w40-tds-2024-08-en.pdf"
+   ]
+  },
+  {
+   "id": "havoline-super-4t-semi-synthetic",
+   "name": "Havoline Super 4T Semi-Synthetic",
+   "sub": "Sri Lanka",
+   "price": 1150,
+   "type": "semi",
+   "base": "Group II/III",
+   "ester": null,
+   "api": "SP",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 91.36,
+   "kv100": 13.7,
+   "vi": null,
+   "hths": null,
+   "flash": null,
+   "pour": -36,
+   "noack": null,
+   "tbn": 7.2,
+   "sa": 0.7,
+   "datasheets": [
+    "datasheets/havoline/havoline-super-4t-semi-synthetic-pds-2026-ap.pdf"
    ]
   },
   {
@@ -162,36 +187,9 @@
    "noack": 4.6,
    "tbn": 7.6,
    "sa": 0.85,
-   "protection_rank": 6,
    "datasheets": [
     "datasheets/ravenol/ravenol-racing-4t-motobike-10w40-tds-en.pdf",
     "datasheets/ravenol/ravenol-racing-4t-motobike-10w40-sds-en.pdf"
-   ]
-  },
-  {
-   "id": "motorex-top-speed-4t",
-   "name": "Motorex Top Speed 4T",
-   "sub": "Thai-made per Oilco",
-   "price": 1500,
-   "type": "synthetic",
-   "base": "Synthetic, group not stated",
-   "ester": null,
-   "api": "SP",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 91.0,
-   "kv100": 13.9,
-   "vi": 157,
-   "hths": "≥3.5",
-   "flash": ">200",
-   "pour": -33,
-   "noack": 6.3,
-   "tbn": 6.5,
-   "sa": 0.8,
-   "protection_rank": 7,
-   "datasheets": [
-    "datasheets/motorex/motorex-top-speed-4t-10w40-tds-2024-05-en.pdf"
    ]
   },
   {
@@ -215,9 +213,84 @@
    "noack": 10.0,
    "tbn": 7.0,
    "sa": 0.8,
-   "protection_rank": 8,
    "datasheets": [
     "datasheets/liqui-moly/lm-motorbike-4t-10w40-street-pi5-en.pdf"
+   ]
+  },
+  {
+   "id": "motul-3000-plus-4t",
+   "name": "Motul 3000 Plus 4T",
+   "sub": "Made in India",
+   "price": 820,
+   "type": "semi",
+   "base": "Semi-synthetic (HC-Tech)",
+   "ester": null,
+   "api": "SN",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 106.2,
+   "kv100": 15.2,
+   "vi": 152,
+   "hths": null,
+   "flash": 244,
+   "pour": -37,
+   "noack": null,
+   "tbn": 7.6,
+   "sa": null,
+   "datasheets": [
+    "datasheets/motul/motul-3000-plus-10w40-tds-2024-09-jaso.pdf",
+    "datasheets/motul/motul-3000-plus-10w40-tds-2026-08-en.pdf"
+   ]
+  },
+  {
+   "id": "motul-7100-4t",
+   "name": "Motul 7100 4T",
+   "sub": "Made in France",
+   "price": 1650,
+   "type": "synthetic",
+   "base": "Synthetic, group not stated",
+   "ester": "Yes",
+   "api": "SP",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 85.8,
+   "kv100": 13.2,
+   "vi": 155,
+   "hths": 3.8,
+   "flash": 246,
+   "pour": -30,
+   "noack": null,
+   "tbn": null,
+   "sa": null,
+   "datasheets": [
+    "datasheets/motul/motul-7100-10w40-tds-2024-06-en-de.pdf"
+   ]
+  },
+  {
+   "id": "motorex-top-speed-4t",
+   "name": "Motorex Top Speed 4T",
+   "sub": "Thai-made per Oilco",
+   "price": 1500,
+   "type": "synthetic",
+   "base": "Synthetic, group not stated",
+   "ester": null,
+   "api": "SP",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 91.0,
+   "kv100": 13.9,
+   "vi": 157,
+   "hths": "≥3.5",
+   "flash": ">200",
+   "pour": -33,
+   "noack": 6.3,
+   "tbn": 6.5,
+   "sa": 0.8,
+   "datasheets": [
+    "datasheets/motorex/motorex-top-speed-4t-10w40-tds-2024-05-en.pdf"
    ]
   },
   {
@@ -241,35 +314,8 @@
    "noack": null,
    "tbn": 7.2,
    "sa": 0.8,
-   "protection_rank": 9,
    "datasheets": [
     "datasheets/gulf/gulf-syntrac-4t-pds-2025.pdf"
-   ]
-  },
-  {
-   "id": "castrol-power1-ultimate-4t",
-   "name": "Castrol POWER1 Ultimate 4T",
-   "sub": "",
-   "price": 1530,
-   "type": "synthetic",
-   "base": "Synthetic, group not stated",
-   "ester": null,
-   "api": "SN",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 93.5,
-   "kv100": 14.6,
-   "vi": 164,
-   "hths": null,
-   "flash": "211 (CC)",
-   "pour": -35,
-   "noack": null,
-   "tbn": null,
-   "sa": null,
-   "protection_rank": 10,
-   "datasheets": [
-    "datasheets/castrol/castrol-power1-ultimate-4t-10w40-pds-2025-03-en.pdf"
    ]
   },
   {
@@ -293,7 +339,6 @@
    "noack": null,
    "tbn": null,
    "sa": null,
-   "protection_rank": 11,
    "datasheets": [
     "datasheets/kixx/kixx-product-catalogue-eng-venezuela.pdf"
    ]
@@ -319,9 +364,108 @@
    "noack": null,
    "tbn": 7.0,
    "sa": 0.8,
-   "protection_rank": 12,
    "datasheets": [
     "datasheets/petronas/petronas-sprinta-f900-10w40-pds.pdf"
+   ]
+  },
+  {
+   "id": "castrol-power1-ultimate-4t",
+   "name": "Castrol POWER1 Ultimate 4T",
+   "sub": "",
+   "price": 1530,
+   "type": "synthetic",
+   "base": "Synthetic, group not stated",
+   "ester": null,
+   "api": "SN",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 93.5,
+   "kv100": 14.6,
+   "vi": 164,
+   "hths": null,
+   "flash": "211 (CC)",
+   "pour": -35,
+   "noack": null,
+   "tbn": null,
+   "sa": null,
+   "datasheets": [
+    "datasheets/castrol/castrol-power1-ultimate-4t-10w40-pds-2025-03-en.pdf"
+   ]
+  },
+  {
+   "id": "motul-5100-4t",
+   "name": "Motul 5100 4T",
+   "sub": "Made in France",
+   "price": 1250,
+   "type": "semi",
+   "base": "Semi-synthetic",
+   "ester": "Yes",
+   "api": "SP",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 91.6,
+   "kv100": 13.9,
+   "vi": 155,
+   "hths": 3.8,
+   "flash": 228,
+   "pour": -36,
+   "noack": null,
+   "tbn": null,
+   "sa": null,
+   "datasheets": [
+    "datasheets/motul/motul-5100-10w40-tds-2026-04-en.pdf"
+   ]
+  },
+  {
+   "id": "sinopec-xplore-4t",
+   "name": "Sinopec Xplore 4T",
+   "sub": "Sinopec Bangladesh",
+   "price": 840,
+   "type": "semi",
+   "base": "Synthetic technology",
+   "ester": null,
+   "api": "SN",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": null,
+   "kv100": 14.4,
+   "vi": null,
+   "hths": 4.1,
+   "flash": 226,
+   "pour": -33,
+   "noack": null,
+   "tbn": 7.42,
+   "sa": null,
+   "datasheets": [
+    "datasheets/sinopec/sinopec-xplore-10w40-sn-ma2-pds-2022.pdf"
+   ]
+  },
+  {
+   "id": "petronas-sprinta-f700",
+   "name": "Petronas Sprinta F700",
+   "sub": "",
+   "price": 750,
+   "type": "semi",
+   "base": "Semi-synthetic",
+   "ester": null,
+   "api": "SL",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": null,
+   "kv100": 14.6,
+   "vi": 153,
+   "hths": null,
+   "flash": 242,
+   "pour": -39,
+   "noack": null,
+   "tbn": 6.3,
+   "sa": 0.8,
+   "datasheets": [
+    "datasheets/petronas/petronas-sprinta-f700-10w40-pds.pdf"
    ]
   },
   {
@@ -345,9 +489,59 @@
    "noack": null,
    "tbn": null,
    "sa": null,
-   "protection_rank": 13,
    "datasheets": [
     "datasheets/shell/shell-advance-ultra-10w40-sn-ma2-tds-2024.pdf"
+   ]
+  },
+  {
+   "id": "idemitsu-4t-sl-ma-semi-synthetic",
+   "name": "Idemitsu 4T SL/MA Semi-Synthetic",
+   "sub": "",
+   "price": 750,
+   "type": "semi",
+   "base": "Semi-synthetic",
+   "ester": null,
+   "api": "SL",
+   "jaso": "MA",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 105.0,
+   "kv100": 16.16,
+   "vi": 166,
+   "hths": null,
+   "flash": 232,
+   "pour": -37.5,
+   "noack": null,
+   "tbn": 6.74,
+   "sa": null,
+   "datasheets": [
+    "datasheets/idemitsu/idemitsu-4t-sl-ma-10w40-ss-pds-2016.pdf"
+   ]
+  },
+  {
+   "id": "champion-moto-hp-4t",
+   "name": "Champion Moto HP 4T",
+   "sub": "Made in Belgium",
+   "price": 950,
+   "type": "semi",
+   "base": "Semi-synthetic",
+   "ester": null,
+   "api": "SL",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 90.0,
+   "kv100": 14.0,
+   "vi": 160,
+   "hths": null,
+   "flash": null,
+   "pour": -36,
+   "noack": null,
+   "tbn": 6.1,
+   "sa": null,
+   "datasheets": [
+    "datasheets/champion/champion-moto-hp-4t-10w40-tds-en.pdf",
+    "datasheets/champion/champion-moto-hp-4t-10w40-sds-en.pdf"
    ]
   },
   {
@@ -371,9 +565,58 @@
    "noack": null,
    "tbn": 5.93,
    "sa": null,
-   "protection_rank": 14,
    "datasheets": [
     "datasheets/yamalube/yamalube-4t-lineup-brochure-2020-en.pdf"
+   ]
+  },
+  {
+   "id": "motorex-formula-4t",
+   "name": "Motorex Formula 4T",
+   "sub": "Made in Switzerland",
+   "price": 1350,
+   "type": "semi",
+   "base": "Semi-synthetic",
+   "ester": null,
+   "api": "SL",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 95.9,
+   "kv100": 14.1,
+   "vi": 150,
+   "hths": "≥3.5",
+   "flash": "≥200",
+   "pour": -36,
+   "noack": 10.5,
+   "tbn": 5.7,
+   "sa": 0.8,
+   "datasheets": [
+    "datasheets/motorex/motorex-formula-4t-10w40-tds-2024-05-en.pdf"
+   ]
+  },
+  {
+   "id": "motorex-four-stroke-4t",
+   "name": "Motorex Four Stroke 4T",
+   "sub": "Thai-made per Oilco",
+   "price": 1350,
+   "type": "semi",
+   "base": "Semi-synthetic",
+   "ester": null,
+   "api": "SL",
+   "jaso": "MA2",
+   "jaso_note": "registered",
+   "jaso_reg": true,
+   "kv40": 95.9,
+   "kv100": 14.1,
+   "vi": 150,
+   "hths": "≥3.5",
+   "flash": "≥200",
+   "pour": -36,
+   "noack": 10.5,
+   "tbn": 5.7,
+   "sa": 0.8,
+   "datasheets": [
+    "datasheets/motorex/motorex-four-stroke-4t-10w40-tds-2026-02-en.pdf"
    ]
   },
   {
@@ -397,7 +640,6 @@
    "noack": null,
    "tbn": null,
    "sa": null,
-   "protection_rank": 15,
    "datasheets": [
     "datasheets/elf/elf-moto-4-race-10w40-tds-en.pdf"
    ]
@@ -423,7 +665,6 @@
    "noack": null,
    "tbn": 7.6,
    "sa": null,
-   "protection_rank": 16,
    "datasheets": [
     "datasheets/rowe/rowe-hightec-formula-ts-z-10w40-pi-en-2026-11.pdf",
     "datasheets/rowe/rowe-hightec-formula-ts-z-10w40-sds-en.pdf"
@@ -450,37 +691,9 @@
    "noack": null,
    "tbn": 8.4,
    "sa": null,
-   "protection_rank": 17,
    "datasheets": [
     "datasheets/motul/motul-300v-rr-10w40-tds-2025-09-en-za.pdf",
     "datasheets/motul/motul-300v-rr-10w40-tds-2024-06-en-de.pdf"
-   ]
-  },
-  {
-   "id": "mobil-1-racing-4t",
-   "name": "Mobil 1 Racing 4T",
-   "sub": "",
-   "price": 2050,
-   "type": "synthetic",
-   "base": "Synthetic, group not stated",
-   "ester": null,
-   "api": "SN",
-   "jaso": "MA2",
-   "jaso_note": "claimed, not on JASO list",
-   "jaso_reg": false,
-   "kv40": 85.9,
-   "kv100": 13.4,
-   "vi": 159,
-   "hths": null,
-   "flash": "204 (CC)",
-   "pour": -48,
-   "noack": null,
-   "tbn": null,
-   "sa": null,
-   "protection_rank": 18,
-   "datasheets": [
-    "datasheets/mobil/mobil-1-racing-4t-10w40-pds-bd-mjl.pdf",
-    "datasheets/mobil/mobil-1-racing-4t-10w40-pds-2025.pdf"
    ]
   },
   {
@@ -504,35 +717,34 @@
    "noack": null,
    "tbn": null,
    "sa": null,
-   "protection_rank": 19,
    "datasheets": [
     "datasheets/castrol/castrol-power1-racing-4t-10w40-pds-2021-12-en.pdf"
    ]
   },
   {
-   "id": "maxima-pro-plus",
-   "name": "Maxima Pro Plus+",
-   "sub": "Made in USA",
-   "price": 2200,
+   "id": "mobil-1-racing-4t",
+   "name": "Mobil 1 Racing 4T",
+   "sub": "",
+   "price": 2050,
    "type": "synthetic",
    "base": "Synthetic, group not stated",
-   "ester": "Yes",
-   "api": "SN Plus",
+   "ester": null,
+   "api": "SN",
    "jaso": "MA2",
    "jaso_note": "claimed, not on JASO list",
    "jaso_reg": false,
-   "kv40": 89.3,
-   "kv100": 14.2,
-   "vi": 165,
+   "kv40": 85.9,
+   "kv100": 13.4,
+   "vi": 159,
    "hths": null,
-   "flash": 207,
-   "pour": -36,
+   "flash": "204 (CC)",
+   "pour": -48,
    "noack": null,
    "tbn": null,
    "sa": null,
-   "protection_rank": 20,
    "datasheets": [
-    "datasheets/maxima/maxima-pro-plus-4t-tds.pdf"
+    "datasheets/mobil/mobil-1-racing-4t-10w40-pds-bd-mjl.pdf",
+    "datasheets/mobil/mobil-1-racing-4t-10w40-pds-2025.pdf"
    ]
   },
   {
@@ -556,9 +768,33 @@
    "noack": null,
    "tbn": null,
    "sa": null,
-   "protection_rank": 21,
    "datasheets": [
     "datasheets/shell/shell-advance-long-ride-10w40-sn-ma2-tds-2019-ph.pdf"
+   ]
+  },
+  {
+   "id": "maxima-pro-plus",
+   "name": "Maxima Pro Plus+",
+   "sub": "Made in USA",
+   "price": 2200,
+   "type": "synthetic",
+   "base": "Synthetic, group not stated",
+   "ester": "Yes",
+   "api": "SN Plus",
+   "jaso": "MA2",
+   "jaso_note": "claimed, not on JASO list",
+   "jaso_reg": false,
+   "kv40": 89.3,
+   "kv100": 14.2,
+   "vi": 165,
+   "hths": null,
+   "flash": 207,
+   "pour": -36,
+   "noack": null,
+   "tbn": null,
+   "sa": null,
+   "datasheets": [
+    "datasheets/maxima/maxima-pro-plus-4t-tds.pdf"
    ]
   },
   {
@@ -582,271 +818,8 @@
    "noack": null,
    "tbn": 5.64,
    "sa": null,
-   "protection_rank": 22,
    "datasheets": [
     "datasheets/eneos/eneos-4t-premium-sl-ma2-10w30-40-50-pds-2024-10.pdf"
-   ]
-  },
-  {
-   "id": "motul-3000-plus-4t",
-   "name": "Motul 3000 Plus 4T",
-   "sub": "Made in India",
-   "price": 820,
-   "type": "semi",
-   "base": "Semi-synthetic (HC-Tech)",
-   "ester": null,
-   "api": "SN",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 106.2,
-   "kv100": 15.2,
-   "vi": 152,
-   "hths": null,
-   "flash": 244,
-   "pour": -37,
-   "noack": null,
-   "tbn": 7.6,
-   "sa": null,
-   "protection_rank": 23,
-   "datasheets": [
-    "datasheets/motul/motul-3000-plus-10w40-tds-2024-09-jaso.pdf",
-    "datasheets/motul/motul-3000-plus-10w40-tds-2026-08-en.pdf"
-   ]
-  },
-  {
-   "id": "motul-3100-gold-4t",
-   "name": "Motul 3100 Gold 4T",
-   "sub": "Made in France",
-   "price": 1050,
-   "type": "semi",
-   "base": "Semi-synthetic",
-   "ester": null,
-   "api": "SP",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 101.4,
-   "kv100": 14.6,
-   "vi": 149,
-   "hths": null,
-   "flash": 242,
-   "pour": -40,
-   "noack": null,
-   "tbn": 6.6,
-   "sa": null,
-   "protection_rank": 24,
-   "datasheets": [
-    "datasheets/motul/motul-3100-gold-4t-10w40-tds-2024-08-en.pdf"
-   ]
-  },
-  {
-   "id": "havoline-super-4t-semi-synthetic",
-   "name": "Havoline Super 4T Semi-Synthetic",
-   "sub": "Sri Lanka",
-   "price": 1150,
-   "type": "semi",
-   "base": "Group II/III",
-   "ester": null,
-   "api": "SP",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 91.36,
-   "kv100": 13.7,
-   "vi": null,
-   "hths": null,
-   "flash": null,
-   "pour": -36,
-   "noack": null,
-   "tbn": 7.2,
-   "sa": 0.7,
-   "protection_rank": 25,
-   "datasheets": [
-    "datasheets/havoline/havoline-super-4t-semi-synthetic-pds-2026-ap.pdf"
-   ]
-  },
-  {
-   "id": "sinopec-xplore-4t",
-   "name": "Sinopec Xplore 4T",
-   "sub": "Sinopec Bangladesh",
-   "price": 840,
-   "type": "semi",
-   "base": "Synthetic technology",
-   "ester": null,
-   "api": "SN",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": null,
-   "kv100": 14.4,
-   "vi": null,
-   "hths": 4.1,
-   "flash": 226,
-   "pour": -33,
-   "noack": null,
-   "tbn": 7.42,
-   "sa": null,
-   "protection_rank": 26,
-   "datasheets": [
-    "datasheets/sinopec/sinopec-xplore-10w40-sn-ma2-pds-2022.pdf"
-   ]
-  },
-  {
-   "id": "motul-5100-4t",
-   "name": "Motul 5100 4T",
-   "sub": "Made in France",
-   "price": 1250,
-   "type": "semi",
-   "base": "Semi-synthetic",
-   "ester": "Yes",
-   "api": "SP",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 91.6,
-   "kv100": 13.9,
-   "vi": 155,
-   "hths": 3.8,
-   "flash": 228,
-   "pour": -36,
-   "noack": null,
-   "tbn": null,
-   "sa": null,
-   "protection_rank": 27,
-   "datasheets": [
-    "datasheets/motul/motul-5100-10w40-tds-2026-04-en.pdf"
-   ]
-  },
-  {
-   "id": "idemitsu-4t-sl-ma-semi-synthetic",
-   "name": "Idemitsu 4T SL/MA Semi-Synthetic",
-   "sub": "",
-   "price": 750,
-   "type": "semi",
-   "base": "Semi-synthetic",
-   "ester": null,
-   "api": "SL",
-   "jaso": "MA",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 105.0,
-   "kv100": 16.16,
-   "vi": 166,
-   "hths": null,
-   "flash": 232,
-   "pour": -37.5,
-   "noack": null,
-   "tbn": 6.74,
-   "sa": null,
-   "protection_rank": 28,
-   "datasheets": [
-    "datasheets/idemitsu/idemitsu-4t-sl-ma-10w40-ss-pds-2016.pdf"
-   ]
-  },
-  {
-   "id": "petronas-sprinta-f700",
-   "name": "Petronas Sprinta F700",
-   "sub": "",
-   "price": 750,
-   "type": "semi",
-   "base": "Semi-synthetic",
-   "ester": null,
-   "api": "SL",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": null,
-   "kv100": 14.6,
-   "vi": 153,
-   "hths": null,
-   "flash": 242,
-   "pour": -39,
-   "noack": null,
-   "tbn": 6.3,
-   "sa": 0.8,
-   "protection_rank": 29,
-   "datasheets": [
-    "datasheets/petronas/petronas-sprinta-f700-10w40-pds.pdf"
-   ]
-  },
-  {
-   "id": "champion-moto-hp-4t",
-   "name": "Champion Moto HP 4T",
-   "sub": "Made in Belgium",
-   "price": 950,
-   "type": "semi",
-   "base": "Semi-synthetic",
-   "ester": null,
-   "api": "SL",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 90.0,
-   "kv100": 14.0,
-   "vi": 160,
-   "hths": null,
-   "flash": null,
-   "pour": -36,
-   "noack": null,
-   "tbn": 6.1,
-   "sa": null,
-   "protection_rank": 30,
-   "datasheets": [
-    "datasheets/champion/champion-moto-hp-4t-10w40-tds-en.pdf",
-    "datasheets/champion/champion-moto-hp-4t-10w40-sds-en.pdf"
-   ]
-  },
-  {
-   "id": "motorex-formula-4t",
-   "name": "Motorex Formula 4T",
-   "sub": "Made in Switzerland",
-   "price": 1350,
-   "type": "semi",
-   "base": "Semi-synthetic",
-   "ester": null,
-   "api": "SL",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 95.9,
-   "kv100": 14.1,
-   "vi": 150,
-   "hths": "≥3.5",
-   "flash": "≥200",
-   "pour": -36,
-   "noack": 10.5,
-   "tbn": 5.7,
-   "sa": 0.8,
-   "protection_rank": 31,
-   "datasheets": [
-    "datasheets/motorex/motorex-formula-4t-10w40-tds-2024-05-en.pdf"
-   ]
-  },
-  {
-   "id": "motorex-four-stroke-4t",
-   "name": "Motorex Four Stroke 4T",
-   "sub": "Thai-made per Oilco",
-   "price": 1350,
-   "type": "semi",
-   "base": "Semi-synthetic",
-   "ester": null,
-   "api": "SL",
-   "jaso": "MA2",
-   "jaso_note": "registered",
-   "jaso_reg": true,
-   "kv40": 95.9,
-   "kv100": 14.1,
-   "vi": 150,
-   "hths": "≥3.5",
-   "flash": "≥200",
-   "pour": -36,
-   "noack": 10.5,
-   "tbn": 5.7,
-   "sa": 0.8,
-   "protection_rank": 32,
-   "datasheets": [
-    "datasheets/motorex/motorex-four-stroke-4t-10w40-tds-2026-02-en.pdf"
    ]
   }
  ]
