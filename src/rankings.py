@@ -76,7 +76,7 @@ def marks(oils):
             out[k] = _extremes([(o["id"], API_ORDER.get(o["api"])) for o in oils])
         elif kind == "jaso":
             out[k] = _extremes([(o["id"], 2 if o["jaso_reg"] else 1) for o in oils])
-        elif kind == "base":
+        elif kind == "type":
             out[k] = _extremes([(o["id"], BASE_SCORE[o["type"]]) for o in oils], want_best=False)
         elif kind == "ester":
             out[k] = ({o["id"] for o in oils if o["ester"] == "Yes"}, set())
@@ -111,7 +111,7 @@ def rankings(g):
 
     out = {
         "protection": dict(
-            title=f"{label} ranked by engine protection: base oil, verified specs and lab data",
+            title=f"{label} ranked by engine protection: oil type, verified specs and lab data",
             lede=(f"{type_order}. Within each group, oils whose JASO registration is on JASO's own list come first; "
                   "then the API rating and the makers' published lab data (evaporation loss, flash point, HTHS, TBN) set the order. "
                   f"Oils commonly sold in {region}, {updated} prices; running cost per km is on the right."),
@@ -177,7 +177,9 @@ def cell_text(col, o):
         return f"{v:,}", None
     if kind == "jaso":
         return o["jaso"], o["jaso_note"]
-    if kind in ("base", "ester", "api"):
+    if kind == "type":
+        return TYPE_LABEL[v], None
+    if kind in ("ester", "api"):
         return (v if v else "—"), None
     return fmt(v, col.get("d", 1)), None
 
@@ -189,8 +191,8 @@ def sort_value(col, o):
         return API_ORDER.get(v)
     if kind == "jaso":
         return (2 if o["jaso_reg"] else 0) + (0.5 if v == "MA2" else 0)
-    if kind == "base":
-        return BASE_SCORE[o["type"]]
+    if kind == "type":
+        return BASE_SCORE[v]
     if kind == "ester":
         return 1 if v == "Yes" else 0
     if isinstance(v, str):
