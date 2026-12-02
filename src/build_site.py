@@ -22,20 +22,7 @@ shutil.copytree(R.ROOT / "datasheets", out / "datasheets")
 shutil.copytree(R.ROOT / "docs" / "sources", out / "sources")
 (out / "data").mkdir()
 
-BRANDS = ["AMSOIL", "Castrol", "Champion", "ELF", "ENEOS", "Gulf", "Havoline", "Idemitsu", "Kixx", "Liqui Moly", "Maxima", "Mobil",
-          "Motorex", "Motul", "PTT", "Pakelo", "Petronas", "Ravenol", "Repsol", "Rowe", "Shell", "Sinopec", "Valvoline", "Yamalube"]
-
-
-def logo(name):
-    """Logo file in web/public/logos for the brand an oil's name starts with, if there is one."""
-    brand = next((b for b in BRANDS if name.lower().startswith(b.lower())), None)
-    if not brand:
-        return None
-    return next((f"logos/{f.name}" for f in sorted((out / "logos").glob(f"{R.slug(brand)}.*")) if f.suffix in (".svg", ".png")), None)
-
-
-SPORT = {"key": "sport_score", "label": "Sport score", "unit": "out of 6, higher is sportier", "dir": "high", "kind": "num", "d": 0}
-columns = [SPORT] + R.COLUMNS
+columns = [R.SPORT] + R.COLUMNS
 
 
 
@@ -83,7 +70,7 @@ for g in R.load_grades():
                 "v": R.sort_value(c, o),
                 "m": "best" if o["id"] in best else "worst" if o["id"] in worst else None,
             }
-        oils.append({k: o[k] for k in ("id", "name", "sub", "type", "datasheets")} | {"logo": logo(o["name"]), "cells": cells})
+        oils.append({k: o[k] for k in ("id", "name", "sub", "type", "datasheets")} | {"logo": R.logo(o["name"]), "cells": cells})
     ranks = {}
     for key, v in R.rankings(g).items():
         ranks[key] = {

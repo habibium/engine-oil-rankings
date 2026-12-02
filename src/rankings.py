@@ -11,6 +11,10 @@ API_ORDER = {"SG": -2, "SJ": -1, "SH": 0, "SL": 1, "SM": 2, "SN": 3, "SN Plus": 
 BASE_SCORE = {"mineral": 1, "semi": 2, "synthetic": 3}
 TYPE_LABEL = {"synthetic": "Synthetic", "semi": "Semi-synthetic", "mineral": "Mineral"}
 RANKINGS = ("protection", "performance")
+SPORT = {"key": "sport_score", "label": "Sport score", "unit": "out of 6, higher is sportier", "dir": "high", "kind": "num", "d": 0}
+BRANDS = ["AMSOIL", "Castrol", "Champion", "ELF", "ENEOS", "Gulf", "Havoline", "Idemitsu", "Kixx", "Liqui Moly", "Maxima", "Mobil",
+          "Motorex", "Motul", "PTT", "Pakelo", "Petronas", "Ravenol", "Repsol", "Rowe", "Shell", "Sinopec", "Valvoline", "Yamalube"]
+LOGOS = ROOT / "web" / "public" / "logos"
 # A claim missing from JASO's list may still be filed under another name, so the wording stays neutral.
 JASO_NOTE = {"claimed, not on JASO list": "not found on JASO list", "no number on JASO list": "not found on JASO list",
              "number not on JASO list": "not found on JASO list"}
@@ -18,6 +22,14 @@ JASO_NOTE = {"claimed, not on JASO list": "not found on JASO list", "no number o
 
 def num(v):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def logo(name):
+    """Path under web/public of the logo for the brand an oil's name starts with, if there is one."""
+    brand = next((b for b in BRANDS if name.lower().startswith(b.lower())), None)
+    if not brand:
+        return None
+    return next((f"logos/{f.name}" for f in sorted(LOGOS.glob(f"{slug(brand)}.*")) if f.suffix in (".svg", ".png")), None)
 
 
 def slug(text):

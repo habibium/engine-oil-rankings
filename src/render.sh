@@ -23,9 +23,9 @@ height() { echo $(( 1100 + 62 * $(grep -o '<tr>' "$1" | wc -l) )); }
 for page in "$BUILD"/*.html; do
   name="$(basename "$page" .html)"
   # The page sets its own @page size, so the PDF is one page with no header or footer.
-  chrome --no-pdf-header-footer --window-size=2048,1600 --print-to-pdf="$OUT/$name.pdf" "file://$page"
+  chrome --no-pdf-header-footer --virtual-time-budget=5000 --window-size=2048,1600 --print-to-pdf="$OUT/$name.pdf" "file://$page"
   chrome --force-device-scale-factor=2 --window-size=2048,"$(height "$page")" --screenshot="$BUILD/$name-raw.png" "file://$page"
-  magick "$BUILD/$name-raw.png" -fuzz 1% -trim +repage -bordercolor '#fcfcfb' -border 88 \
+  magick "$BUILD/$name-raw.png" -fuzz 1% -trim +repage -bordercolor '#f3f5f7' -border 72 \
     -filter Lanczos -resize 2048x "$OUT/$name.png"
   echo "wrote output/$name.{pdf,png}"
 done

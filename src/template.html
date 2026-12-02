@@ -4,112 +4,112 @@
 <meta charset="utf-8">
 <title>{{TITLE}}</title>
 <style>
+  /* Same fonts and light-theme colours as the website (web/src/styles/global.css). */
+  @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%;
+    src: url("{{FONTS}}/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2"); }
+  @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02BA, U+1E00-1EFF;
+    src: url("{{FONTS}}/archivo/files/archivo-latin-ext-wdth-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Noto Sans Bengali"; font-weight: 100 900; font-stretch: 62.5% 100%;
+    src: url("{{FONTS}}/noto-sans-bengali/files/noto-sans-bengali-bengali-wdth-normal.woff2") format("woff2"); }
+  :root {
+    --page: #f3f5f7; --surface: #ffffff; --band: #e9edf1; --ink: #13171c; --muted: #56606b;
+    --line: #e1e5ea; --rule: #c2cad3; --amber: #8f5600; --amber-fill: #f5a524;
+    --best-ink: #0a6a34; --best-fill: #e0f2e6; --worst-ink: #b42318; --worst-fill: #fce7e4;
+    --warn-ink: #5f4500; --warn-fill: #fde8a2;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); }
   .viz-root {
-    color-scheme: light;
-    --surface-1: #fcfcfb;
-    --text-primary: #0b0b0b;
-    --text-secondary: #52514e;
-    --text-muted: #898781;
-    --gridline: #e1e0d9;
-    --baseline: #c3c2b7;
-    --header-band: #f3f2ee;
-    --accent: #2a78d6;
-    --best-ink: #006300;
-    --best-fill: #e6f4e3;
-    --worst-ink: #b42318;
-    --worst-fill: #fce8e6;
-    --warn-ink: #6b4e00;
-    --warn-fill: #fde9a6;
+    width: 2048px; padding: 40px 48px 36px; background: var(--page); color: var(--ink);
+    font-family: Archivo, "Noto Sans Bengali", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
   }
-  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  html, body { margin: 0; background: #fcfcfb; }
-  .viz-root {
-    width: 2048px; box-sizing: border-box; padding: 44px 48px 36px;
-    background: var(--surface-1); color: var(--text-primary);
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  h1 { font-size: 38px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.015em; }
-  .lede { font-size: 19px; color: var(--text-secondary); margin: 0 0 18px; line-height: 1.45; }
-  .picks { display: flex; gap: 12px; margin: 0 0 14px; }
-  .pick { flex: 1; padding: 12px 16px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(11,11,11,0.10); font-size: 16px; line-height: 1.35; }
-  .pick b { font-weight: 650; }
-  .req { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 0 0 18px; }
-  .req b { font-weight: 650; }
-  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  th, td { box-sizing: border-box; }
-  th {
-    background: var(--header-band); text-align: center; vertical-align: bottom;
-    font-size: 13.5px; font-weight: 650; line-height: 1.25; color: var(--text-primary);
-    padding: 10px 6px; border-bottom: 1px solid var(--baseline);
-  }
-  th .warn { display: inline-block; margin-top: 5px; padding: 2px 5px; border-radius: 4px; font-size: 11px; font-weight: 650; line-height: 1.2; color: var(--warn-ink); background: var(--warn-fill); }
-  th .unit { display: block; font-weight: 400; font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
-  td {
-    text-align: center; vertical-align: middle; font-size: 15.5px;
-    font-variant-numeric: tabular-nums; padding: 9px 6px;
-    border-bottom: 1px solid var(--gridline);
-  }
-  td .sub { display: block; font-size: 12px; color: var(--text-secondary); margin-top: 2px; font-weight: 400; }
-  td.best { color: var(--best-ink); background: var(--best-fill); font-weight: 700; }
-  td.best .sub { color: var(--best-ink); }
+  .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; font-stretch: 112%; }
+  .url { font-size: 18px; font-weight: 600; color: var(--muted); }
+  h1 { margin: 0; font-size: 54px; line-height: 1.04; font-weight: 800; font-stretch: 125%; letter-spacing: -0.01em; }
+  .lede { max-width: 1240px; margin: 14px 0 22px; font-size: 19px; line-height: 1.5; color: var(--muted); }
+  .picks { display: flex; gap: 64px; margin: 0 0 18px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .picks dt { font-size: 15px; color: var(--muted); }
+  .picks dd { margin: 2px 0 0; font-size: 19px; font-weight: 650; }
+  .req { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 16px; color: var(--muted); }
+  .req b { color: var(--ink); font-weight: 650; }
+  .panel { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-stretch: 87.5%; font-variant-numeric: tabular-nums; }
+  th { background: var(--band); vertical-align: bottom; text-align: left; padding: 12px 12px 10px; border-bottom: 1px solid var(--rule);
+    font-size: 15px; font-weight: 650; line-height: 1.2; }
+  th.num { text-align: right; }
+  th .unit { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--muted); }
+  th .warn { display: inline-block; margin-top: 5px; padding: 2px 6px; border-radius: 4px; font-size: 12.5px; font-weight: 650; color: var(--warn-ink); background: var(--warn-fill); white-space: nowrap; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 17px; vertical-align: middle; white-space: nowrap; }
+  td.num { text-align: right; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  td.best { color: var(--best-ink); background: var(--best-fill); font-weight: 650; }
   td.worst { color: var(--worst-ink); background: var(--worst-fill); }
-  td.worst .sub { color: var(--worst-ink); }
-  td.na { color: var(--text-muted); }
-  th.c-name, td.c-name { text-align: left; }
-  .name { font-size: 15.5px; font-weight: 650; line-height: 1.25; }
-  .rank { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; margin: 0 auto; }
-  .rank.top { background: var(--accent); color: #ffffff; }
-  .rank.rest { box-shadow: inset 0 0 0 1.5px var(--baseline); }
-  .rank.ref { color: var(--text-muted); font-weight: 500; }
-  .c-rank { width: 46px; } .c-name { width: 250px; } .c-price { width: 84px; } .c-type { width: 120px; }
-  .c-ester { width: 60px; } .c-api { width: 70px; } .c-jaso { width: 118px; } .c-kv40 { width: 80px; }
-  .c-kv100 { width: 92px; } .c-vi { width: 82px; } .c-hths { width: 92px; } .c-flash { width: 88px; }
-  .c-pour { width: 82px; } .c-noack { width: 100px; } .c-tbn { width: 106px; } .c-sa { width: 104px; }
-  th.c-price, td.c-price, th.c-type, td.c-type, th.c-kv40, td.c-kv40 { border-left: 1px solid var(--baseline); }
-  td.c-type { font-size: 14px; line-height: 1.25; }
-  .legend { display: flex; gap: 18px; align-items: center; margin: 14px 0 0; font-size: 14px; color: var(--text-secondary); }
-  .sw { display: inline-block; padding: 2px 10px; border-radius: 6px; font-weight: 700; margin-right: 6px; }
-  .sw.best { color: var(--best-ink); background: var(--best-fill); }
-  .sw.worst { color: var(--worst-ink); background: var(--worst-fill); font-weight: 500; }
-  .notes { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 14px 26px; margin-top: 16px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+  td.na { color: var(--muted); }
+  td .note { margin-left: 7px; font-size: 13px; font-weight: 400; opacity: 0.8; }
+  .g { border-left: 1px solid var(--rule); }
+  .oil { display: flex; align-items: flex-start; gap: 10px; white-space: normal; }
+  .rank { width: 26px; flex: none; text-align: right; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .rank.lead { color: var(--amber); font-weight: 700; }
+  .logo { display: block; height: 18px; width: auto; max-width: 110px; margin-bottom: 3px; object-fit: contain; object-position: left; }
+  .name { font-size: 17px; font-weight: 650; line-height: 1.2; }
+  .sub { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+  .c-name { width: 330px; } .c-sport_score { width: 108px; } .c-price { width: 118px; } .c-type { width: 138px; }
+  .c-ester { width: 70px; } .c-api { width: 92px; } .c-jaso { width: 196px; } .c-kv40 { width: 100px; }
+  .c-kv100 { width: 128px; } .c-vi { width: 104px; } .c-hths { width: 112px; } .c-flash { width: 104px; }
+  .c-pour { width: 100px; } .c-noack { width: 114px; } .c-tbn { width: 132px; } .c-sa { width: 104px; }
+  .legend { display: flex; gap: 22px; align-items: center; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .sw { display: inline-block; padding: 1px 8px; border-radius: 5px; margin-right: 6px; }
+  .sw.best { color: var(--best-ink); background: var(--best-fill); font-weight: 650; }
+  .sw.worst { color: var(--worst-ink); background: var(--worst-fill); }
+  .caution { margin-top: 20px; padding: 14px 18px; border-radius: 10px; background: var(--warn-fill); color: var(--warn-ink); font-size: 16.5px; line-height: 1.45; }
+  .notes { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 14px 30px; margin-top: 20px; font-size: 15px; line-height: 1.5; color: var(--muted); }
   .notes p { margin: 0; }
-  .notes b { color: var(--text-primary); font-weight: 650; }
-  .warn { margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--text-primary); }
-  .foot { margin-top: 8px; font-size: 12.5px; color: var(--text-muted); }
+  .notes b { color: var(--ink); font-weight: 650; }
+  .foot { display: flex; justify-content: space-between; gap: 40px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="viz-root">
-  <h1>{{TITLE}}</h1>
+  <div class="top">
+    <div class="brand"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C7 14.5 11 10 16 3z" fill="#f5a524"/></svg>Engine oil rankings</div>
+    <div class="url">oils.habibium.com</div>
+  </div>
+  <h1>{{HEADLINE}}</h1>
   <p class="lede">{{LEDE}}</p>
-  <div class="picks">{{PICKS}}</div>
+  <dl class="picks">{{PICKS}}</dl>
   <div class="req">
-    <svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#0ca30c"/><path d="M5 9.4l2.6 2.5L13 6.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#0a6a34"/><path d="M5 9.4l2.6 2.5L13 6.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span><b>Before you buy:</b> check your bike's owner's manual. Every oil here is SAE {{GRADE}} and rated JASO MA or MA2 for wet clutches; none is a "Resource Conserving" car oil.</span>
   </div>
-  <table>
-    <thead><tr><th class="c-rank">#</th><th class="c-name">Engine oil ({{GRADE}}, 1 L)</th>{{HEAD}}</tr></thead>
-    <tbody>
+  <div class="panel">
+    <table>
+      <thead><tr><th class="c-name">Oil<span class="unit">{{GRADE}}, 1 L, by rank</span></th>{{HEAD}}</tr></thead>
+      <tbody>
 {{BODY}}
-    </tbody>
-  </table>
-  <div class="legend"><span><span class="sw best">Green</span>best in its column</span><span><span class="sw worst">Red</span>worst in its column</span><span>— not published by the maker</span><span>≥ or &gt; only a minimum is published, so it isn't ranked</span></div>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend"><span><span class="sw best">Green</span>best in its column</span><span><span class="sw worst">Red</span>worst in its column</span><span>— not published by the maker</span><span>≥ or &gt; only a minimum is published, so it isn't coloured</span><span>(CC) closed-cup flash point, not coloured</span></div>
+  <div class="caution">These rankings come from the makers' own datasheets, JASO's list of filed oils and shop prices; no oil was tested. Fake and refilled oil is sold in Bangladesh, so buy from the official importer or a trusted shop, check the seal before paying, and check your bike's owner's manual for the grade it needs.</div>
   <div class="notes">
-    <p><b>Additives.</b> TBN is the acid-neutralising reserve from detergent additives. Sulfated ash is the metal content of detergent and anti-wear additives; JASO MA2 allows up to 1.2%.</p>
+    <p><b>TBN and sulfated ash.</b> TBN is the acid-neutralising reserve from detergent additives. Sulfated ash is the metal content of detergent and anti-wear additives; JASO MA2 allows up to 1.2%.</p>
     <p><b>Prices and data.</b> {{PRICE_NOTE}}</p>
     <p><b>Not included.</b> {{EXCLUDED}}</p>
   </div>
-  <div class="warn">These rankings come from the makers' datasheets, JASO's list and shop prices; no oil was tested. Fake and refilled oil is sold in Bangladesh, so buy from the official importer or a trusted shop, and check the seal before paying.</div>
-  <div class="foot">Sources: {{SOURCES}}</div>
+  <div class="foot"><span>Sources: {{SOURCES}}</span><span>Product names and logos are trademarks of their owners; this site isn't affiliated with or endorsed by any of them.</span></div>
 </div>
 <script>
-  (function () {
+  // One PDF page exactly as tall as the content, measured once fonts and logos have loaded.
+  var page = document.createElement('style');
+  document.head.appendChild(page);
+  function fit() {
     var root = document.querySelector('.viz-root');
-    var page = document.createElement('style');
     page.textContent = '@page { size: ' + root.offsetWidth + 'px ' + Math.ceil(root.getBoundingClientRect().height + 2) + 'px; margin: 0; }';
-    document.head.appendChild(page);
-  })();
+  }
+  fit();
+  window.addEventListener('load', fit);
+  document.fonts.ready.then(fit);
 </script>
 </body>
 </html>

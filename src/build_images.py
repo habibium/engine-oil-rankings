@@ -11,42 +11,53 @@ tpl = (R.ROOT / "src" / "template.html").read_text(encoding="utf-8")
 esc = html.escape
 
 
+COLUMNS = [R.SPORT] + R.COLUMNS
+NUMERIC = {"num", "price", "km"}
+GROUP_START = {"sport_score", "price", "kv40"}
+JASO_NOTE = {"registered": "listed", "not found on JASO list": "not found on list", "not stated": ""}
+FONTS = (R.ROOT / "web" / "node_modules" / "@fontsource-variable").as_uri()
+
+
+def cls(*names):
+    return " ".join(n for n in names if n)
+
+
 def table(rows, marks):
-    head = "".join(f'<th class="c-{c["key"]}">{esc(c["label"])}<span class="unit">{esc(c["unit"])}</span>'
-                   + (f'<span class="warn">{esc(c["warn"])}</span>' if c.get("warn") else "") + "</th>" for c in R.COLUMNS)
+    head = "".join(
+        f'<th class="{cls("c-" + c["key"], "num" if c["kind"] in NUMERIC else "", "g" if c["key"] in GROUP_START else "")}">'
+        f'{esc(c["label"])}' + (f'<span class="unit">{esc(c["unit"])}</span>' if c["unit"] else "")
+        + (f'<span class="warn">{esc(c["warn"])}</span>' if c.get("warn") else "") + "</th>" for c in COLUMNS)
     body = []
     for r in rows:
         tds = []
-        for c in R.COLUMNS:
+        for c in COLUMNS:
             best, worst = marks[c["key"]]
-            cls = "best" if r["id"] in best else "worst" if r["id"] in worst else ""
             text, sub = R.cell_text(c, r)
-            inner = esc(text) + (f'<span class="sub">{esc(sub)}</span>' if sub else "")
-            if text == "—":
-                cls = (cls + " na").strip()
-            tds.append(f'<td class="{cls} c-{c["key"]}">{inner}</td>')
+            note = JASO_NOTE.get(sub, sub) if c["kind"] == "jaso" else sub
+            tone = "best" if r["id"] in best else "worst" if r["id"] in worst else "na" if text == "—" else ""
+            inner = esc(text) + (f'<span class="note">{esc(note)}</span>' if note else "")
+            tds.append(f'<td class="{cls(tone, "num" if c["kind"] in NUMERIC else "", "g" if c["key"] in GROUP_START else "")}">{inner}</td>')
         rank = r["rank"]
-        badge = "ref" if rank is None else "top" if rank <= 3 else "rest"
+        logo = R.logo(r["name"])
+        img = f'<img class="logo" src="{(R.ROOT / "web" / "public" / logo).as_uri()}" alt="">' if logo else ""
         body.append(
-            f'<tr><td class="c-rank"><div class="rank {badge}">{rank if rank is not None else "–"}</div></td>'
-            f'<td class="c-name"><div class="name">{esc(r["name"])}</div>'
-            f'<div class="sub">{esc(r["sub"])}</div></td>{"".join(tds)}</tr>'
+            f'<tr><td class="c-name"><div class="oil"><span class="rank{" lead" if rank is not None and rank <= 3 else ""}">'
+            f'{rank if rank is not None else "–"}</span><div>{img}<div class="name">{esc(r["name"])}</div>'
+            + (f'<div class="sub">{esc(r["sub"])}</div>' if r["sub"] else "") + f'</div></div></td>{"".join(tds)}</tr>'
         )
     return head, "\n".join(body)
 
 
 for g in R.load_grades():
     marks = R.marks(g["oils"])
+    marks["sport_score"] = R._extremes([(o["id"], o["sport_score"]) for o in g["oils"]])
     for key, v in R.rankings(g).items():
         rows = v["rows"]
-        if key == "performance":
-            for r in rows:
-                if r["sport_score"] is not None:
-                    r["sub"] = " · ".join(x for x in (r["sub"], f'sport score {r["sport_score"]}/6') if x)
         head, body = table(rows, marks)
-        picks = "".join(f'<div class="pick"><b>{esc(label)}:</b> {esc(name)}</div>' for label, name in v["picks"])
-        page = (tpl.replace("{{HEAD}}", head).replace("{{BODY}}", body).replace("{{PICKS}}", picks)
-                .replace("{{TITLE}}", esc(v["title"])).replace("{{LEDE}}", esc(v["lede"]))
+        picks = "".join(f"<div><dt>{esc(label)}</dt><dd>{esc(name)}</dd></div>" for label, name in v["picks"])
+        page = (tpl.replace("{{FONTS}}", FONTS).replace("{{HEAD}}", head).replace("{{BODY}}", body).replace("{{PICKS}}", picks)
+                .replace("{{TITLE}}", esc(v["title"])).replace("{{HEADLINE}}", esc(v["title"].split(":")[0]))
+                .replace("{{LEDE}}", esc(v["lede"]))
                 .replace("{{GRADE}}", esc(g["grade"])).replace("{{PRICE_NOTE}}", esc(g["notes"]["prices"]))
                 .replace("{{EXCLUDED}}", esc(g["notes"]["excluded"])).replace("{{SOURCES}}", esc(g["sources"])))
         name = f'{g["stem"]}-oils-ranked-by-{key}'
