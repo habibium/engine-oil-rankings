@@ -1,9 +1,7 @@
 export type Lang = "en" | "bn";
 
 const en = {
-  rankings: { protection: "Protection", performance: "Performance", value: "Value" },
-  riding: { city: "City", hwy: "Highway" },
-  ridingCols: { km: "Change every", tk: "Taka/km" },
+  rankings: { protection: "Protection", performance: "Performance" },
   jaso: { registered: "listed", "not found on JASO list": "not found on list" } as Record<string, string>,
   sortable: "Sortable",
   howRanking: "How this ranking works",
@@ -12,8 +10,6 @@ const en = {
   rankBy: "Rank by",
   oilType: "Oil type",
   all: "All",
-  yourRiding: "Your riding",
-  yourRidingLong: "Your riding, for change interval and Taka/km",
   find: "Find an oil",
   findPlaceholder: "Find a brand or oil",
   filterSort: "Filter and sort",
@@ -63,7 +59,7 @@ const en = {
         "Every grade is ranked the same way, by formula; nothing is placed by hand. The inputs are the makers' datasheets, JASO's list of filed oils and Bangladeshi shop prices.",
         "Engine protection: oils whose JASO registration we found on JASO's list come first. Then each oil's position among the others is averaged over five measures: API service category, evaporation loss (Noack, lower is better), flash point, HTHS viscosity and TBN. The synthetic or semi-synthetic label on the bottle plays no part, because it's mostly marketing and many semi-synthetics beat oils sold as synthetic.",
         "A figure the maker doesn't publish counts as slightly below average: a maker proud of its oil publishes the figure. Closed-cup flash points (marked CC) aren't counted because they read lower than the usual open-cup figure.",
-        "Performance: oils are ordered by sport score (next question). Value for money: oils on JASO's list come first, ordered by running cost per km in the city; the rest follow in the same way.",
+        "Performance: oils are ordered by sport score (next question). There is no value-for-money ranking: it would need a change interval for each oil, and makers don't publish one that can be compared fairly.",
       ],
     },
     sport: {
@@ -89,10 +85,6 @@ const en = {
       q: 'What does "not found on list" mean for JASO?',
       a: 'JASO keeps a list of oils filed for its MA and MA2 wet-clutch ratings; this site uses the list dated 1 November 2026. "Listed" means the oil\'s JASO number, or its exact name and grade, is on that list. "Not found on list" means we couldn\'t find it there. The oil may be filed under another name or number, so it isn\'t proof that the maker\'s claim is wrong.',
     },
-    interval: {
-      q: "Which change interval applies to me?",
-      a: "City means heavy traffic, ride-hailing work and dusty village roads; highway means long steady rides and touring. Change the oil at the distance shown or every 4 months, whichever comes first, and never later than your bike maker's interval. Semi-synthetic is set at 2,500 km city and 3,500 km highway, synthetic at 3,000 and 4,000 km. Taka/km is the price of one litre divided by the interval.",
-    },
     tbn: {
       q: "What are TBN and sulfated ash?",
       a: "TBN is the acid-neutralising reserve from detergent additives. Sulfated ash is the metal content of detergent and anti-wear additives; JASO MA2 allows up to 1.2%.",
@@ -106,9 +98,7 @@ const en = {
 export type Dict = typeof en;
 
 const bn: Dict = {
-  rankings: { protection: "সুরক্ষা", performance: "পারফরম্যান্স", value: "ভ্যালু" },
-  riding: { city: "শহর", hwy: "হাইওয়ে" },
-  ridingCols: { km: "অয়েল বদল", tk: "টাকা/কিমি" },
+  rankings: { protection: "সুরক্ষা", performance: "পারফরম্যান্স" },
   jaso: { registered: "তালিকায় আছে", "not found on JASO list": "তালিকায় পাওয়া যায়নি" },
   sortable: "সাজানো যায়",
   howRanking: "এই র‍্যাঙ্কিং কীভাবে হয়েছে",
@@ -117,8 +107,6 @@ const bn: Dict = {
   rankBy: "র‍্যাঙ্কিং",
   oilType: "অয়েলের ধরন",
   all: "সব",
-  yourRiding: "আপনার চালানো",
-  yourRidingLong: "আপনার চালানো (অয়েল বদল ও টাকা/কিমির জন্য)",
   find: "অয়েল খুঁজুন",
   findPlaceholder: "ব্র্যান্ড বা অয়েলের নাম",
   filterSort: "ফিল্টার ও সাজানো",
@@ -167,7 +155,7 @@ const bn: Dict = {
         "প্রতিটি গ্রেড একই নিয়মে, সূত্র ধরে র‍্যাঙ্ক করা হয়েছে; কোনো অয়েল হাতে বসানো হয়নি। তথ্য এসেছে নির্মাতাদের ডেটাশিট, JASO-র ফাইল করা অয়েলের তালিকা আর দেশের দোকানের দাম থেকে।",
         "ইঞ্জিন সুরক্ষা: যেসব অয়েলের রেজিস্ট্রেশন JASO-র তালিকায় পাওয়া গেছে, সেগুলো আগে। এরপর পাঁচটি মাপে অন্যদের তুলনায় প্রতিটি অয়েলের অবস্থানের গড় নেওয়া হয়েছে: API সার্ভিস ক্যাটাগরি, বাষ্পীভবন (Noack, কম হলে ভালো), ফ্ল্যাশ পয়েন্ট, HTHS ভিসকোসিটি ও TBN। বোতলে সিন্থেটিক বা সেমি-সিন্থেটিক লেখা আছে কি না, তা কোনো ভূমিকা রাখে না, কারণ এটি মূলত মার্কেটিং, আর অনেক সেমি-সিন্থেটিক অয়েল সিন্থেটিক নামে বিক্রি হওয়া অয়েলের চেয়ে ভালো।",
         "নির্মাতা যে সংখ্যা প্রকাশ করেনি, তা গড়ের সামান্য নিচে ধরা হয়েছে: নিজের অয়েল নিয়ে গর্বিত নির্মাতা সংখ্যাটি প্রকাশ করে। ক্লোজড-কাপ ফ্ল্যাশ পয়েন্ট (CC চিহ্নিত) গোনা হয়নি, কারণ তা সাধারণ ওপেন-কাপ সংখ্যার চেয়ে কম দেখায়।",
-        "পারফরম্যান্স: অয়েলগুলো স্পোর্ট স্কোর অনুযায়ী সাজানো (পরের প্রশ্ন দেখুন)। ভ্যালু ফর মানি: JASO তালিকায় থাকা অয়েলগুলো আগে, শহরে প্রতি কিলোমিটার খরচ অনুযায়ী; বাকিগুলো পরে, একই নিয়মে।",
+        "পারফরম্যান্স: অয়েলগুলো স্পোর্ট স্কোর অনুযায়ী সাজানো (পরের প্রশ্ন দেখুন)। ভ্যালু ফর মানি অনুযায়ী কোনো র‍্যাঙ্কিং নেই: এর জন্য প্রতিটি অয়েলের বদলের দূরত্ব লাগত, আর নির্মাতারা এমন কোনো দূরত্ব প্রকাশ করে না যা ন্যায্যভাবে তুলনা করা যায়।",
       ],
     },
     sport: {
@@ -193,10 +181,6 @@ const bn: Dict = {
       q: "JASO-র ক্ষেত্রে \"তালিকায় পাওয়া যায়নি\" মানে কী?",
       a: "JASO তাদের MA ও MA2 ভেজা-ক্লাচ রেটিংয়ের জন্য ফাইল করা অয়েলের একটি তালিকা রাখে; এই সাইট 1 নভেম্বর 2026-এর তালিকা ব্যবহার করেছে। \"তালিকায় আছে\" মানে অয়েলটির JASO নম্বর, বা হুবহু নাম ও গ্রেড, তালিকায় আছে। \"তালিকায় পাওয়া যায়নি\" মানে আমরা সেখানে খুঁজে পাইনি। অয়েলটি অন্য নাম বা নম্বরে ফাইল করা থাকতে পারে, তাই এটি নির্মাতার দাবি ভুল হওয়ার প্রমাণ নয়।",
     },
-    interval: {
-      q: "আমার জন্য কোন অয়েল বদলের দূরত্ব প্রযোজ্য?",
-      a: "শহর মানে ভারী যানজট, রাইড-শেয়ারিংয়ের কাজ আর ধুলোময় গ্রামের রাস্তা; হাইওয়ে মানে লম্বা একটানা যাত্রা ও ট্যুরিং। দেখানো দূরত্বে বা প্রতি 4 মাসে, যেটি আগে আসে, অয়েল বদলান, আর বাইক নির্মাতার দেওয়া সময়ের পরে কখনো নয়। সেমি-সিন্থেটিকের জন্য শহরে 2,500 কিমি ও হাইওয়েতে 3,500 কিমি, সিন্থেটিকের জন্য 3,000 ও 4,000 কিমি ধরা হয়েছে। টাকা/কিমি মানে এক লিটারের দামকে এই দূরত্ব দিয়ে ভাগ।",
-    },
     tbn: {
       q: "TBN আর সালফেটেড অ্যাশ কী?",
       a: "TBN হলো ডিটারজেন্ট অ্যাডিটিভ থেকে পাওয়া অ্যাসিড নিরোধক মজুত। সালফেটেড অ্যাশ হলো ডিটারজেন্ট ও অ্যান্টি-ওয়্যার অ্যাডিটিভের ধাতব অংশ; JASO MA2-তে সর্বোচ্চ 1.2% পর্যন্ত অনুমোদিত।",
@@ -214,11 +198,11 @@ export const pageText = {
     title: (grades: string) => `Engine oil rankings: ${grades} motorcycle oils in Bangladesh compared`,
     description: (grades: string) =>
       `Compare ${grades} motorcycle engine oils sold in Bangladesh, including Motul, Liqui Moly, Ravenol, Shell, Castrol, Mobil, Petronas, ` +
-      "Yamalube and Sinopec, on datasheet specs, JASO registration, price and Taka/km. Ranked by engine protection, sporty feel and value for money.",
+      "Yamalube and Sinopec, on datasheet specs, JASO registration and price. Ranked by engine protection and sporty feel.",
     and: " and ",
     ogTitle: "Engine oil rankings",
     ogDescription:
-      "Engine oils sold in Bangladesh ranked by engine protection, sporty feel and value, from makers' datasheets and JASO's filed-oil list.",
+      "Engine oils sold in Bangladesh ranked by engine protection and sporty feel, from makers' datasheets and JASO's filed-oil list.",
     skip: "Skip to the rankings",
     brand: "Engine oil rankings",
     toDark: "Switch to dark theme",
@@ -240,11 +224,11 @@ export const pageText = {
     title: (grades: string) => `ইঞ্জিন অয়েল র‍্যাঙ্কিং: বাংলাদেশে বিক্রি হওয়া ${grades} মোটরসাইকেল অয়েলের তুলনা`,
     description: (grades: string) =>
       `বাংলাদেশে বিক্রি হওয়া ${grades} মোটরসাইকেল ইঞ্জিন অয়েলের তুলনা, যেমন Motul, Liqui Moly, Ravenol, Shell, Castrol, Mobil, Petronas, ` +
-      "Yamalube ও Sinopec: ডেটাশিটের স্পেক, JASO রেজিস্ট্রেশন, দাম আর টাকা/কিমি। ইঞ্জিন সুরক্ষা, স্পোর্টি অনুভূতি আর ভ্যালু ফর মানি অনুযায়ী র‍্যাঙ্ক করা।",
+      "Yamalube ও Sinopec: ডেটাশিটের স্পেক, JASO রেজিস্ট্রেশন আর দাম। ইঞ্জিন সুরক্ষা ও স্পোর্টি অনুভূতি অনুযায়ী র‍্যাঙ্ক করা।",
     and: " ও ",
     ogTitle: "ইঞ্জিন অয়েল র‍্যাঙ্কিং",
     ogDescription:
-      "বাংলাদেশে বিক্রি হওয়া ইঞ্জিন অয়েলের র‍্যাঙ্কিং: ইঞ্জিন সুরক্ষা, স্পোর্টি অনুভূতি আর ভ্যালু ফর মানি, নির্মাতাদের ডেটাশিট ও JASO-র তালিকা থেকে।",
+      "বাংলাদেশে বিক্রি হওয়া ইঞ্জিন অয়েলের র‍্যাঙ্কিং: ইঞ্জিন সুরক্ষা ও স্পোর্টি অনুভূতি, নির্মাতাদের ডেটাশিট ও JASO-র তালিকা থেকে।",
     skip: "র‍্যাঙ্কিংয়ে চলে যান",
     brand: "ইঞ্জিন অয়েল র‍্যাঙ্কিং",
     toDark: "ডার্ক থিমে যান",

@@ -1,8 +1,8 @@
 # Engine oil rankings (Bangladesh)
 
-This project compares engine oils sold in Bangladesh, using the makers' datasheets and JASO's filed-oil list. Each grade is ranked three ways: engine protection, performance and sporty feel, and value for money.
+This project compares engine oils sold in Bangladesh, using the makers' datasheets and JASO's filed-oil list. Each grade is ranked two ways: engine protection, and performance and sporty feel.
 
-**Website: https://oils.habibium.com/** On the site you can switch grade and ranking, filter by oil type, choose city or highway riding for the change interval and Taka/km, search, sort any column in either direction, and switch between light and dark themes. The site is in English and Bangla (বাংলা, at [/bn/](https://oils.habibium.com/bn/)).
+**Website: https://oils.habibium.com/** On the site you can switch grade and ranking, filter by oil type, search, sort any column in either direction, and switch between light and dark themes. The site is in English and Bangla (বাংলা, at [/bn/](https://oils.habibium.com/bn/)).
 
 So far it covers three motorcycle grades, all rated JASO MA or MA2:
 
@@ -22,9 +22,8 @@ Each ranking is a single-page PDF, which stays sharp at any zoom, and a 2048 px 
 
 | Ranking | 10W-30 | 10W-40 | 20W-50 |
 |---|---|---|---|
-| Engine protection (oil type, verified specs, lab data) | [PDF](output/motorcycle-10w30-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-10w30-oils-ranked-by-protection.png) | [PDF](output/motorcycle-10w40-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-10w40-oils-ranked-by-protection.png) | [PDF](output/motorcycle-20w50-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-20w50-oils-ranked-by-protection.png) |
+| Engine protection (verified specs, lab data) | [PDF](output/motorcycle-10w30-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-10w30-oils-ranked-by-protection.png) | [PDF](output/motorcycle-10w40-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-10w40-oils-ranked-by-protection.png) | [PDF](output/motorcycle-20w50-oils-ranked-by-protection.pdf) · [PNG](output/motorcycle-20w50-oils-ranked-by-protection.png) |
 | Performance and sporty feel | [PDF](output/motorcycle-10w30-oils-ranked-by-performance.pdf) · [PNG](output/motorcycle-10w30-oils-ranked-by-performance.png) | [PDF](output/motorcycle-10w40-oils-ranked-by-performance.pdf) · [PNG](output/motorcycle-10w40-oils-ranked-by-performance.png) | [PDF](output/motorcycle-20w50-oils-ranked-by-performance.pdf) · [PNG](output/motorcycle-20w50-oils-ranked-by-performance.png) |
-| Value for money (Taka/km) | [PDF](output/motorcycle-10w30-oils-ranked-by-value.pdf) · [PNG](output/motorcycle-10w30-oils-ranked-by-value.png) | [PDF](output/motorcycle-10w40-oils-ranked-by-value.pdf) · [PNG](output/motorcycle-10w40-oils-ranked-by-value.png) | [PDF](output/motorcycle-20w50-oils-ranked-by-value.pdf) · [PNG](output/motorcycle-20w50-oils-ranked-by-value.png) |
 
 ![10W-30 motorcycle oils ranked by engine protection](output/motorcycle-10w30-oils-ranked-by-protection.png)
 
@@ -63,7 +62,6 @@ Mineral oils are left out here too, which removes most of the 20W-50 bike oils s
 |---|---|---|
 | Best protection | Ravenol Motobike 4-T Ester | Repsol Moto Sport 4T |
 | Top sport formulation | Ravenol Racing 4-T Motobike | Champion Propulse TT 4T Ester |
-| Best value | Repsol Moto Sintético 4T (৳890) | Repsol Moto Sport 4T (৳890) |
 
 The full tables, with every oil, its price, JASO status and lab data, are on the website and in the files above. Oils without a datasheet that gives lab figures (several Yamalube and Suzuki Ecstar oils, Idemitsu, Essenza, Pertamina and Zinol, among others) are left out. Each image lists what was left out and why.
 
@@ -85,16 +83,7 @@ Every grade is ranked by the same code; nothing is placed by hand.
 
 Ties go to the higher viscosity index. The scoring is `sport_score()` in [`src/rankings.py`](src/rankings.py).
 
-**Value for money.** Oils that appear on JASO's list come first, ordered by city Taka/km. All other oils follow, also ordered by Taka/km.
-
-**Change intervals and Taka/km.** The suggested intervals for Bangladesh's heat are:
-
-| Oil type | City | Highway |
-|---|---|---|
-| Semi-synthetic | 2,500 km | 3,500 km |
-| Synthetic | 3,000 km | 4,000 km |
-
-Change the oil at that distance or every 4 months, whichever comes first, and never later than the bike maker's interval. Taka/km is the price of 1 litre divided by the interval.
+**No value-for-money ranking and no change intervals.** Ranking by running cost needs a change interval for each oil, and makers don't publish one that can be compared fairly. Basing it on the synthetic or semi-synthetic label would bring back the label the protection ranking ignores, so the site shows prices but doesn't rank by them or suggest drain intervals. Follow your bike maker's interval.
 
 **Cell colours.** In each column the best value is shown in green and the worst in red. Values published only as a minimum (such as "≥2.9") are left out of this comparison, and so are columns where fewer than two oils have a figure.
 
@@ -106,7 +95,7 @@ The work was done in one Claude Code session; the full conversation is in [`docs
 2. **Verify JASO claims.** JASO's filed-oil list (`4T_EV_LIST.pdf` from jalos.or.jp) was searched for every oil. An "MA2" printed on a bottle counts as registered only if the oil's number appears on that list.
 3. **Collect prices.** Prices are MRPs or major Bangladeshi retailer prices from November 2026: Rokomari, BikeBD, Daraz, Oil House, Sinopec Bangladesh, the Bangladesh Honda price list and the Shell Bangladesh catalogue. The AMSOIL price is a quote from a seller.
 4. **Record the data.** Everything went into `data/motorcycle-10w-30.json`, one object per oil. `null` means the maker doesn't publish that figure.
-5. **Rank and render.** `src/rankings.py` works out the intervals, Taka/km, sport scores, the three orderings and the green and red cells. The PDF/PNG images and the website both use it, so they always agree.
+5. **Rank and render.** `src/rankings.py` works out the sport scores, the two orderings and the green and red cells. The PDF/PNG images and the website both use it, so they always agree.
 
 **10W-40 and 20W-50** were researched the same way, by nine research agents (Grok 4.7), mostly working in parallel, with Claude Code directing them and checking their work. Each agent covered a group of brands, followed the brief in [`docs/research/BRIEF.md`](docs/research/BRIEF.md) (gap-filling rounds used [`GAPS.md`](docs/research/GAPS.md)), saved the datasheets to `datasheets/<brand>/`, and wrote one JSON file in [`docs/research/`](docs/research). Those files record every price with its shop link and date, the datasheet URLs, and notes on doubts and exclusions. Before merging, every lab figure was checked against the text of the saved PDF, and every JASO code against the filed-oil list. [`docs/research/merge.py`](docs/research/merge.py) then combines the files, applies the corrections in `fixes.json` and the English and Bangla grade notes in `meta-*.json`, and writes `data/motorcycle-10w-40.json` and `data/motorcycle-20w-50.json`. Large brand catalogues were cut down to the cover and the pages for the oils used.
 
@@ -115,7 +104,7 @@ The work was done in one Claude Code session; the full conversation is in [`docs
 ```
 data/        one JSON file per vehicle and grade (motorcycle-10w-30.json, …); the files you edit to change data
 src/
-  rankings.py       shared logic: intervals, Taka/km, sport score, orderings, best/worst cells
+  rankings.py       shared logic: sport score, protection and performance orderings, best/worst cells
   columns.json      table columns, units and which direction is better
   build_images.py   writes one HTML page per grade and ranking from template.html
   render.sh         prints those pages to output/*.pdf and output/*.png

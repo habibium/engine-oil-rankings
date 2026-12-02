@@ -1,22 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { dict, type Dict, type Lang } from "../lib/i18n";
-import type { Cell, Column, Grade, Oil, RankingId, Riding } from "../lib/types";
+import type { Cell, Column, Grade, Oil, RankingId } from "../lib/types";
 
-const RANKING_IDS: RankingId[] = ["protection", "performance", "value"];
-const GROUP_START = new Set(["sport_score", "price", "kv40", "city_km", "hwy_km"]);
+const RANKING_IDS: RankingId[] = ["protection", "performance"];
+const GROUP_START = new Set(["sport_score", "price", "kv40"]);
 const NUMERIC = new Set(["num", "price", "km"]);
-// The interval and Taka/km columns exist for both riding styles; only the chosen pair is shown.
-const RIDING_KEYS: Record<Riding, Record<string, "km" | "tk">> = {
-  city: { city_km: "km", tk_city: "tk" },
-  hwy: { hwy_km: "km", tk_hwy: "tk" },
-};
-const SWAP: Record<string, string> = { city_km: "hwy_km", hwy_km: "city_km", tk_city: "tk_hwy", tk_hwy: "tk_city" };
 
 interface State {
   grade: string;
   rank: RankingId;
   type: string;
-  ride: Riding;
   sort: string;
   dir: "ascending" | "descending";
 }
@@ -31,7 +24,6 @@ function readHash(grades: Grade[], fallback: State): State {
   const rank = p.get("rank");
   if (RANKING_IDS.some((r) => r === rank)) s.rank = rank as RankingId;
   if (p.get("type")) s.type = p.get("type")!;
-  if (p.get("ride") === "hwy") s.ride = "hwy";
   if (p.get("sort")) {
     s.sort = p.get("sort")!;
     s.dir = p.get("dir") === "desc" ? "descending" : "ascending";
@@ -44,7 +36,6 @@ function writeHash(s: State) {
   p.set("grade", s.grade);
   p.set("rank", s.rank);
   if (s.type !== "all") p.set("type", s.type);
-  if (s.ride !== "city") p.set("ride", s.ride);
   if (s.sort !== "rank") {
     p.set("sort", s.sort);
     p.set("dir", s.dir === "descending" ? "desc" : "asc");
@@ -156,11 +147,8 @@ function DataCell({ col, cell, t }: { col: Column; cell: Cell; t: Dict }) {
 export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang }) {
   const t = dict[lang];
   const RANKINGS = RANKING_IDS.map((id) => ({ id, label: t.rankings[id] }));
-  const RIDING: { id: Riding; label: string }[] = [
-    { id: "city", label: t.riding.city },
-    { id: "hwy", label: t.riding.hwy },
-  ];
-  const initial: State = { grade: grades[0].slug, rank: "protection", type: "all", ride: "city", sort: "rank", dir: "ascending" };
+
+  const initial: State = { grade: grades[0].slug, rank: "protection", type: "all", sort: "rank", dir: "ascending" };
   const [state, setState] = useState<State>(initial);
   const [query, setQuery] = useState("");
   const [ready, setReady] = useState(false);
@@ -179,13 +167,7 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
   const ranking = g.rankings[state.rank];
   const type = g.types.some((t) => t.id === state.type) ? state.type : "all";
 
-  const columns = useMemo(
-    () =>
-      g.columns
-        .filter((c) => !(c.key in SWAP) || c.key in RIDING_KEYS[state.ride])
-        .map((c) => (c.key in RIDING_KEYS[state.ride] ? { ...c, label: t.ridingCols[RIDING_KEYS[state.ride][c.key]] } : c)),
-    [g, state.ride, t],
-  );
+  const columns = g.columns;
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -214,8 +196,6 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
   const update = (patch: Partial<State>) => setState((s) => ({ ...s, ...patch }));
   const pickGrade = (slug: string) => update({ grade: slug, sort: "rank", dir: "ascending" });
   const pickRanking = (id: RankingId) => update({ rank: id, sort: "rank", dir: "ascending" });
-  const pickRiding = (ride: Riding) =>
-    setState((s) => ({ ...s, ride, sort: s.sort in SWAP && !(s.sort in RIDING_KEYS[ride]) ? SWAP[s.sort] : s.sort }));
 
   const onSort = (key: string) => {
     const dir = state.sort === key && state.dir === "ascending" ? "descending" : "ascending";
@@ -226,7 +206,7 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
 
   const title = ranking.title.split(":")[0];
   const sheet = useRef<HTMLDialogElement>(null);
-  const changed = Number(type !== "all") + Number(state.ride !== "city") + Number(state.sort !== "rank");
+  const changed = Number(type !== "all") + Number(state.sort !== "rank");
 
   useEffect(() => {
     // Light dismiss where <dialog closedby> isn't supported (Safari).
@@ -272,7 +252,6 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
     ],
     [f.tested.q, <p>{f.tested.a}</p>],
     [f.jaso.q, <p>{f.jaso.a}</p>],
-    [f.interval.q, <p>{f.interval.a}</p>],
     [f.tbn.q, <p>{f.tbn.a}</p>],
     [f.prices.q, <p>{`${g.notes.prices} ${f.prices.after}`}</p>],
     [f.missing.q, <p>{g.notes.excluded}</p>],
@@ -302,7 +281,6 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
         <Segmented id="rank" label={t.rankBy} items={RANKINGS} value={state.rank} onChange={pickRanking} />
         <div className="hidden @2xl:contents">
           <Segmented id="type" label={t.oilType} items={[{ id: "all", label: t.all }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
-          <Segmented id="ride" label={t.yourRiding} items={RIDING} value={state.ride} onChange={pickRiding} />
         </div>
         <div className="mt-1 flex items-end gap-2 @2xl:mt-0 @2xl:max-w-xs @2xl:min-w-[13rem] @2xl:flex-1">
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -515,7 +493,6 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
         </div>
         <div className="flex flex-col gap-4 overflow-y-auto px-4 py-4">
           <Segmented stacked id="m-type" label={t.oilType} items={[{ id: "all", label: t.all }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
-          <Segmented stacked id="m-ride" label={t.yourRidingLong} items={RIDING} value={state.ride} onChange={pickRiding} />
           <div className="flex flex-col gap-1.5">
             <label htmlFor="m-sort" className="text-[13px] text-muted">
               {t.sortBy}
@@ -550,7 +527,7 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
         <form method="dialog" className="flex gap-2 border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <button
             type="button"
-            onClick={() => update({ type: "all", ride: "city", sort: "rank", dir: "ascending" })}
+            onClick={() => update({ type: "all", sort: "rank", dir: "ascending" })}
             className="h-11 rounded-lg border border-rule px-4 text-[15px] font-semibold active:bg-band"
           >
             {t.reset}

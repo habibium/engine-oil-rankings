@@ -66,14 +66,13 @@
   .c-ester { width: 60px; } .c-api { width: 70px; } .c-jaso { width: 118px; } .c-kv40 { width: 80px; }
   .c-kv100 { width: 92px; } .c-vi { width: 82px; } .c-hths { width: 92px; } .c-flash { width: 88px; }
   .c-pour { width: 82px; } .c-noack { width: 100px; } .c-tbn { width: 106px; } .c-sa { width: 104px; }
-  .c-city_km { width: 92px; } .c-hwy_km { width: 96px; } .c-tk_city { width: 86px; } .c-tk_hwy { width: 90px; }
-  th.c-price, td.c-price, th.c-type, td.c-type, th.c-kv40, td.c-kv40, th.c-city_km, td.c-city_km { border-left: 1px solid var(--baseline); }
+  th.c-price, td.c-price, th.c-type, td.c-type, th.c-kv40, td.c-kv40 { border-left: 1px solid var(--baseline); }
   td.c-type { font-size: 14px; line-height: 1.25; }
   .legend { display: flex; gap: 18px; align-items: center; margin: 14px 0 0; font-size: 14px; color: var(--text-secondary); }
   .sw { display: inline-block; padding: 2px 10px; border-radius: 6px; font-weight: 700; margin-right: 6px; }
   .sw.best { color: var(--best-ink); background: var(--best-fill); }
   .sw.worst { color: var(--worst-ink); background: var(--worst-fill); font-weight: 500; }
-  .notes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 26px; margin-top: 16px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+  .notes { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 14px 26px; margin-top: 16px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
   .notes p { margin: 0; }
   .notes b { color: var(--text-primary); font-weight: 650; }
   .warn { margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--text-primary); }
@@ -97,13 +96,11 @@
   </table>
   <div class="legend"><span><span class="sw best">Green</span>best in its column</span><span><span class="sw worst">Red</span>worst in its column</span><span>— not published by the maker</span><span>≥ or &gt; only a minimum is published, so it isn't ranked</span></div>
   <div class="notes">
-    <p><b>Which interval is yours.</b> City: Dhaka traffic, Pathao or Uber riding, and dusty village roads. Highway: long steady rides and touring. Change at the km shown or every 4 months, whichever comes first, and never past your bike maker's interval.</p>
-    <p><b>How the intervals are set.</b> Semi-synthetic 2,500 km city and 3,500 km highway; synthetic 3,000 and 4,000 km. These are suggestions for Bangladesh's heat. Taka/km is the oil price divided by the interval.</p>
     <p><b>Additives.</b> TBN is the acid-neutralising reserve from detergent additives. Sulfated ash is the metal content of detergent and anti-wear additives; JASO MA2 allows up to 1.2%.</p>
     <p><b>Prices and data.</b> {{PRICE_NOTE}}</p>
     <p><b>Not included.</b> {{EXCLUDED}}</p>
   </div>
-  <div class="warn">Fake and refilled oil is common in Bangladesh. Buy from the official importer or a trusted shop, and check the seal before paying.</div>
+  <div class="warn">These rankings come from the makers' datasheets, JASO's list and shop prices; no oil was tested. Fake and refilled oil is sold in Bangladesh, so buy from the official importer or a trusted shop, and check the seal before paying.</div>
   <div class="foot">Sources: {{SOURCES}}</div>
 </div>
 <script>

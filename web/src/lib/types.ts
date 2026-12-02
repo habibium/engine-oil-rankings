@@ -1,5 +1,4 @@
-export type RankingId = "protection" | "performance" | "value";
-export type Riding = "city" | "hwy";
+export type RankingId = "protection" | "performance";
 
 export interface Column {
   key: string;

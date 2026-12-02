@@ -7,12 +7,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COLUMNS = json.loads((ROOT / "src" / "columns.json").read_text(encoding="utf-8"))
 
-# Suggested change intervals (city km, highway km) for Bangladesh's heat.
-INTERVALS = {"synthetic": (3000, 4000), "semi": (2500, 3500), "mineral": (2000, 3000)}
 API_ORDER = {"SG": -2, "SJ": -1, "SH": 0, "SL": 1, "SM": 2, "SN": 3, "SN Plus": 4, "SP": 5}
 BASE_SCORE = {"mineral": 1, "semi": 2, "synthetic": 3}
 TYPE_LABEL = {"synthetic": "Synthetic", "semi": "Semi-synthetic", "mineral": "Mineral"}
-RANKINGS = ("protection", "performance", "value")
+RANKINGS = ("protection", "performance")
 # A claim missing from JASO's list may still be filed under another name, so the wording stays neutral.
 JASO_NOTE = {"claimed, not on JASO list": "not found on JASO list", "no number on JASO list": "not found on JASO list",
              "number not on JASO list": "not found on JASO list"}
@@ -37,10 +35,6 @@ def load_grade(path):
     g["stem"] = f'{slug(g["category"])}-{g["grade"].lower().replace("-", "")}'
     g["label"] = f'{g["grade"]} {g["category"]} oils'
     for o in g["oils"]:
-        city, hwy = INTERVALS[o["type"]]
-        o["city_km"], o["hwy_km"] = city, hwy
-        o["tk_city"] = round(o["price"] / city, 2)
-        o["tk_hwy"] = round(o["price"] / hwy, 2)
         o["has_datasheet"] = o["kv100"] is not None
         o["sport_score"] = sport_score(o, g["grade"]) if o["has_datasheet"] else None
     return g
@@ -127,16 +121,11 @@ def _first(oils, pred=lambda o: True):
 
 
 def rankings(g):
-    """The three orderings of one grade: title, lede, picks and rows (each row a copy of the oil with "rank")."""
+    """The two orderings of one grade: title, lede, picks and rows (each row a copy of the oil with "rank")."""
     oils, region, updated = g["oils"], g["region"], g["updated"]
     label = g["label"]
-    by_tk = lambda o: o["tk_city"]
-
-    verified = [o for o in oils if o["jaso_reg"] and o["has_datasheet"]]
-    value_order = sorted(verified, key=by_tk) + sorted([o for o in oils if o not in verified], key=by_tk)
 
     prot = protection_order(oils)
-    top_half = {o["id"] for o in prot[: (len(prot) + 1) // 2]}
 
     perf_pool = sorted([o for o in oils if o["has_datasheet"]],
                        key=lambda o: (-o["sport_score"], -(num(o["vi"]) or 0), o["name"]))
@@ -148,10 +137,10 @@ def rankings(g):
             lede=("Oils whose JASO registration is on JASO's own list come first. Then the API rating and the makers' published lab data "
                   "(evaporation loss, flash point, HTHS, TBN) set the order, whatever the oil's synthetic or semi-synthetic label; "
                   "a figure the maker doesn't publish counts as slightly below average. "
-                  f"Oils commonly sold in {region}, {updated} prices; running cost per km is on the right."),
+                  f"Oils commonly sold in {region}, {updated} prices."),
             picks=[("Best protection", prot[0]["name"]),
                    ("Runner-up", prot[1]["name"] if len(prot) > 1 else None),
-                   ("Best value with top-half protection", _first(value_order, lambda o: o["id"] in top_half and o in verified and o not in prot[:2]))],
+                   ("Third", prot[2]["name"] if len(prot) > 2 else None)],
             order=prot,
             unranked=set(),
         ),
@@ -163,20 +152,9 @@ def rankings(g):
                   f"{updated} {region} prices."),
             picks=[("Top sport formulation", _first(perf_pool)),
                    ("Runner-up", perf_pool[1]["name"] if len(perf_pool) > 1 else None),
-                   ("Best value with sport score 4 or more", _first(value_order, lambda o: (o["sport_score"] or 0) >= 4 and o not in perf_pool[:2]))],
+                   ("Third", perf_pool[2]["name"] if len(perf_pool) > 2 else None)],
             order=perf_order,
             unranked={o["id"] for o in oils if not o["has_datasheet"]},
-        ),
-        "value": dict(
-            title=f"{label} ranked by value for money",
-            lede=("Oils whose JASO registration is on JASO's own list come first, ordered by city running cost (Taka/km); "
-                  "the rest follow, also by Taka/km. Taka/km is the price of a litre divided by the suggested change interval. "
-                  f"Oils commonly sold in {region}, {updated} prices."),
-            picks=[("Best value overall", _first(value_order)),
-                   ("Runner-up", value_order[1]["name"] if len(value_order) > 1 else None),
-                   ("Best-value ester oil", _first(value_order, lambda o: o["ester"] == "Yes" and o not in value_order[:2]))],
-            order=value_order,
-            unranked=set(),
         ),
     }
     for v in out.values():
