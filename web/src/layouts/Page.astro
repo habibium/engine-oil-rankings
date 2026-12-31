@@ -242,5 +242,23 @@ const jsonLd = {
         })
         .catch(() => {});
     </script>
+
+    <script>
+      // Counts the visit with the self-hosted Umami, without cookies
+      if (location.hostname === "oils.habibium.com" && !navigator.webdriver) {
+        navigator.sendBeacon("https://stats.habibium.com/api/send", JSON.stringify({
+          type: "event",
+          payload: {
+            website: "14c958fc-d7c0-41ad-985f-1ce9cdade0ff",
+            hostname: location.hostname,
+            url: location.pathname + location.search,
+            title: document.title,
+            referrer: document.referrer,
+            screen: `${screen.width}x${screen.height}`,
+            language: navigator.language
+          }
+        }));
+      }
+    </script>
   </body>
 </html>
