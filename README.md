@@ -139,7 +139,7 @@ npm run data    # runs src/build_site.py: grade JSON, PDFs, PNGs and datasheets 
 npm run dev     # then open http://localhost:4321
 ```
 
-`npm run build` writes the static site to `web/dist`, which is what the workflow deploys. All values, sort keys and cell colours are worked out in Python, so the React table only displays, filters and sorts them. The current view is stored in the URL (for example `#grade=motorcycle-10w-30&rank=value&sort=price&dir=asc`), so a sorted or filtered table can be shared as a link.
+`npm run build` writes the static site to `web/dist`, which is what the workflow deploys. All values, sort keys and cell colours are worked out in Python, so the React table only displays, filters and sorts them. The first grade is on the home page and every other grade has its own page, such as `/motorcycle-10w-40/`. The rest of the current view is stored in the URL (for example `#rank=performance&sort=price&dir=asc`), so a sorted or filtered table can be shared as a link.
 
 ## Adding a grade
 

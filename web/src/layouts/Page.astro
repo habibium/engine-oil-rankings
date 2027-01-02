@@ -1,36 +1,35 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
 import Rankings from "../components/Rankings";
+import { loadGrades } from "../lib/grades";
 import { pageText, type Lang } from "../lib/i18n";
-import type { Grade } from "../lib/types";
+import { gradePath } from "../lib/paths";
 import "../styles/global.css";
 
-const { lang } = Astro.props as { lang: Lang };
+const { lang, grade } = Astro.props as { lang: Lang; grade?: string };
 const p = pageText[lang];
 const other: Lang = lang === "en" ? "bn" : "en";
 
-// Written by `npm run data` (src/build_site.py) before every build.
-const dataDir = path.resolve(lang === "en" ? "public/data" : "public/data/bn");
-const index: { slug: string }[] = JSON.parse(fs.readFileSync(path.join(dataDir, "grades.json"), "utf8"));
-const grades: Grade[] = index.map((g) => JSON.parse(fs.readFileSync(path.join(dataDir, `${g.slug}.json`), "utf8")));
+const grades = loadGrades(lang);
+const own = grades.find((g) => g.slug === grade);
+const shown = own ? [own] : grades;
 
 const repo = "habibium/engine-oil-rankings";
 const site = Astro.site!.href;
-const pageUrl = (l: Lang) => (l === "en" ? site : `${site}bn/`);
-const gradeList = grades.map((g) => g.grade).join(", ").replace(/, ([^,]*)$/, `${p.and}$1`);
-const oilCount = grades.reduce((n, g) => n + g.oils.length, 0);
-const title = p.title(gradeList);
+const pagePath = (l: Lang) => gradePath(l, grade ?? grades[0].slug, grades[0].slug);
+const pageUrl = (l: Lang) => new URL(pagePath(l), site).href;
+const gradeList = shown.map((g) => g.grade).join(", ").replace(/, ([^,]*)$/, `${p.and}$1`);
+const oilCount = shown.reduce((n, g) => n + g.oils.length, 0);
+const title = own ? p.gradeTitle(own.grade) : p.title;
 const description = p.description(gradeList, oilCount);
 const ogImage = `${site}og/${lang}.png`;
 const updated = new Date().toISOString().slice(0, 10);
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${site}#website`, name: p.siteName, url: pageUrl(lang), inLanguage: lang },
+    { "@type": "WebSite", "@id": `${site}#website`, name: p.siteName, url: new URL(lang === "en" ? "/" : "/bn/", site).href, inLanguage: lang },
     {
       "@type": "Dataset",
-      name: p.datasetName,
+      name: own ? `${p.datasetName} (${own.grade})` : p.datasetName,
       description,
       url: pageUrl(lang),
       inLanguage: lang,
@@ -39,7 +38,7 @@ const jsonLd = {
       spatialCoverage: { "@type": "Place", name: "Bangladesh" },
       dateModified: updated,
       isPartOf: { "@id": `${site}#website` },
-      distribution: grades.map((g) => ({
+      distribution: shown.map((g) => ({
         "@type": "DataDownload",
         name: g.label,
         encodingFormat: "application/json",
@@ -70,7 +69,7 @@ const jsonLd = {
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f7" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1013" />
     <meta property="og:site_name" content={p.siteName} />
-    <meta property="og:title" content={p.ogTitle} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={p.ogDescription(gradeList, oilCount)} />
     <meta property="og:locale" content={lang === "en" ? "en_GB" : "bn_BD"} />
     <meta property="og:locale:alternate" content={lang === "en" ? "bn_BD" : "en_GB"} />
@@ -82,7 +81,7 @@ const jsonLd = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={p.imageAlt(gradeList)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={p.ogTitle} />
+    <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={p.ogDescription(gradeList, oilCount)} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={p.imageAlt(gradeList)} />
@@ -107,7 +106,7 @@ const jsonLd = {
         </a>
         <div class="flex items-center gap-2">
           <a
-            href={other === "en" ? "/" : "/bn/"}
+            href={pagePath(other)}
             hreflang={other}
             lang={other}
             data-lang-switch
@@ -155,7 +154,7 @@ const jsonLd = {
     </header>
 
     <main id="main" class="mx-auto max-w-[90rem] px-4 pt-7 pb-12 sm:px-6">
-      <Rankings client:load grades={grades} lang={lang} />
+      <Rankings client:load grades={grades} page={grade ?? grades[0].slug} titles={Object.fromEntries(grades.map((g, i) => [g.slug, i ? p.gradeTitle(g.grade) : p.title]))} lang={lang} />
     </main>
 
     <dialog id="rotate-hint" class="rotate-hint" aria-labelledby="rotate-title" aria-describedby="rotate-text" closedby="any">
@@ -166,7 +165,7 @@ const jsonLd = {
           <circle cx="48" cy="77" r="3" fill="currentColor"></circle>
         </svg>
         <div>
-          <h1 id="rotate-title" class="text-[26px] leading-tight font-extrabold [font-stretch:115%]">{p.rotateTitle}</h1>
+          <h2 id="rotate-title" class="text-[26px] leading-tight font-extrabold [font-stretch:115%]">{p.rotateTitle}</h2>
           <p id="rotate-text" class="mx-auto mt-3 max-w-[30ch] text-[16px] leading-relaxed text-muted">{p.rotateText}</p>
         </div>
         <form method="dialog">
@@ -224,7 +223,8 @@ const jsonLd = {
 
       // The language switch keeps the chosen grade, ranking and sort.
       document.querySelector("[data-lang-switch]").addEventListener("click", (e) => {
-        e.currentTarget.href = e.currentTarget.getAttribute("href").split("#")[0] + location.hash;
+        const bn = location.pathname.startsWith("/bn/");
+        e.currentTarget.href = (bn ? location.pathname.slice(3) : `/bn${location.pathname}`) + location.hash;
       });
 
       addEventListener("storage", (e) => {
