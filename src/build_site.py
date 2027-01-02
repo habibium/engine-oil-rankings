@@ -100,8 +100,10 @@ for g in R.load_grades():
 (out / "data" / "bn" / "grades.json").write_text(json.dumps(index_bn, ensure_ascii=False), encoding="utf-8")
 
 today = datetime.date.today().isoformat()
+# The first grade is on the home page; the others have a page each (web/src/pages/[grade].astro).
+pages = [f"{lang}{slug}" for slug in ["", *(f'{g["slug"]}/' for g in index[1:])] for lang in ("", "bn/")]
 (out / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    f"  <url><loc>{site_url}</loc><lastmod>{today}</lastmod></url>\n"
-    f"  <url><loc>{site_url}bn/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n", encoding="utf-8")
+    + "".join(f"  <url><loc>{site_url}{page}</loc><lastmod>{today}</lastmod></url>\n" for page in pages)
+    + "</urlset>\n", encoding="utf-8")
 (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}sitemap.xml\n", encoding="utf-8")

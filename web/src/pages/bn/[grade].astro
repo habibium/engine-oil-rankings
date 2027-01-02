@@ -1,0 +1,8 @@
+---
+import Page from "../../layouts/Page.astro";
+import { gradePages } from "../../lib/grades";
+
+export const getStaticPaths = gradePages;
+---
+
+<Page lang="bn" grade={Astro.params.grade} />

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { dict, type Dict, type Lang } from "../lib/i18n";
+import { gradePath } from "../lib/paths";
 import type { Cell, Column, Grade, Oil, RankingId } from "../lib/types";
 
 const RANKING_IDS: RankingId[] = ["protection", "performance"];
@@ -31,27 +32,30 @@ function readHash(grades: Grade[], fallback: State): State {
   return s;
 }
 
-function writeHash(s: State) {
+function stateHash(s: State) {
   const p = new URLSearchParams();
-  p.set("grade", s.grade);
-  p.set("rank", s.rank);
+  if (s.rank !== "protection") p.set("rank", s.rank);
   if (s.type !== "all") p.set("type", s.type);
   if (s.sort !== "rank") {
     p.set("sort", s.sort);
     p.set("dir", s.dir === "descending" ? "desc" : "asc");
   }
-  history.replaceState(null, "", "#" + p.toString());
+  const hash = p.toString();
+  return hash && `#${hash}`;
 }
 
 function Segmented<T extends string>(props: {
   id: string;
   label: string;
-  items: { id: T; label: string }[];
+  items: { id: T; label: string; href?: string }[];
   value: T;
   onChange: (id: T) => void;
   stacked?: boolean;
 }) {
   const id = `seg-${props.id}`;
+  const item =
+    "h-11 flex-1 rounded-md px-2 text-sm whitespace-nowrap @2xl:h-9 @2xl:flex-none @2xl:px-3 transition-colors active:scale-[0.98]";
+  const on = "bg-[var(--c-seg-on)] font-semibold text-ink shadow-[0_1px_2px_rgb(0_0_0/0.12)]";
   return (
     <div
       className={
@@ -64,17 +68,29 @@ function Segmented<T extends string>(props: {
         {props.label}
       </span>
       <div role="group" aria-labelledby={id} className="flex flex-1 rounded-lg bg-band p-0.5 @2xl:w-fit @2xl:flex-none">
-        {props.items.map((it) => (
-          <button
-            key={it.id}
-            type="button"
-            aria-pressed={it.id === props.value}
-            onClick={() => props.onChange(it.id)}
-            className="h-11 flex-1 rounded-md px-2 text-sm whitespace-nowrap @2xl:h-9 @2xl:flex-none @2xl:px-3 text-muted transition-colors hover:text-ink active:scale-[0.98] aria-pressed:bg-[var(--c-seg-on)] aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
-          >
-            {it.label}
-          </button>
-        ))}
+        {props.items.map((it) => {
+          const active = it.id === props.value;
+          const className = `${item} ${active ? on : "text-muted hover:text-ink"}`;
+          return it.href ? (
+            <a
+              key={it.id}
+              href={it.href}
+              aria-current={active ? "page" : undefined}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                props.onChange(it.id);
+              }}
+              className={`${className} inline-flex items-center justify-center`}
+            >
+              {it.label}
+            </a>
+          ) : (
+            <button key={it.id} type="button" aria-pressed={active} onClick={() => props.onChange(it.id)} className={className}>
+              {it.label}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -144,11 +160,12 @@ function DataCell({ col, cell, t }: { col: Column; cell: Cell; t: Dict }) {
   );
 }
 
-export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang }) {
+export default function Rankings(props: { grades: Grade[]; page: string; titles: Record<string, string>; lang: Lang }) {
+  const { grades, lang } = props;
   const t = dict[lang];
   const RANKINGS = RANKING_IDS.map((id) => ({ id, label: t.rankings[id] }));
 
-  const initial: State = { grade: grades[0].slug, rank: "protection", type: "all", sort: "rank", dir: "ascending" };
+  const initial: State = { grade: props.page, rank: "protection", type: "all", sort: "rank", dir: "ascending" };
   const [state, setState] = useState<State>(initial);
   const [query, setQuery] = useState("");
   const [ready, setReady] = useState(false);
@@ -160,7 +177,9 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
   }, []);
 
   useEffect(() => {
-    if (ready) writeHash(state);
+    if (!ready) return;
+    history.replaceState(null, "", gradePath(lang, state.grade, grades[0].slug) + location.search + stateHash(state));
+    document.title = props.titles[state.grade];
   }, [state, ready]);
 
   const g = grades.find((x) => x.slug === state.grade) ?? grades[0];
@@ -277,7 +296,7 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
       </section>
 
       <section aria-label={t.options} className="mb-4 flex flex-col gap-2 @2xl:flex-row @2xl:flex-wrap @2xl:items-end @2xl:gap-x-6 @2xl:gap-y-3">
-        <Segmented id="grade" label={t.grade} items={grades.map((x) => ({ id: x.slug, label: x.grade }))} value={g.slug} onChange={pickGrade} />
+        <Segmented id="grade" label={t.grade} items={grades.map((x) => ({ id: x.slug, label: x.grade, href: gradePath(lang, x.slug, grades[0].slug) }))} value={g.slug} onChange={pickGrade} />
         <Segmented id="rank" label={t.rankBy} items={RANKINGS} value={state.rank} onChange={pickRanking} />
         <div className="hidden @2xl:contents">
           <Segmented id="type" label={t.oilType} items={[{ id: "all", label: t.all }, ...g.types]} value={type} onChange={(t) => update({ type: t })} />
@@ -479,9 +498,9 @@ export default function Rankings({ grades, lang }: { grades: Grade[]; lang: Lang
         className="sheet"
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-2">
-          <h1 id="sheet-title" className="text-[17px] font-bold [font-stretch:112%]">
+          <h2 id="sheet-title" className="text-[17px] font-bold [font-stretch:112%]">
             {t.filterSort}
-          </h1>
+          </h2>
           <form method="dialog">
             <button type="submit" className="grid size-11 place-items-center rounded-lg text-muted active:bg-band">
               <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
